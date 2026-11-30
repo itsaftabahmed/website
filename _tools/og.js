@@ -3,6 +3,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const W = '/home/user/website/';
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const keep = t => t.replace(/\S*-\S+/g, w => `<span style="white-space:nowrap">${w}</span>`);   // never break a title at a hyphen (no-/show)
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(W + 'blog').filter(d => fs.existsSync(W + 'blog/' + d + '/index.html'));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
@@ -16,7 +17,7 @@ const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirS
       <div style="position:absolute;right:-180px;top:-180px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(224,17,25,.45),transparent 65%)"></div>
       <div style="position:absolute;left:0;top:0;bottom:0;width:14px;background:#E01119"></div>
       <div style="position:absolute;left:80px;right:90px;top:70px;font-size:24px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#FF4A50">${esc(kicker)}</div>
-      <div style="position:absolute;left:80px;right:90px;top:130px;bottom:150px;display:flex;align-items:center"><div style="font-size:${size}px;font-weight:800;line-height:1.08;letter-spacing:-1.5px">${esc(title)}</div></div>
+      <div style="position:absolute;left:80px;right:90px;top:130px;bottom:150px;display:flex;align-items:center"><div style="font-size:${size}px;font-weight:800;line-height:1.08;letter-spacing:-1.5px">${keep(esc(title))}</div></div>
       <div style="position:absolute;left:80px;bottom:62px;font-size:30px;font-weight:800;letter-spacing:3px">AFTAB <span style="color:#E01119">AHMED</span></div>
       <div style="position:absolute;right:90px;bottom:66px;font-size:24px;color:#9E9E9E">iamaftabahmed.com</div>
     </body></html>`);

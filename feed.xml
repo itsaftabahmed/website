@@ -6,8 +6,16 @@
   <atom:link href="https://iamaftabahmed.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical guides on Google Ads, Facebook ads, lead generation and AI automation for US small businesses.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 23 Nov 2026 14:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 14:00:00 GMT</lastBuildDate>
 <!-- NEW ITEMS GO HERE (newest first) -->
+  <item>
+    <title>How to calculate your no-show rate and what no-shows really cost</title>
+    <link>https://iamaftabahmed.com/blog/no-show-rate/</link>
+    <guid isPermaLink="true">https://iamaftabahmed.com/blog/no-show-rate/</guid>
+    <pubDate>Mon, 30 Nov 2026 14:00:00 GMT</pubDate>
+    <dc:creator>Aftab Ahmed</dc:creator>
+    <description>How to calculate your no-show rate correctly, what counts as a no-show, what a normal rate is, and how to work out what missed appointments really cost.</description>
+  </item>
   <item>
     <title>How to measure your lead response time (and what a good one is)</title>
     <link>https://iamaftabahmed.com/blog/lead-response-time/</link>

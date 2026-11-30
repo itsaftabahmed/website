@@ -31,6 +31,7 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Buyer sub-question | Answered on |
 |---|---|
 | What do no-shows cost me? | `tools/no-show-cost-calculator/` |
+| How do I measure my no-show rate, and what is normal? | `blog/no-show-rate/` |
 | How many reminders and when? | `solutions/no-shows/` FAQ, `blog/reduce-dental-no-shows/`, `blog/med-spa-no-shows/` |
 | Should I take deposits? | `blog/med-spa-no-shows/` (med spa). **GAP:** deposits for other industries |
 | What can reminders say without breaking privacy rules? | `solutions/no-shows/` FAQ |

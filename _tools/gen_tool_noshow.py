@@ -101,7 +101,7 @@ page = A.head(TITLE, DESC, url, 'No-show cost calculator: what missed appointmen
   <p>Higher-value appointments make each no-show expensive even at low volume, which is why med spas, dental practices and contractors with in-home estimates feel no-shows most.</p>
 
   <h2 id="rate">How do you find your no-show rate?</h2>
-  <p>Take the last 4 weeks in your scheduling or practice software. Count booked appointments and count no-shows (people who neither came nor cancelled). Divide no-shows by booked appointments and multiply by 100. Track late cancellations separately: you may refill those slots, while a no-show slot is usually lost. Check the rate by weekday, appointment type and how far ahead the visit was booked, because visits booked weeks in advance are often the ones people forget.</p>
+  <p>Take the last 4 weeks in your scheduling or practice software. Count booked appointments and count no-shows (people who neither came nor cancelled). Divide no-shows by booked appointments and multiply by 100. Track late cancellations separately: you may refill those slots, while a no-show slot is usually lost. Check the rate by weekday, appointment type and how far ahead the visit was booked, because visits booked weeks in advance are often the ones people forget. For the counting rules, normal ranges and a worked example, see my guide on <a href="../../blog/no-show-rate/">how to calculate your no-show rate</a>.</p>
 
   <h2 id="reduce">How can you reduce no-shows?</h2>
   <ul>
