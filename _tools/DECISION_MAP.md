@@ -71,3 +71,14 @@ Update this file whenever a page is added. Paths are relative to the site root.
 ## How to use this
 - Blog run: before writing, find the topic's row here; answer that sub-question fully and link to the rows next to it.
 - New topics: turn a GAP into a line in `blog/topics.md` (or `_tools/TOOLS_GUIDE.md` for a tool). Remove the GAP mark once the page is live.
+
+## Industry: real estate
+"How do I turn portal and ad leads into appointments before another agent does?"
+| Buyer sub-question | Answered on |
+|---|---|
+| How fast should I reply to a new lead? | `industries/real-estate/` FAQ, `blog/lead-response-time/`, `blog/speed-to-lead/` |
+| How long should I keep following up? | `industries/real-estate/` FAQ, `blog/real-estate-follow-up-scripts/` |
+| What do I say in follow-up texts and emails? | `blog/real-estate-follow-up-scripts/` |
+| Will it work with my CRM (Follow Up Boss, Lofty, BoldTrail)? | `industries/real-estate/` FAQ |
+| What can I target in Facebook ads (housing category)? | `industries/real-estate/` FAQ, `blog/facebook-ads-for-real-estate-agents/` |
+| How fast should I respond to Zillow leads specifically? | **GAP:** in topics queue ("How fast should agents respond to Zillow leads?") |
