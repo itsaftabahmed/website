@@ -23,3 +23,4 @@ Answer any of these in one or two lines, in chat or as a voice note. Each answer
 
 One line per Thursday run: date, post, what was improved.
 - 2026-11-26: Why your Facebook ads get clicks but no calls: answer-first lead, symptom/cause/fix table, current Meta objective names, FAQ answers made self-contained, vague "we see" claim removed, links to the lead response time and home services ads posts, the speed to lead calculator and pricing.
+- 2026-12-03: How much do Facebook ads cost for a small business: question-style first H2 with a self-contained answer, section and FAQ openings rewritten to name their subject, Meta bidding docs added as a source (inline and in JSON-LD), minimum-budget answer made specific (Ads Manager warns below the floor), links to pricing, lead response time and Facebook ads for home services, table wrapped for phones, duplicate aside cut.
