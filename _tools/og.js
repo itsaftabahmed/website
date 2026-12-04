@@ -9,7 +9,8 @@ const slugs = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirS
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   fs.mkdirSync(W + 'images/og', { recursive: true });
   for (const s of slugs) {
-    const h = fs.readFileSync(W + 'blog/' + s + '/index.html', 'utf8');
+    const f = fs.existsSync(W + 'blog/' + s + '/index.html') ? W + 'blog/' + s + '/index.html' : W + 'tools/' + s + '/index.html';   // blog posts and tool pages
+    const h = fs.readFileSync(f, 'utf8');
     const title = (h.match(/<h1>([\s\S]*?)<\/h1>/) || [])[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
     const kicker = ((h.match(/<div class="kicker">([\s\S]*?)<\/div>/) || [])[1] || '').replace(/&amp;/g, '&');
     const size = title.length > 70 ? 58 : title.length > 50 ? 66 : 76;

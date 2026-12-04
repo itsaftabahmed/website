@@ -139,7 +139,7 @@ SOL = [
        ('How fast will I see results?', 'Fixes to tracking, pages and follow-up often show within weeks. Ad campaigns usually need a few weeks of data to settle before scaling.'),
        ('What budget do I need?', 'Your ad budget depends on your market and goals. We work out a budget from the number of customers you want and what one customer is worth to you.'),
        ('Do you need access to my ad accounts?', 'Yes, I need access to your ad accounts as a partner or admin user. You keep ownership of your accounts, pages and data the whole time.')],
-  related=[('blog/facebook-ads-clicks-but-no-calls/', 'Why your Facebook ads get clicks but no calls'), ('blog/facebook-ads-cost-small-business/', 'How much do Facebook ads cost?'), ('services/google-ads/', 'Google Ads management'), ('services/facebook-ads/', 'Facebook and Instagram ads')]),
+  related=[('tools/google-ads-budget-calculator/', 'Google Ads budget calculator'), ('blog/facebook-ads-clicks-but-no-calls/', 'Why your Facebook ads get clicks but no calls'), ('blog/facebook-ads-cost-small-business/', 'How much do Facebook ads cost?'), ('services/google-ads/', 'Google Ads management'), ('services/facebook-ads/', 'Facebook and Instagram ads')]),
  dict(slug='busywork', name='Too Much Busywork', menu='Automate busywork',
   title='Automate Busywork: Onboarding, Admin, Reviews & Reports',
   desc='Get hours back every week. I automate admin like client onboarding, data entry, review requests, invoices and reports, built around the tools you use.',

@@ -152,7 +152,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div><span>Lost revenue a year</span><b id="mcLostY">$0</b></div>
       </div>
       <div class="mc__rec"><p>A fast reply could win back about</p><b id="mcRecM">$0</b><p>a month (<span id="mcRecY">$0</span> a year)</p></div>
+      <div id="mcFor" style="color:var(--muted);font-size:13px;line-height:1.5;margin:10px 0 14px"></div>
       <a class="btn" href="../../#book" id="mcBookBtn">Get a free plan to recover this →</a>
+      <button type="button" class="btn" id="mcCopy" style="background:none;border:1px solid #3a3a3a;box-shadow:none;margin-top:10px;cursor:pointer;font-family:inherit">Copy link to this result</button>
       <form class="lead mc__lead" data-lead="calculator" data-ok="Thanks! I’ll email you a short plan for recovering these calls within one business day.">
         <b style="color:#fff;font-size:15px">Or get a free plan by email</b>
         <input name="name" placeholder="First name" autocomplete="given-name" aria-label="First name">
@@ -164,8 +166,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <h2 id="how">How is the cost of missed calls calculated?</h2>
-  <p>The calculator multiplies five numbers you control: missed calls a month (calls per week × 4.33 × the share you miss), the share of those that are new potential customers, how many of those would become customers if someone answered, and what a new customer is worth. The result is revenue you are likely losing, not money that has already left your account, so treat it as an estimate.</p>
+  <h2 id="how">How do you calculate the cost of missed calls?</h2>
+  <p>The cost of missed calls is calculated by multiplying five numbers you control: missed calls a month (calls per week × 4.33 × the share you miss), the share of those that are new potential customers, how many of those would become customers if someone answered, and what a new customer is worth. The result is revenue you are likely losing, not money that has already left your account, so treat it as an estimate.</p>
   <p>The industry presets are example values to get you started, not industry averages. Your own call log and sales records will give a far more useful answer.</p>
 
   <h2 id="find">Where do I find my real numbers?</h2>
@@ -233,14 +235,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.getElementById('mcLostY').textContent=money(lost*12);
     document.getElementById('mcRecM').textContent=money(back);
     document.getElementById('mcRecY').textContent=money(back*12);
+    document.getElementById('mcFor').textContent=calls+' calls a week × 4.33 × '+miss+'% missed × '+nw+'% new × '+bk+'% would book × '+money(val)+' = '+money(lost)+' a month.';
   }
-  document.getElementById('mcInd').addEventListener('change',function(e){set(e.target.value);});
-  ids.forEach(function(i){el[i].addEventListener('input',update);});
+  document.getElementById('mcInd').addEventListener('change',function(e){set(e.target.value);touch();});
+  var used=false,KEY={mcCalls:'calls',mcMiss:'missed',mcNew:'new',mcBook:'book',mcVal:'value',mcRec:'recover'};
+  function touch(){if(!used){used=true;(window.dataLayer=window.dataLayer||[]).push({event:'tool_used',tool:'missed-call-calculator'})}update();}
+  ids.forEach(function(i){el[i].addEventListener('input',touch);});
+  document.getElementById('mcCopy').addEventListener('click',function(){var b=this,u=location.origin+location.pathname+'?'+ids.map(function(i){return KEY[i]+'='+encodeURIComponent(el[i].value)}).join('&'),h=b.__h||(b.__h=b.innerHTML),done=function(){b.textContent='Link copied';setTimeout(function(){b.innerHTML=h},1800)};
+    (window.dataLayer=window.dataLayer||[]).push({event:'tool_result_shared',tool:'missed-call-calculator'});
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)});
   document.getElementById('mcBookBtn').addEventListener('click',function(){
     (window.dataLayer=window.dataLayer||[]).push({event:'calculator_cta',tool:'missed_call',lost_month:document.getElementById('mcLostM').textContent});
   });
   var lf=document.querySelector('.mc__lead'); if(lf) lf.leadExtra=function(){ return 'Industry: '+document.getElementById('mcInd').selectedOptions[0].text+'; calls/week '+el.mcCalls.value+'; missed '+el.mcMiss.value+'%; new '+el.mcNew.value+'%; book '+el.mcBook.value+'%; value $'+el.mcVal.value+'; lost/month '+document.getElementById('mcLostM').textContent; };
   set('dental');
+  // values shared in a link (?calls=100&missed=20 ...)
+  var q=new URLSearchParams(location.search),any=false;ids.forEach(function(i){var x=parseFloat(q.get(KEY[i]));if(isFinite(x)&&x>=0){el[i].value=x;any=true}});if(any)update();
 })();
 </script>
 <script src="../../blog/lead.js" defer></script>
