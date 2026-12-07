@@ -6,8 +6,16 @@
   <atom:link href="https://iamaftabahmed.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical guides on Google Ads, Facebook ads, lead generation and AI automation for US small businesses.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 30 Nov 2026 14:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 14:00:00 GMT</lastBuildDate>
 <!-- NEW ITEMS GO HERE (newest first) -->
+  <item>
+    <title>How much should a small business spend on Google Ads? Work it out from your numbers</title>
+    <link>https://iamaftabahmed.com/blog/google-ads-budget-small-business/</link>
+    <guid isPermaLink="true">https://iamaftabahmed.com/blog/google-ads-budget-small-business/</guid>
+    <pubDate>Mon, 07 Dec 2026 14:00:00 GMT</pubDate>
+    <dc:creator>Aftab Ahmed</dc:creator>
+    <description>Work out a Google Ads budget from what a customer is worth, your close rate, conversion rate and cost per click, with a worked roofing example.</description>
+  </item>
   <item>
     <title>How to calculate your no-show rate and what no-shows really cost</title>
     <link>https://iamaftabahmed.com/blog/no-show-rate/</link>

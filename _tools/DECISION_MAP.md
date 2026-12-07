@@ -40,7 +40,7 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Buyer sub-question | Answered on |
 |---|---|
 | Why do I get clicks but no calls? | `blog/facebook-ads-clicks-but-no-calls/` |
-| How much should I spend? | `blog/facebook-ads-cost-small-business/`, `services/google-ads/` FAQ |
+| How much should I spend? | `blog/google-ads-budget-small-business/`, `tools/google-ads-budget-calculator/`, `blog/facebook-ads-cost-small-business/`, `services/google-ads/` FAQ |
 | Google Ads or Facebook Ads for my business? | `blog/facebook-ads-for-home-services/` (short table). **GAP:** full comparison post |
 | Ads for my industry | `blog/facebook-ads-for-dentists/`, `blog/facebook-ads-for-real-estate-agents/`, `blog/facebook-ads-for-home-services/` |
 | How do I know which leads from ads become customers? | **GAP:** guide to sending lead quality back to Google Ads and Meta (Neil Patel rule 5) |
