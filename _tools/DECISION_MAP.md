@@ -82,3 +82,14 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Will it work with my CRM (Follow Up Boss, Lofty, BoldTrail)? | `industries/real-estate/` FAQ |
 | What can I target in Facebook ads (housing category)? | `industries/real-estate/` FAQ, `blog/facebook-ads-for-real-estate-agents/` |
 | How fast should I respond to Zillow leads specifically? | **GAP:** in topics queue ("How fast should agents respond to Zillow leads?") |
+
+## Industry: insurance agencies
+"How do I win quote requests before another agency does?"
+| Buyer sub-question | Answered on |
+|---|---|
+| How fast should we reply to a quote request? | `industries/insurance/` FAQ, `blog/insurance-lead-follow-up/`, `blog/lead-response-time/` |
+| Will it work with our agency management system (Applied Epic, AMS360, HawkSoft, EZLynx)? | `industries/insurance/` FAQ |
+| Can the AI give quotes or coverage advice? | `industries/insurance/` FAQ (no: licensed agents only) |
+| What are the rules for texting and calling leads? | `industries/insurance/` FAQ (short). **GAP:** plain-English consent guide |
+| What can we target in Facebook ads? | `industries/insurance/` FAQ. Post "Facebook ads for insurance agents" is in the topics queue |
+| How much should we spend on Google Ads? | `blog/google-ads-budget-small-business/`, `tools/google-ads-budget-calculator/` |

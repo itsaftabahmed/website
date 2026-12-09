@@ -33,7 +33,8 @@ POSTS = {'inslead': ('How insurance agents can follow up on quote requests faste
          'aivsans': ('AI receptionist vs answering service: which is right for your business?', 'blog/ai-receptionist-vs-answering-service/'),
          'speed': ('Speed to lead: why the first 5 minutes decide the sale', 'blog/speed-to-lead/'),
          'fbhome': ('Facebook ads for home service businesses (HVAC, plumbing, roofing)', 'blog/facebook-ads-for-home-services/'),
-         'lrt': ('How to measure your lead response time (and what a good one is)', 'blog/lead-response-time/')}
+         'lrt': ('How to measure your lead response time (and what a good one is)', 'blog/lead-response-time/'),
+         'gadsbudget': ('How much should a small business spend on Google Ads?', 'blog/google-ads-budget-small-business/')}
 
 I = [
  dict(slug='dental', name='Dental & Medical Practices', short='Dental & medical', forname='dental & medical practices', biz='practice',
@@ -312,8 +313,10 @@ I = [
   fit=['Independent agencies writing personal and commercial lines','Captive agents running their own office','Agencies buying leads or running Google and Facebook ads','Small agencies without a dedicated intake person'],
   faq=[('Can the AI give quotes or coverage advice?','No. The AI is set up for administrative tasks: replying to requests, collecting basic details, answering general questions about your agency and booking calls. Coverage recommendations and quotes come from your licensed agents, in line with your state\'s licensing rules.'),
        ('What about consent rules for texting and calling leads?','Automated texts and calls are regulated under the TCPA and state laws, so forms are set up to collect clear consent, messages include opt-out instructions, and replies go only to people who contacted you. Your own compliance review and any carrier marketing rules still apply.'),
-       ('Does it work with our agency management system or CRM?','Often, yes. Many agency management systems and CRMs can connect directly or through automation platforms. Where they can\'t, leads can go to a simple CRM or shared calendar with alerts to your team.')],
-  rel=['lg','ai','inslead','aivsans','speed']),
+       ('Does it work with our agency management system or CRM?','Lead follow-up for insurance agencies often works with the agency management system you already use. Systems such as Applied Epic, Vertafore AMS360, HawkSoft and EZLynx, and most CRMs, can connect directly or through an automation platform. Where they can\'t, leads go to a simple CRM or shared calendar with alerts to your team.'),
+       ('How fast should an insurance agency reply to a quote request?','An insurance agency should reply to an online quote request within minutes, because shoppers often request quotes from several agencies at once and talk to whoever answers first. An automatic text within a minute that confirms the request and offers call times, followed by a licensed agent\'s call, is a realistic standard even when agents are busy.'),
+       ('Are there special rules for insurance ads on Facebook and Instagram?','Insurance ads on Facebook and Instagram that reach US audiences run under Meta\'s financial products and services special ad category, which restricts targeting options such as age, gender and ZIP code, and Meta\'s financial services policy requires insurance ads to target people 18 or older. Homeowners insurance ads may also fall under the housing category. Agencies reach the right people with location radius, a clear offer and fast follow-up instead of narrow targeting.')],
+  rel=['lg','ai','gadsbudget','inslead','lrt']),
  dict(slug='flooring', name='Flooring Companies', short='Flooring', forname='flooring companies', biz='company', who='homeowner',
   title='Lead Follow-Up & Estimate Booking for Flooring Companies',
   desc='Turn flooring inquiries into booked in-home estimates. Instant replies, project questions, estimate scheduling and quote follow-up for US flooring companies.',
