@@ -169,7 +169,7 @@ SOL = [
        ('Will I need to change my software?', 'Usually you won’t need to change your software. Automations are built around the tools you already use. If a tool can’t connect, I’ll suggest the simplest alternative.'),
        ('Is my data safe?', 'Automations use the official connections of your tools, and sensitive documents stay in your secure systems. You keep ownership of every account.'),
        ('What if something breaks?', 'Automations are tested before launch and set to alert someone if a step fails, so problems get noticed and fixed quickly.')],
-  related=[('blog/accounting-client-onboarding-automation/', 'How to automate client onboarding at an accounting firm'), ('solutions/lead-follow-up/', 'Fix slow follow-up'), ('services/ai-automation/', 'AI automation and AI chatbots'), ('industries/accounting/', 'Automation for accounting and CPA firms')]),
+  related=[('tools/automation-quiz/', 'Free quiz: what should you automate first?'), ('blog/accounting-client-onboarding-automation/', 'How to automate client onboarding at an accounting firm'), ('solutions/lead-follow-up/', 'Fix slow follow-up'), ('services/ai-automation/', 'AI automation and AI chatbots'), ('industries/accounting/', 'Automation for accounting and CPA firms')]),
 ]
 
 COST_Q = 'How much does it cost?'

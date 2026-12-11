@@ -64,7 +64,7 @@ def news():
     crumb = re.search(r'<nav class="crumbs".*?</a><span>/</span>([^<]+)</nav>', open(f'{ROOT}/{path}index.html').read(), re.S)
     label = crumb.group(1).strip() if crumb else short(title, 26)   # the post's short breadcrumb title
     guide = 'New guide: ' + (label if label[:2].isupper() else label[:1].upper() + label[1:])   # keep acronyms like AI
-    return [('tools/google-ads-budget-calculator/', 'New: Google Ads budget', 'New free tool: Google Ads budget calculator', 'calc'),
+    return [('tools/automation-quiz/', 'New: automation quiz', 'New free quiz: what should you automate first?', 'calc'),
             (path, guide, guide, 'guide'),
             ('#book', 'Taking new clients this month', 'Taking new clients: book a free call', 'cal')]
 

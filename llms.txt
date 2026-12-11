@@ -39,6 +39,7 @@
 ## Free tools
 - [AI receptionist live demo](https://iamaftabahmed.com/demo/): chat with an example AI receptionist for a dental office, HVAC company, law firm, med spa or real estate agency and watch it answer and book an appointment
 - [Free tools](https://iamaftabahmed.com/tools/): all free calculators and demos for service businesses
+- [What should you automate first? (quiz)](https://iamaftabahmed.com/tools/automation-quiz/): 7 quick questions about calls, leads, appointments, ads and admin that rank five common problems for a service business and recommend the first one to automate
 - [Google Ads budget calculator](https://iamaftabahmed.com/tools/google-ads-budget-calculator/): work backwards from the new customers you want, your close rate, conversion rate and cost per click to a monthly and daily Google Ads budget and cost per customer
 - [No-show cost calculator](https://iamaftabahmed.com/tools/no-show-cost-calculator/): estimate what missed appointments cost a practice or service business each month and year, and what cutting the no-show rate is worth
 - [Speed to lead calculator](https://iamaftabahmed.com/tools/speed-to-lead-calculator/): estimate how many leads wait too long for a reply and the extra customers and revenue from answering within 5 minutes
