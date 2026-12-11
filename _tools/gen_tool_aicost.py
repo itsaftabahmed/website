@@ -237,14 +237,14 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
     $('acFor').textContent=Math.round(calls).toLocaleString('en-US')+' answered calls × '+mins+' min = '+Math.round(calls*mins).toLocaleString('en-US')+' minutes a month. First year on the lowest option: '+money(c[k]*12+v('acSetup'))+(v('acSetup')?' including setup':'')+'.';
     $('acBusyOut').innerHTML=v('acBusy')?('In your busiest month ('+Math.round(calls*busy).toLocaleString('en-US')+' calls) the lowest option is <b>'+NAMES[kb]+'</b> at <b>'+money(cb[kb])+'</b>.'+(kb!==k?' That is a different plan type than a normal month, so check both.':'')):'Set a busiest-month increase above to see whether the cheapest plan type changes.';
   }}
-  function touch(){{if(!used){{used=true;(window.dataLayer=window.dataLayer||[]).push({{event:'tool_used',tool:'{SLUG}'}})}}update()}}
+  function touch(){{if(!used){{used=true;(window.gtag&&gtag('event','tool_used',{{tool:'{SLUG}'}}))}}update()}}
   function link(){{var q=R.concat(N).map(function(i){{return KEY[i]+'='+encodeURIComponent($(i).value)}}).join('&');return location.origin+location.pathname+'?'+q}}
   $('acInd').addEventListener('change',function(e){{var p=P[e.target.value];$('acCalls').value=p[0];$('acMins').value=p[1];touch()}});
   R.concat(N).forEach(function(i){{$(i).addEventListener('input',touch)}});
   $('acCopy').addEventListener('click',function(){{var b=this,u=link(),h=b.__h||(b.__h=b.innerHTML),done=function(){{b.textContent='Link copied';setTimeout(function(){{b.innerHTML=h}},1800)}};
-    (window.dataLayer=window.dataLayer||[]).push({{event:'tool_result_shared',tool:'{SLUG}'}});
+    (window.gtag&&gtag('event','tool_result_shared',{{tool:'{SLUG}'}}));
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){{prompt('Copy this link',u)}});else prompt('Copy this link',u)}});
-  $('acBook').addEventListener('click',function(){{(window.dataLayer=window.dataLayer||[]).push({{event:'calculator_cta',tool:'{SLUG}',lowest:$('acBest').textContent}})}});
+  $('acBook').addEventListener('click',function(){{(window.gtag&&gtag('event','calculator_cta',{{tool:'{SLUG}',lowest:$('acBest').textContent}}))}});
   var lf=document.querySelector('.ac__lead');if(lf)lf.leadExtra=function(){{return 'Industry: '+$('acInd').selectedOptions[0].text+'; calls/mo '+$('acCalls').value+'; avg min '+$('acMins').value+'; AI share '+$('acShare').value+'%; busy +'+$('acBusy').value+'%; lowest '+$('acBest').textContent+' '+$('acBestL').textContent+'; rates flat '+$('acFlat').value+', /min '+$('acPm').value+', /call '+$('acPc').value+', bundle '+$('acBp').value+'/'+$('acBm').value+'min/'+$('acBo').value}};
   // defaults, then any values shared in the link (?calls=300&mins=2 ...)
   $('acCalls').value=300;$('acMins').value=2;$('acShare').value=100;$('acBusy').value=30;

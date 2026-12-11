@@ -201,12 +201,12 @@ page = A.head(TITLE, DESC, url, 'What should you automate first? Free quiz for s
     $('qzGo').href=p[2];$('qzGo').setAttribute('aria-label','See how to fix '+p[0].toLowerCase());
     $('qzFor').textContent='Your scores: '+best.map(function(k){{return PROB[k][0]+' '+s[k]}}).join(', ')+'. Highest score is your first fix; a tie goes to the fix that usually pays back fastest.';
   }}
-  form.addEventListener('change',function(){{if(!used){{used=true;(window.dataLayer=window.dataLayer||[]).push({{event:'tool_used',tool:'{SLUG}'}})}}update()}});
+  form.addEventListener('change',function(){{if(!used){{used=true;(window.gtag&&gtag('event','tool_used',{{tool:'{SLUG}'}}))}}update()}});
   function link(){{return location.origin+location.pathname+'?a='+ans().map(function(x){{return x<0?'x':x}}).join('')}}
   $('qzCopy').addEventListener('click',function(){{var b=this,u=link(),h=b.__h||(b.__h=b.innerHTML),done=function(){{b.textContent='Link copied';setTimeout(function(){{b.innerHTML=h}},1800)}};
-    (window.dataLayer=window.dataLayer||[]).push({{event:'tool_result_shared',tool:'{SLUG}'}});
+    (window.gtag&&gtag('event','tool_result_shared',{{tool:'{SLUG}'}}));
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){{prompt('Copy this link',u)}});else prompt('Copy this link',u)}});
-  $('qzGo').addEventListener('click',function(){{(window.dataLayer=window.dataLayer||[]).push({{event:'calculator_cta',tool:'{SLUG}',result:$('qzFirst').textContent}})}});
+  $('qzGo').addEventListener('click',function(){{(window.gtag&&gtag('event','calculator_cta',{{tool:'{SLUG}',result:$('qzFirst').textContent}}))}});
   var lf=document.querySelector('.ac__lead');if(lf)lf.leadExtra=function(){{var a=ans(),s=score(a);return 'Answers: '+Q.map(function(q,i){{var c=form.querySelector('input[name="'+q+'"]:checked');return q+'='+(c?c.parentNode.textContent:'-')}}).join('; ')+'; scores: '+ORDER.map(function(k){{return PROB[k][0]+' '+s[k]}}).join(', ')+'; first fix: '+$('qzFirst').textContent}};
   // answers shared in the link (?a=0123012, x = not answered)
   var q=new URLSearchParams(location.search).get('a');if(q)q.split('').forEach(function(c,i){{if(i<Q.length&&/\\d/.test(c)){{var r=form.querySelector('input[name="'+Q[i]+'"][value="'+c+'"]');if(r)r.checked=true}}}});

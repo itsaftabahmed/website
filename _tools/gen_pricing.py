@@ -191,13 +191,13 @@ VSCRIPT = '''<script>
   function close(){vm.classList.remove('on');pl.innerHTML='';if(last)last.focus()}
   document.querySelectorAll('.pc__vid').forEach(function(b){b.addEventListener('click',function(){
     last=b;pl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(b.dataset.vid)+'?autoplay=1&rel=0" title="'+b.dataset.title+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-    vm.classList.add('on');vm.querySelector('.vm__x').focus();(window.dataLayer=window.dataLayer||[]).push({event:'plan_video_play',plan:b.dataset.title});
+    vm.classList.add('on');vm.querySelector('.vm__x').focus();(window.gtag&&gtag('event','plan_video_play',{plan:b.dataset.title}));
   })});
   vm.addEventListener('click',function(e){if(e.target===vm||e.target.classList.contains('vm__x'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vm.classList.contains('on'))close()});
   var cmp=document.querySelector('.cmp');   // phones: the comparison shows one plan at a time
   document.querySelectorAll('.cmp-tabs button').forEach(function(b,i,all){b.addEventListener('click',function(){cmp.dataset.p=b.dataset.p;all.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})})});
-  document.querySelectorAll('.pc .btn[data-plan]').forEach(function(a){a.addEventListener('click',function(){(window.dataLayer=window.dataLayer||[]).push({event:'plan_cta',plan:a.dataset.plan})})});
+  document.querySelectorAll('.pc .btn[data-plan]').forEach(function(a){a.addEventListener('click',function(){(window.gtag&&gtag('event','plan_cta',{plan:a.dataset.plan}))})});
 })();
 </script>'''
 page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../') + f'''

@@ -161,14 +161,14 @@ page = A.head(TITLE, DESC, url, 'No-show cost calculator: what missed appointmen
     $('nsMissed').textContent=Math.round(missed).toLocaleString('en-US');$('nsMonth').textContent=money(month);$('nsSave').textContent=money(save);$('nsSaveY').textContent=money(save*12);
     $('nsFor').textContent=v('nsAppts')+' a week × 4.33 × '+Math.round(r*100)+'% no-shows × '+money(val)+' × '+Math.round(keep*100)+'% not rebooked = '+money(month)+' a month.'+(t>=r?' Set the target below your current rate to see what you win back.':'');
   }}
-  function touch(){{if(!used){{used=true;(window.dataLayer=window.dataLayer||[]).push({{event:'tool_used',tool:'{SLUG}'}})}}update()}}
+  function touch(){{if(!used){{used=true;(window.gtag&&gtag('event','tool_used',{{tool:'{SLUG}'}}))}}update()}}
   function link(){{var q=R.concat(N).map(function(i){{return KEY[i]+'='+encodeURIComponent($(i).value)}}).join('&');return location.origin+location.pathname+'?'+q}}
   $('nsInd').addEventListener('change',function(e){{var p=P[e.target.value];$('nsAppts').value=p[0];$('nsRate').value=p[1];$('nsTarget').value=Math.max(0,Math.round(p[1]/2));$('nsVal').value=p[2];touch()}});
   R.concat(N).forEach(function(i){{$(i).addEventListener('input',touch)}});
   $('nsCopy').addEventListener('click',function(){{var b=this,u=link(),h=b.__h||(b.__h=b.innerHTML),done=function(){{b.textContent='Link copied';setTimeout(function(){{b.innerHTML=h}},1800)}};
-    (window.dataLayer=window.dataLayer||[]).push({{event:'tool_result_shared',tool:'{SLUG}'}});
+    (window.gtag&&gtag('event','tool_result_shared',{{tool:'{SLUG}'}}));
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){{prompt('Copy this link',u)}});else prompt('Copy this link',u)}});
-  $('nsBook').addEventListener('click',function(){{(window.dataLayer=window.dataLayer||[]).push({{event:'calculator_cta',tool:'{SLUG}',yearly:$('nsYear').textContent}})}});
+  $('nsBook').addEventListener('click',function(){{(window.gtag&&gtag('event','calculator_cta',{{tool:'{SLUG}',yearly:$('nsYear').textContent}}))}});
   var lf=document.querySelector('.ac__lead');if(lf)lf.leadExtra=function(){{return 'Industry: '+$('nsInd').selectedOptions[0].text+'; appts/wk '+$('nsAppts').value+'; no-show '+$('nsRate').value+'%; target '+$('nsTarget').value+'%; visit $'+$('nsVal').value+'; rebook '+$('nsRebook').value+'%; yearly loss '+$('nsYear').textContent+'; won back/yr '+$('nsSaveY').textContent}};
   // defaults, then any values shared in the link (?appts=100&rate=12 ...)
   $('nsAppts').value=100;$('nsRate').value=12;$('nsTarget').value=6;

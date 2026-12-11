@@ -239,13 +239,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   document.getElementById('mcInd').addEventListener('change',function(e){set(e.target.value);touch();});
   var used=false,KEY={mcCalls:'calls',mcMiss:'missed',mcNew:'new',mcBook:'book',mcVal:'value',mcRec:'recover'};
-  function touch(){if(!used){used=true;(window.dataLayer=window.dataLayer||[]).push({event:'tool_used',tool:'missed-call-calculator'})}update();}
+  function touch(){if(!used){used=true;(window.gtag&&gtag('event','tool_used',{tool:'missed-call-calculator'}))}update();}
   ids.forEach(function(i){el[i].addEventListener('input',touch);});
   document.getElementById('mcCopy').addEventListener('click',function(){var b=this,u=location.origin+location.pathname+'?'+ids.map(function(i){return KEY[i]+'='+encodeURIComponent(el[i].value)}).join('&'),h=b.__h||(b.__h=b.innerHTML),done=function(){b.textContent='Link copied';setTimeout(function(){b.innerHTML=h},1800)};
-    (window.dataLayer=window.dataLayer||[]).push({event:'tool_result_shared',tool:'missed-call-calculator'});
+    (window.gtag&&gtag('event','tool_result_shared',{tool:'missed-call-calculator'}));
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)});
   document.getElementById('mcBookBtn').addEventListener('click',function(){
-    (window.dataLayer=window.dataLayer||[]).push({event:'calculator_cta',tool:'missed_call',lost_month:document.getElementById('mcLostM').textContent});
+    (window.gtag&&gtag('event','calculator_cta',{tool:'missed_call',lost_month:document.getElementById('mcLostM').textContent}));
   });
   var lf=document.querySelector('.mc__lead'); if(lf) lf.leadExtra=function(){ return 'Industry: '+document.getElementById('mcInd').selectedOptions[0].text+'; calls/week '+el.mcCalls.value+'; missed '+el.mcMiss.value+'%; new '+el.mcNew.value+'%; book '+el.mcBook.value+'%; value $'+el.mcVal.value+'; lost/month '+document.getElementById('mcLostM').textContent; };
   set('dental');

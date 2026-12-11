@@ -261,14 +261,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('gaCpl').textContent=money(cpc/cv);$('gaCpa').textContent=c?money(month/c):'$0';$('gaRev').textContent=money(c*val);
     $('gaFor').textContent=c+' customers ÷ '+Math.round(k*100)+'% close ÷ '+(cv*100).toFixed(cv*100%1?1:0)+'% conversion × $'+cpc+' a click = '+money(month)+' a month.'+(c&&val&&month/c>val?' Each customer would cost more than they are worth: raise your close or conversion rate first.':'');
   }
-  function touch(){if(!used){used=true;(window.dataLayer=window.dataLayer||[]).push({event:'tool_used',tool:'google-ads-budget-calculator'})}update()}
+  function touch(){if(!used){used=true;(window.gtag&&gtag('event','tool_used',{tool:'google-ads-budget-calculator'}))}update()}
   function link(){var q=R.concat(N).map(function(i){return KEY[i]+'='+encodeURIComponent($(i).value)}).join('&');return location.origin+location.pathname+'?'+q}
   $('gaInd').addEventListener('change',function(e){var p=P[e.target.value];$('gaCust').value=p[0];$('gaClose').value=p[1];$('gaConv').value=p[2];$('gaCpc').value=p[3];$('gaVal').value=p[4];touch()});
   R.concat(N).forEach(function(i){$(i).addEventListener('input',touch)});
   $('gaCopy').addEventListener('click',function(){var b=this,u=link(),h=b.__h||(b.__h=b.innerHTML),done=function(){b.textContent='Link copied';setTimeout(function(){b.innerHTML=h},1800)};
-    (window.dataLayer=window.dataLayer||[]).push({event:'tool_result_shared',tool:'google-ads-budget-calculator'});
+    (window.gtag&&gtag('event','tool_result_shared',{tool:'google-ads-budget-calculator'}));
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)});
-  $('gaBook').addEventListener('click',function(){(window.dataLayer=window.dataLayer||[]).push({event:'calculator_cta',tool:'google-ads-budget-calculator',monthly:$('gaMonth').textContent})});
+  $('gaBook').addEventListener('click',function(){(window.gtag&&gtag('event','calculator_cta',{tool:'google-ads-budget-calculator',monthly:$('gaMonth').textContent}))});
   var lf=document.querySelector('.ac__lead');if(lf)lf.leadExtra=function(){return 'Industry: '+$('gaInd').selectedOptions[0].text+'; customers/mo '+$('gaCust').value+'; close '+$('gaClose').value+'%; conversion '+$('gaConv').value+'%; CPC $'+$('gaCpc').value+'; customer value $'+$('gaVal').value+'; monthly budget '+$('gaMonth').textContent+'; cost per customer '+$('gaCpa').textContent};
   // defaults, then any values shared in the link (?customers=10&close=40 ...)
   $('gaCust').value=10;$('gaClose').value=40;$('gaConv').value=10;

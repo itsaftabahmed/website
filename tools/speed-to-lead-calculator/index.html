@@ -279,15 +279,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     $('slWait').textContent=Math.round(L*(1-f)).toLocaleString('en-US')+' a month';$('slNowC').textContent=one(now);$('slAfterC').textContent=one(after);$('slYear').textContent=(rev<0?'−':'')+money(Math.abs(rev)*12);
     $('slFor').textContent=L.toLocaleString('en-US')+' leads × ('+Math.round(t*100)+'% − '+Math.round(f*100)+'%) × ('+Math.round(cf*100)+'% − '+Math.round(cs*100)+'%) = '+one(extra)+' extra customers × '+money(val)+' = '+money(rev)+' a month.'+(t<=f?' Set the target above your current share to see the gain.':'');
   }
-  function touch(){if(!used){used=true;(window.dataLayer=window.dataLayer||[]).push({event:'tool_used',tool:'speed-to-lead-calculator'})}update()}
+  function touch(){if(!used){used=true;(window.gtag&&gtag('event','tool_used',{tool:'speed-to-lead-calculator'}))}update()}
   function link(){var q=R.concat(N).map(function(i){return KEY[i]+'='+encodeURIComponent($(i).value)}).join('&');return location.origin+location.pathname+'?'+q}
   $('slInd').addEventListener('change',function(e){var p=P[e.target.value];$('slLeads').value=p[0];$('slVal').value=p[1];touch()});
   $('slNow').addEventListener('change',function(e){if(e.target.value){$('slFast').value=e.target.value;touch()}});
   R.concat(N).forEach(function(i){$(i).addEventListener('input',touch)});
   $('slCopy').addEventListener('click',function(){var b=this,u=link(),h=b.__h||(b.__h=b.innerHTML),done=function(){b.textContent='Link copied';setTimeout(function(){b.innerHTML=h},1800)};
-    (window.dataLayer=window.dataLayer||[]).push({event:'tool_result_shared',tool:'speed-to-lead-calculator'});
+    (window.gtag&&gtag('event','tool_result_shared',{tool:'speed-to-lead-calculator'}));
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)});else prompt('Copy this link',u)});
-  $('slBook').addEventListener('click',function(){(window.dataLayer=window.dataLayer||[]).push({event:'calculator_cta',tool:'speed-to-lead-calculator',extra:$('slRev').textContent})});
+  $('slBook').addEventListener('click',function(){(window.gtag&&gtag('event','calculator_cta',{tool:'speed-to-lead-calculator',extra:$('slRev').textContent}))});
   var lf=document.querySelector('.ac__lead');if(lf)lf.leadExtra=function(){return 'Industry: '+$('slInd').selectedOptions[0].text+'; leads/mo '+$('slLeads').value+'; reply today: '+$('slNow').selectedOptions[0].text+'; fast now '+$('slFast').value+'%; target '+$('slTarget').value+'%; close fast '+$('slCf').value+'%, slow '+$('slCs').value+'%; job value $'+$('slVal').value+'; extra '+$('slRev').textContent+' '+$('slRevL').textContent};
   // defaults, then any values shared in the link (?leads=100&fast=20 ...)
   $('slLeads').value=100;$('slFast').value=20;$('slTarget').value=90;
