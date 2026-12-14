@@ -3,7 +3,7 @@
 # Keys: slug, date, date_h, date_s, rfc, read, title, ttag (<=60), desc (140-160), card, keywords, crumb, kicker,
 #       fpost_tag, topic_prefix, llms, lead, takeaways, toc [(id,text)], body (HTML, h2 ids match toc), faq [(q,a)],
 #       sources [(title,url)], related [(href,text)], cta_h, cta_p, social; optional posts_key + industry_slug,
-#       tool (text, path) for the free-tool box in the table of contents (default: missed call calculator).
+#       tool (text, path) and tool_label for the free-tool box in the table of contents (default: missed call calculator).
 # After running: add a link to the new post from an older post or service page (WRITING_GUIDE step 6b),
 # and run `python3 _tools/gen_industries.py` if posts_key was set.
 import json, os, re, sys, subprocess, html
@@ -49,7 +49,8 @@ rel = ''.join(f'    <li><a href="{h}">{e(t)}</a></li>\n' for h, t in c['related'
 tk = ''.join(f'<li>{e(t)}</li>' for t in c['takeaways'])
 
 tool_text, tool_href = c.get('tool', ('See what missed calls cost you each month.', 'tools/missed-call-calculator/'))   # optional key: (text, path)
-TOOL = f'    <div class="toc__tool"><b>Free tool</b><span>{tool_text}</span><a href="../../{tool_href}">Open the calculator&nbsp;→</a></div>\n'
+tool_label = c.get('tool_label', 'Open the calculator')
+TOOL = f'    <div class="toc__tool"><b>Free tool</b><span>{tool_text}</span><a href="../../{tool_href}">{tool_label}&nbsp;→</a></div>\n'
 MID = '  <div class="midcta"><div><b>Want this set up for you?</b><p>Book a free 30-minute call and I\'ll show you how it would work in your business.</p></div><a class="btn" href="../../#book">Book a free call →</a></div>\n\n'
 body = c['body'].rstrip()
 _h = [m.start() for m in re.finditer(r'  <h2 id="', body)]

@@ -6,8 +6,16 @@
   <atom:link href="https://iamaftabahmed.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Practical guides on Google Ads, Facebook ads, lead generation and AI automation for US small businesses.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 07 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 14:00:00 GMT</lastBuildDate>
 <!-- NEW ITEMS GO HERE (newest first) -->
+  <item>
+    <title>What to automate first in a service business: a simple way to decide</title>
+    <link>https://iamaftabahmed.com/blog/what-to-automate-first-small-business/</link>
+    <guid isPermaLink="true">https://iamaftabahmed.com/blog/what-to-automate-first-small-business/</guid>
+    <pubDate>Mon, 14 Dec 2026 14:00:00 GMT</pubDate>
+    <dc:creator>Aftab Ahmed</dc:creator>
+    <description>A simple way to decide what to automate first: find where customers slip away, score five common fixes and start with the one closest to revenue.</description>
+  </item>
   <item>
     <title>How much should a small business spend on Google Ads? Work it out from your numbers</title>
     <link>https://iamaftabahmed.com/blog/google-ads-budget-small-business/</link>

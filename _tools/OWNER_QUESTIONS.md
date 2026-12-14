@@ -4,6 +4,7 @@ Answer any of these in one or two lines, in chat or as a voice note. Each answer
 
 ## Waiting for an answer
 
+- **What to automate first in a service business** (`/blog/what-to-automate-first-small-business/`): When a new client asks what to automate first, what do you usually end up starting with, and what made you choose it?
 - **How much should a small business spend on Google Ads?** (`/blog/google-ads-budget-small-business/`): When a client asks how much to put into Google Ads, what starting budget do you usually suggest, and what makes you raise or cut it?
 - **How to calculate your no-show rate** (`/blog/no-show-rate/`): When you first look at a client's appointment data, which group usually has the most no-shows (for example, visits booked weeks ahead, new patients or one time slot)?
 - **How to measure your lead response time** (`/blog/lead-response-time/`): When you first measure a client's lead response time, what do you usually find, and which lead source is slowest?

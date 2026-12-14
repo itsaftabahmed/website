@@ -52,7 +52,7 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | What can be automated? | `solutions/busywork/` |
 | Client onboarding (accounting) | `blog/accounting-client-onboarding-automation/` |
 | Intake (law firms) | `blog/law-firm-client-intake/` |
-| Where do I start? | **GAP** ("What should you automate first?" quiz is in the tools queue) |
+| Where do I start? | `blog/what-to-automate-first-small-business/`, `tools/automation-quiz/` |
 | Freelancer or agency? What does it cost per month? | `solutions/*` pages ("Plans start from $297/month"). **GAP:** honest comparison page |
 
 ## Industry: home services (HVAC, plumbing, roofing, flooring)

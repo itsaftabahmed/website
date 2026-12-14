@@ -48,6 +48,7 @@
 
 ## Blog (newest first)
 <!-- NEW POSTS GO HERE -->
+- [What to automate first in a service business: a simple way to decide](https://iamaftabahmed.com/blog/what-to-automate-first-small-business/): How a small service business can decide what to automate first: the lost-customer test, a scoring table for missed calls, follow-up, no-shows, ads and busywork, and a four-week plan.
 - [How much should a small business spend on Google Ads? Work it out from your numbers](https://iamaftabahmed.com/blog/google-ads-budget-small-business/): How to set a Google Ads budget from customer value, close rate, conversion rate and cost per click, with a worked roofing example, test budgets and when to scale.
 - [How to calculate your no-show rate and what no-shows really cost](https://iamaftabahmed.com/blog/no-show-rate/): No-show rate formula, what counts as a no-show, benchmarks (AAFP goal of 5% or lower), splitting by lead time and history, and the full cost of missed appointments.
 - [How to measure your lead response time (and what a good one is)](https://iamaftabahmed.com/blog/lead-response-time/): how a small service business can measure lead response time from its CRM, phone log and inbox, why the median and the share of leads answered within 5 minutes matter more than the average, and what a good lead response time is
