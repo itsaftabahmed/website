@@ -1,4 +1,4 @@
-# Google official guidance (snapshot: October 2026)
+# Google official guidance (snapshot: December 2026)
 
 Verify time-sensitive items with a web search before quoting them; Google changes things several times a year.
 
@@ -21,7 +21,7 @@ Verify time-sensitive items with a web search before quoting them; Google change
 
 ## Core and spam updates (dates)
 - 2025 core: Mar 13–27, Jun 30–Jul 17, Dec 11–29. 2025 spam: Aug 26–Sep 21/22.
-- 2026 core: Mar 27–~Apr 8, May 21–Jun 2 (plus a Discover-only core update from Feb 5). 2026 spam: Mar 24, Jun 24, Aug 18–21, Sep 24–Oct 8 (completed Oct 8).
+- 2026 core: Mar 27–~Apr 8, May 21–Jun 2, Nov 10–Nov 24 (plus a Discover-only core update from Feb 5); December 2026 core update pre-announced Nov 24 (rollout start not yet confirmed as of Dec 15). 2026 spam: Mar 24, Jun 24, Aug 18–21, Sep 24–Oct 8 (completed Oct 8), Dec 8 (up to 1 to 2 weeks).
 - During a rollout, don't make big site changes or draw conclusions; compare Search Console after it completes.
 
 ## Structured data status
