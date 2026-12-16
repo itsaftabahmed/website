@@ -93,3 +93,14 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | What are the rules for texting and calling leads? | `industries/insurance/` FAQ (short). **GAP:** plain-English consent guide |
 | What can we target in Facebook ads? | `industries/insurance/` FAQ. Post "Facebook ads for insurance agents" is in the topics queue |
 | How much should we spend on Google Ads? | `blog/google-ads-budget-small-business/`, `tools/google-ads-budget-calculator/` |
+
+## Industry: law firms
+"How do I stop losing potential clients to the firm that answers first?"
+| Buyer sub-question | Answered on |
+|---|---|
+| How fast should we respond to a new inquiry? | `industries/law/` FAQ, `blog/law-firm-client-intake/`, `blog/lead-response-time/` |
+| Will the AI give legal advice? | `industries/law/` FAQ (no: intake only) |
+| Is intake automation confidential? | `industries/law/` FAQ |
+| Do ads and messages follow attorney advertising rules? | `industries/law/` FAQ (ABA Model Rule 7.1, state rules vary) |
+| Does it work with Clio, MyCase, PracticePanther or Lawmatics? | `industries/law/` FAQ |
+| How much should we spend on Google Ads? | `blog/google-ads-budget-small-business/`, `tools/google-ads-budget-calculator/` |
