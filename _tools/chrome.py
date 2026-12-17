@@ -76,17 +76,33 @@ def ann(up):
     return (f'<div class="ann"><a class="ann__in" href="{up}{h}"><span class="ann__new">NEW</span>'
             f'<span class="ann__msgs"><span class="ann__m on" data-href="{up}{h}">{t} <b>→</b></span></span></a></div>')
 
+IC = lambda d: f'<svg class="nav__ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="{d}"/></svg>'
+NAV_SERVICES = [('services/ai-automation/', 'AI receptionist', 'Calls, chat and booking', 'M21 11a9 9 0 0 1-13 8l-6 2 2-5a9 9 0 1 1 17-5ZM8 11h.1m4 0h.1m4 0h.1'),
+                ('services/lead-generation/', 'Lead follow-up', 'Reminders and workflows', 'M13 2 4 14h7l-1 8 10-13h-7z'),
+                ('services/google-ads/', 'Google Ads', 'Reach customers in search', 'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2 6 6 6'),
+                ('services/facebook-ads/', 'Meta ads', 'Instagram and Facebook leads', 'M4 5h16v14H4zM8 15v-3m4 3V8m4 7v-5')]
+NAV_TOOLS = [('tools/automation-quiz/', 'What to automate first', 'A 7-question quiz', 'M9 6h12M9 12h9M9 18h11M3 6h.1M3 12h.1M3 18h.1'),
+             ('tools/missed-call-calculator/', 'Missed calls', 'Estimate lost bookings', 'M5 3h4l1 5-3 2c1 3 4 6 7 7l2-3 5 1v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z'),
+             ('tools/google-ads-budget-calculator/', 'Google Ads budget', 'Work out a monthly budget', 'M5 2h14v20H5zM8 6h8M9 11h.2m5.6 0h.2M9 15h.2m5.6 0h.2M9 18h.2m5.6 0h.2'),
+             ('tools/speed-to-lead-calculator/', 'Speed to lead', 'What slow replies cost', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 6v6l4 3'),
+             ('tools/no-show-cost-calculator/', 'No-show cost', 'What missed visits cost', 'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4m-6 9 4-4m0 4-4-4'),
+             ('tools/ai-receptionist-cost-calculator/', 'AI receptionist cost', 'Compare pricing models', 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6')]
+
 def nav(up):
-    svc = ('<span class="nav__grp">Problems we solve</span>' + ''.join(f'<a href="{up}{h}">{t}<small>{d}</small></a>' for h, t, d in SOLUTIONS)
-           + '<span class="nav__grp">Services</span>' + ''.join(f'<a href="{up}{h}" class="nav__sm">{t}</a>' for h, t, d in SERVICES))
-    ind = ''.join(f'<a href="{up}{h}">{t}</a>' for h, t in INDUSTRIES) + f'<a href="{up}industries/">All industries →</a>'
-    links = ''.join(f'<a class="nav__l" href="{up}{h}">{t}</a>' for h, t in LINKS)
-    return (ann(up) + f'<header class="top"><div class="wrap"><a class="logo" href="{up}">AFTAB <span>AHMED</span></a>'
+    row = lambda h, t, d, i: f'<a class="nav__row" href="{up}{h}">{IC(i)}<span>{t}<small>{d}</small></span></a>'
+    svc = (''.join(row(*x) for x in NAV_SERVICES) + '<span class="nav__grp">Problems we solve</span>'
+           + ''.join(f'<a href="{up}{h}" class="nav__sm">{t}</a>' for h, t, d in SOLUTIONS))
+    ind = ''.join(f'<a href="{up}{h}">{t}</a>' for h, t in INDUSTRIES) + f'<a href="{up}industries/">All industries&nbsp;→</a>'
+    tools = ''.join(row(*x) for x in NAV_TOOLS) + f'<a class="nav__sm" href="{up}tools/">All free tools&nbsp;→</a>'
+    dd = lambda label, cls, body: f'<div class="nav__dd"><button type="button" class="nav__l" aria-expanded="false">{label}<svg class="nav__chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="nav__menu {cls}">{body}</div></div>'
+    return (ann(up) + f'<header class="top"><div class="wrap"><a class="logo" href="{up}"><img class="logo__mk" src="{up}assets/aa.svg" width="38" height="28" alt=""><b>AFTAB <span>AHMED</span></b></a>'
             f'<button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i></i><i></i><i></i></button>'
             f'<nav class="nav" id="siteNav" aria-label="Main">'
-            f'<div class="nav__dd"><button type="button" class="nav__l" aria-expanded="false">Solutions</button><div class="nav__menu nav__menu--sol">{svc}</div></div>'
-            f'<div class="nav__dd"><button type="button" class="nav__l" aria-expanded="false">Industries</button><div class="nav__menu nav__menu--2">{ind}</div></div>'
-            f'{links}<a class="btn" href="{up}#book">Book a call</a></nav></div></header>')
+            f'<a class="nav__l" href="{up}demo/">Demo</a>'
+            + dd('Services', 'nav__menu--sol', svc) + dd('Industries', 'nav__menu--2', ind)
+            + f'<a class="nav__l" href="{up}case-studies/">Results</a><a class="nav__l" href="{up}pricing/">Pricing</a>'
+            + dd('Tools', 'nav__menu--sol', tools)
+            + f'<a class="btn" href="{up}#book">Book a free call</a></nav></div></header>')
 
 def footer(up, bare=False):   # bare: markup only (the homepage loads its own scripts)
     col = lambda title, items: f'<div><b>{title}</b>' + ''.join(f'<a href="{h}"{x}>{t}</a>' for h, t, x in items) + '</div>'
@@ -133,6 +149,7 @@ def apply():
         t = re.sub(r'<footer[^>]*>.*?</footer>(\s*(?:<script src="[^"]*blog/(?:site|ann|book|btn)\.js[^"]*" defer></script>)+)?', lambda m: footer(up), t, 1, flags=re.S)
         if rel.startswith('blog/') and rel != 'blog/index.html': t = post_header(t, up)
         if rel == 'blog/index.html': t = blog_tiles(t)
+        t = re.sub(r'<link rel="preconnect" href="https://fonts\.g[^"]*"[^>]*>|<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*"[^>]*>', '', t)   # fonts are self-hosted (assets/*.woff2 via blog.css)
         if t != s: open(p, 'w').write(t); n += 1
     p = f'{ROOT}/404.html'; s = open(p).read()   # 404 is served from any path, so it uses absolute links
     t = re.sub(r'(<div class="ann">.*?</a></div>)?<header class="top">.*?</header>', lambda m: nav('/'), s, 1, flags=re.S)
