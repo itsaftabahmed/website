@@ -35,6 +35,7 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [x] Speed to lead: why the first 5 minutes decide the sale | speed to lead
 
 ## Queue (in publishing order)
+- [ ] Missed call text back examples for contractors, dental offices and law firms (link the generator) | missed call text back message examples
 - [ ] Lead follow-up text scripts for home service businesses | home service follow up text scripts
 - [ ] How flooring companies can book more in-home estimates | flooring estimate leads
 - [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
