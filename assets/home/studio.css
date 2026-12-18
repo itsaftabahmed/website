@@ -509,7 +509,7 @@ dialog select{border-radius:10px;font:inherit;border:1px solid #444;background-c
 
 
 /* Headline (owner's pick, Dec 2026): sentence case, two rolling words, thin progress bars */
-.hero h1.hl2{font-family:var(--display);text-transform:none;font-weight:700;font-stretch:100%;letter-spacing:-.035em;line-height:1.05;font-size:clamp(2.3rem,4.7vw,4.3rem);margin:.4em 0 .35em}
+.hero h1.hl2{font-family:var(--display);text-transform:none;font-weight:900;font-stretch:108%;letter-spacing:-.04em;line-height:1.02;font-size:clamp(2.2rem,4.6vw,4.2rem);margin:.4em 0 .35em}
 .hl2__w{display:inline-block;position:relative;vertical-align:top;overflow:hidden;height:1.22em;margin-bottom:-.18em;white-space:nowrap}
 .hl2__w>span{display:block}.hl2__in{position:absolute;left:0;top:0}
 .hl2__a{color:#ff3b45}
@@ -518,3 +518,4 @@ dialog select{border-radius:10px;font:inherit;border:1px solid #444;background-c
 .hl2__bars i.on::after{content:"";position:absolute;inset:0;background:#ff3b45;transform-origin:left;animation:hl2fill 3.6s linear forwards}
 @keyframes hl2fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.hl2__bars{display:none}}
+@media (max-width:600px){.hero h1.hl2{font-size:8.8vw}}
