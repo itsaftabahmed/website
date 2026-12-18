@@ -15,8 +15,8 @@ SOLUTIONS = [('solutions/missed-calls/', 'Stop missed calls', 'AI receptionist a
              ('solutions/no-shows/', 'Reduce no-shows', 'Reminders and easy rescheduling'),
              ('solutions/ads-not-converting/', 'Fix ads that don’t convert', 'Offer, page, tracking and follow-up'),
              ('solutions/busywork/', 'Automate busywork', 'Onboarding, admin, reviews and reports')]
-INDUSTRIES = [('industries/dental/', 'Dental &amp; medical'), ('industries/real-estate/', 'Real estate'),
-              ('industries/home-services/', 'Home services'), ('industries/law/', 'Law firms'),
+INDUSTRIES = [('industries/home-services/', 'Home services'), ('industries/dental/', 'Dental &amp; medical'),
+              ('industries/law/', 'Law firms'), ('industries/real-estate/', 'Real estate'),
               ('industries/med-spa/', 'Med spas'), ('industries/accounting/', 'Accounting &amp; CPA'),
               ('industries/chiropractic/', 'Chiropractic &amp; PT'), ('industries/insurance/', 'Insurance agencies'),
               ('industries/flooring/', 'Flooring companies')]
@@ -110,7 +110,7 @@ def footer(up, bare=False):   # bare: markup only (the homepage loads its own sc
     return (f'<footer class="ft"><div class="wrap">'
             f'<div class="ft__cta"><div><span class="ft__k">Let\'s talk</span><b>Ready for a business that <br>keeps working when you\'re not?</b></div><a class="btn" href="{up}#book">Book a free 30-minute call →</a></div>'
             f'<div class="ft__g">'
-            f'<div><a class="logo" href="{up}">AFTAB <span>AHMED</span></a><p>AI automation, ads and lead follow-up for US service businesses.</p><div class="ft__soc">{soc}</div></div>'
+            f'<div><a class="logo" href="{up}">AFTAB <span>AHMED</span></a><p>More booked jobs, patients and cases for home service companies, medical practices and law firms.</p><div class="ft__soc">{soc}</div></div>'
             + col('Solutions', [(up + h, t, '') for h, t, d in SOLUTIONS])
             + col('Services', [(up + h, t, '') for h, t, d in SERVICES])
             + col('Industries', [(up + h, t, '') for h, t in INDUSTRIES[:4]] + [(up + 'industries/', 'All industries →', '')])

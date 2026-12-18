@@ -79,9 +79,12 @@ Shortcut: write the post as a config file outside the repo and run `python3 _too
 9. Commit with message `Blog: <title>` and push to **both** the working branch and `main` (`git push origin HEAD:main`). Retry pushes on network errors.
 
 
-## Focus industries (owner decision, 2026-11-22)
+## Positioning and focus industries (owner decision, updated 2026-12-18)
 
-Most new posts should serve the focus industries: **home services** (HVAC, roofing, flooring, plumbing), **dental and medical practices**, **real estate** and **insurance**, or be general posts every service business can use. When the next unchecked topic in `blog/topics.md` is for a non-focus industry and a focus or general topic is further down, take the focus or general one first (tick it) and leave the other in place. When adding new topics, add them for focus industries or general use only.
+Positioning: outcome-focused. Aftab owns the outcome: more booked jobs, new patients and signed cases, judged on booked appointments, not clicks or tasks. Frame posts around that result (calls answered, leads booked, appointments kept). Never promise a guarantee or specific numbers unless the owner confirms them.
+
+
+Most new posts should serve the focus industries: **home services** (HVAC, plumbing, roofing, electrical, flooring), **medical and dental practices** ("doctors") and **law firms**, or be general posts every service business can use. When the next unchecked topic in `blog/topics.md` is for a non-focus industry and a focus or general topic is further down, take the focus or general one first (tick it) and leave the other in place. When adding new topics, add them for focus industries or general use only.
 
 ## Google AI search rules (from Neil Patel, "Google's New Rules for Getting Customers", Nov 2026)
 

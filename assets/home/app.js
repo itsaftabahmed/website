@@ -7,7 +7,7 @@ const hero=$('.hero');
 let movingIntro=true, cycle=0;
 if(!minimal) {
   new IntersectionObserver(([e])=>{movingIntro=e.isIntersecting}).observe(hero);
-  const word=$('#outcome'), outcomes=['runs itself.','calls back.','books jobs.','follows up.'];
+  const word=$('#outcome'), outcomes=['booked jobs.','new patients.','signed cases.'];
   setInterval(()=>{
     if(!movingIntro||document.hidden||$('dialog[open]'))return;
     // Move the two phrases together so the end of the headline stays visible.

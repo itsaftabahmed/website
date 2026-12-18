@@ -8,7 +8,7 @@ Audience: US small-business owners in that industry. Voice: Aftab Ahmed, plain, 
 
 **New industry pages are paused.** The site has 9 industry pages, which is enough for a new site with few backlinks: depth now beats breadth, and many look-alike pages risk being treated as low-value. Do not build pages from the queue below unless the owner asks.
 
-**Focus industries** (they have real case studies and existing posts): **home services** (HVAC, roofing, flooring, plumbing), **dental and medical practices**, **real estate** and **insurance**. Three of every four runs improve a focus page; every fourth run improves one of the others (accounting, chiropractic, med spa, law, flooring).
+**Focus industries** (they have real case studies and existing posts): **home services** (HVAC, plumbing, roofing, electrical, flooring), **medical and dental practices** ("doctors") and **law firms**. Three of every four runs improve a focus page (home-services, dental, law; flooring counts as home services); every fourth run improves one of the others (real estate, insurance, accounting, chiropractic, med spa). Focus changed 2026-12-18 by the owner.
 
 ## Queue (paused, kept for later)
 
@@ -86,3 +86,4 @@ Make the chosen page clearly more useful than a generic agency page for that ind
 - 2026-12-02: real-estate deepened: 3 new self-contained FAQs (reply speed, how long to follow up, Meta housing special ad category targeting limits), CRM FAQ now names Follow Up Boss, Lofty and BoldTrail, Related now links the lead response time post; buyer questions added to `_tools/DECISION_MAP.md`
 - 2026-12-09: insurance deepened: 2 new self-contained FAQs (quote-request reply speed; Meta financial products and services special ad category and 18+ targeting for insurance ads), agency management FAQ now names Applied Epic, Vertafore AMS360, HawkSoft and EZLynx, Related now links the Google Ads budget and lead response time posts; buyer questions added to `_tools/DECISION_MAP.md`
 - 2026-12-16: law deepened (fourth run, non-focus page): 2 new self-contained FAQs (reply speed for new inquiries; Clio, MyCase, PracticePanther and Lawmatics fit), all three existing FAQ answers rewritten to name their subject, advertising FAQ now cites ABA Model Rule 7.1, Related now links the lead response time and Google Ads budget posts; buyer questions added to `_tools/DECISION_MAP.md`
+- 2026-12-18: owner changed positioning to outcome-focused and the focus to home services, medical and dental practices and law firms (real estate and insurance move to non-focus)

@@ -35,32 +35,50 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [x] Speed to lead: why the first 5 minutes decide the sale | speed to lead
 
 ## Queue (in publishing order)
+- [ ] Lead follow-up text scripts for home service businesses | home service follow up text scripts
+- [ ] How flooring companies can book more in-home estimates | flooring estimate leads
+- [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
+- [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
+- [ ] Facebook ads for law firms: what works and what gets rejected | facebook ads for lawyers
+- [ ] Facebook ads for flooring companies: what actually works | facebook ads for flooring
+- [ ] Is an AI receptionist HIPAA compliant? What dental practices should know | hipaa compliant ai receptionist
+- [ ] Dental front desk phone scripts that book more new patients | dental phone scripts
+- [ ] AI receptionist for law firms: answer every new case call | ai receptionist for law firms
+- [ ] How contractors can follow up on quotes and win more jobs | contractor quote follow up
+- [ ] How to follow up on flooring quotes and win more jobs | flooring quote follow up
+- [ ] Why patients drop off care plans (and how to keep them coming back) | chiropractic patient retention
+- [ ] Google Ads for flooring stores and installers | google ads for flooring
+- [ ] AI intake for law firms: what it can and can't do | ai intake for law firms
+- [ ] Google Ads for dentists: keywords, budgets and landing pages | google ads for dentists
+- [ ] Google Ads for plumbers, HVAC and home services | google ads for hvac
+- [ ] Google Ads for law firms on a small budget | google ads for law firms
+- [ ] How to get more new dental patients without discounting | how to get more dental patients
+- [ ] Local Services Ads for plumbers and HVAC companies | local services ads hvac
+- [ ] Missed calls at a law firm: the hidden cost and the fix | law firm missed calls
+- [ ] Lead generation for dentists: 9 channels compared | dental lead generation
+- [ ] Lead generation for home service businesses | home services lead generation
+- [ ] Lead generation for law firms | law firm lead generation
+- [ ] Booking automation for home service businesses | home service booking automation
+- [ ] Lead follow-up for personal injury firms | personal injury lead follow up
+- [ ] AI for dental practices: practical use cases | ai for dental practices
+- [ ] AI for home service businesses | ai for home service business
+- [ ] Marketing for dental practices: the complete 2026 playbook | dental practice marketing
+- [ ] Marketing for home service businesses: the complete 2026 playbook | home service marketing
 - [ ] Google Ads vs Facebook Ads for local service businesses: which fits which job | google ads vs facebook ads for local business
 - [ ] How to tell Google Ads which leads became customers (offline conversion import for service businesses) | google ads offline conversion import small business
 - [ ] Google AI Max for small businesses: what it changes and what to check before you turn it on | google ai max small business
-- [ ] Lead follow-up text scripts for home service businesses | home service follow up text scripts
 - [ ] Facebook ads for accountants and CPA firms | facebook ads for accountants
-- [ ] How flooring companies can book more in-home estimates | flooring estimate leads
-- [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
 - [ ] What can an AI chatbot actually do for a service business? | ai chatbot for small business
 - [ ] Google Ads vs Facebook Ads for local service businesses | google ads vs facebook ads for local business
 - [ ] Virtual receptionist vs AI receptionist: which is better for a small business? | virtual receptionist vs ai receptionist
 - [ ] Facebook ads for med spas and aesthetic clinics | facebook ads for med spa
 - [ ] How to reduce no-shows at a chiropractic clinic | chiropractic no shows
-- [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
-- [ ] Facebook ads for law firms: what works and what gets rejected | facebook ads for lawyers
 - [ ] AI automation for small businesses: where to start | ai automation for small business
-- [ ] Facebook ads for flooring companies: what actually works | facebook ads for flooring
-- [ ] Is an AI receptionist HIPAA compliant? What dental practices should know | hipaa compliant ai receptionist
-- [ ] Dental front desk phone scripts that book more new patients | dental phone scripts
 - [ ] Facebook ads for insurance agents: what works and what gets rejected | facebook ads for insurance agents
 - [ ] How to choose an AI receptionist: questions to ask before you buy | best ai receptionist for small business
 - [ ] Missed call text back vs voicemail: what customers actually do | missed call text back vs voicemail
 - [ ] How fast should agents respond to Zillow leads? | zillow lead response time
-- [ ] AI receptionist for law firms: answer every new case call | ai receptionist for law firms
 - [ ] How much do Google Ads cost for a small business in the US? | google ads cost small business
-- [ ] How contractors can follow up on quotes and win more jobs | contractor quote follow up
-- [ ] How to follow up on flooring quotes and win more jobs | flooring quote follow up
 - [ ] Med spa advertising: what works on Google, Facebook and Instagram | med spa advertising
 - [ ] Tax season workflow automation for CPA firms | tax season automation
 - [ ] Lead generation for small businesses: the complete 2026 guide | lead generation for small business
@@ -68,61 +86,43 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] CRM vs spreadsheet for lead follow-up: when to switch | crm vs spreadsheet for small business
 - [ ] Med spa lead follow-up: turning Instagram leads into bookings | med spa lead follow up
 - [ ] Marketing for med spas: the complete 2026 playbook | med spa marketing
-- [ ] Why patients drop off care plans (and how to keep them coming back) | chiropractic patient retention
 - [ ] How insurance agencies can automate renewal reminders and reviews | insurance renewal reminders
-- [ ] Google Ads for flooring stores and installers | google ads for flooring
 - [ ] AI receptionist for med spas: booking consultations around the clock | ai receptionist for med spa
-- [ ] AI intake for law firms: what it can and can't do | ai intake for law firms
 - [ ] Why your website gets traffic but no leads | website traffic but no leads
-- [ ] Google Ads for dentists: keywords, budgets and landing pages | google ads for dentists
 - [ ] Google Ads for real estate: what actually works | google ads for real estate
 - [ ] Facebook Lead Forms vs landing pages: which gets better leads? | facebook lead forms vs landing page
-- [ ] Google Ads for plumbers, HVAC and home services | google ads for hvac
 - [ ] Facebook ad account disabled? What to do next | facebook ad account disabled
 - [ ] Why your Facebook leads never answer the phone | facebook leads not answering
 - [ ] Google Ads for med spas and cosmetic clinics | google ads for med spa
 - [ ] Buying insurance leads vs generating your own: what agents should know | buying insurance leads
 - [ ] Google Ads for chiropractors: what to bid on and what to skip | google ads for chiropractors
-- [ ] Google Ads for law firms on a small budget | google ads for law firms
 - [ ] Google Ads vs Facebook ads: which is better for leads? | google ads vs facebook ads for leads
-- [ ] How to get more new dental patients without discounting | how to get more dental patients
 - [ ] Best CRM for real estate agents: how to choose | best crm for real estate agents
 - [ ] How to write a Facebook ad offer people actually act on | facebook ad offer examples
-- [ ] Local Services Ads for plumbers and HVAC companies | local services ads hvac
 - [ ] How accountants can win new clients year-round | how to get accounting clients
 - [ ] Meta Pixel and Conversions API explained for business owners | meta conversions api setup
 - [ ] AI for med spas: booking, rebooking and reviews | ai for med spa
-- [ ] Missed calls at a law firm: the hidden cost and the fix | law firm missed calls
 - [ ] Why your Facebook cost per lead keeps going up | facebook cost per lead increasing
-- [ ] Lead generation for dentists: 9 channels compared | dental lead generation
 - [ ] Lead generation for real estate agents in 2026 | real estate lead generation
 - [ ] Facebook ad creative that converts: 12 angles to test | facebook ad creative ideas
-- [ ] Lead generation for home service businesses | home services lead generation
 - [ ] Lead generation for accounting firms | lead generation for accountants
 - [ ] Retargeting on Facebook: bringing back visitors who didn't book | facebook retargeting small business
-- [ ] Lead generation for law firms | law firm lead generation
 - [ ] Advantage+ campaigns: should small businesses use them? | advantage plus campaigns small business
 - [ ] Open house follow-up: turning sign-ins into clients | open house follow up
 - [ ] Instagram ads vs Facebook ads for local businesses | instagram ads vs facebook ads
-- [ ] Booking automation for home service businesses | home service booking automation
 - [ ] Automating document collection for accountants | client document collection automation
 - [ ] How to scale Facebook ads without killing performance | how to scale facebook ads
 - [ ] Instagram marketing for med spas that brings in bookings | med spa instagram marketing
-- [ ] Lead follow-up for personal injury firms | personal injury lead follow up
 - [ ] Video ads for small businesses: a simple production guide | video ads for small business
-- [ ] AI for dental practices: practical use cases | ai for dental practices
 - [ ] AI for real estate agents: tools and workflows | ai for real estate agents
 - [ ] Why your Google Ads get clicks but no conversions | google ads clicks no conversions
-- [ ] AI for home service businesses | ai for home service business
 - [ ] AI for accountants and bookkeepers | ai for accountants
 - [ ] Local Services Ads vs Google Search ads explained | local services ads vs google ads
 - [ ] Negative keywords: the fastest way to stop wasting ad spend | google ads negative keywords
 - [ ] Performance Max for small businesses: worth it or not? | performance max small business
 - [ ] How to set up Google Ads conversion tracking (calls and forms) | google ads conversion tracking
-- [ ] Marketing for dental practices: the complete 2026 playbook | dental practice marketing
 - [ ] Marketing for real estate agents: the complete 2026 playbook | real estate marketing ideas
 - [ ] Google Ads Quality Score explained in plain English | google ads quality score
-- [ ] Marketing for home service businesses: the complete 2026 playbook | home service marketing
 - [ ] Marketing for accounting firms: the complete 2026 playbook | accounting firm marketing
 - [ ] Call-only and call ads: getting more phone calls from Google | google call ads
 - [ ] Google Ads audit checklist: 20 things to check this week | google ads audit checklist
