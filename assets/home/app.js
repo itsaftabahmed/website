@@ -7,21 +7,32 @@ const hero=$('.hero');
 let movingIntro=true, cycle=0;
 if(!minimal) {
   new IntersectionObserver(([e])=>{movingIntro=e.isIntersecting}).observe(hero);
-  const word=$('#outcome'), outcomes=['booked jobs.','new patients.','signed cases.'];
+  // Headline: each problem gets crossed out, then its outcome rolls in (Dec 2026, owner request)
+  const P=[['Missed calls','booked jobs.'],['Cold leads','new patients.'],['No-shows','kept visits.'],['Slow intake','signed cases.'],['Ad waste','real calls.']];
+  const prob=$('#problem'),word=$('#outcome'),tabs=nodes('.hl__tab');
+  const roll=(el,text)=>{
+    const prev=document.createElement('span');prev.className='leaving-word'+(el===prob?' leaving-prob':'');prev.textContent=el.textContent;
+    el.parentElement.after(prev);el.textContent=text;
+    const t={duration:510,easing:'cubic-bezier(.69,.04,.21,1)'};
+    const mv=prev.animate([{transform:'translateY(0)'},{transform:'translateY(-108%)'}],t);
+    el.parentElement.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],t);
+    mv.onfinish=mv.oncancel=()=>prev.remove();
+  };
+  let timers=[];
+  const show=(n,first)=>{
+    timers.forEach(clearTimeout);timers=[];cycle=n;
+    tabs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});
+    prob.classList.remove('struck');
+    if(!first)roll(prob,P[n][0]);
+    timers.push(setTimeout(()=>prob.classList.add('struck'),first?1700:700));
+    if(!first)timers.push(setTimeout(()=>roll(word,P[n][1]),1200));
+  };
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+  show(0,true);
   setInterval(()=>{
-    if(!movingIntro||document.hidden||$('dialog[open]'))return;
-    // Move the two phrases together so the end of the headline stays visible.
-    const current=word.parentElement,previous=document.createElement('span');
-    previous.className='leaving-word';
-    previous.textContent=word.textContent;
-    current.after(previous);
-    cycle=(cycle+1)%outcomes.length;
-    word.textContent=outcomes[cycle];
-    const transition={duration:510,easing:'cubic-bezier(.69,.04,.21,1)'};
-    const move=previous.animate([{transform:'translateY(0)'},{transform:'translateY(-108%)'}],transition);
-    current.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],transition);
-    move.onfinish=move.oncancel=()=>previous.remove();
-  },4400);
+    if(!movingIntro||document.hidden||$('dialog[open]')||$('.hl__tabs:hover'))return;
+    show((cycle+1)%P.length);
+  },4200);
   const fields=$('.floats');
   const stars=document.createDocumentFragment();
   for(let i=0;i<30;i++){
