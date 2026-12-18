@@ -517,3 +517,7 @@ dialog select{border-radius:10px;font:inherit;border:1px solid #444;background-c
 .hl2__bars i.on::after{content:"";position:absolute;inset:0;background:#ff3b45;transform-origin:left;animation:hl2fill 3.6s linear forwards}
 @keyframes hl2fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.hl2__bars{display:none}}
+/* "Built with" strip removed (Dec 2026): intro and "What I fix" now use the same gap as the other sections */
+#intro{padding-bottom:107px}
+#problems{padding-top:0!important}
+@media (max-width:760px){#intro{padding-bottom:76px}}
