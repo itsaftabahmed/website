@@ -7,32 +7,20 @@ const hero=$('.hero');
 let movingIntro=true, cycle=0;
 if(!minimal) {
   new IntersectionObserver(([e])=>{movingIntro=e.isIntersecting}).observe(hero);
-  // Headline: each problem gets crossed out, then its outcome rolls in (Dec 2026, owner request)
-  const P=[['Missed calls','booked jobs.'],['Cold leads','new patients.'],['No-shows','kept visits.'],['Slow intake','signed cases.'],['Ad waste','real calls.']];
-  const prob=$('#problem'),word=$('#outcome'),tabs=nodes('.hl__tab');
-  const roll=(el,text)=>{
-    const prev=document.createElement('span');prev.className='leaving-word'+(el===prob?' leaving-prob':'');prev.textContent=el.textContent;
-    el.parentElement.after(prev);el.textContent=text;
-    const t={duration:510,easing:'cubic-bezier(.69,.04,.21,1)'};
-    const mv=prev.animate([{transform:'translateY(0)'},{transform:'translateY(-108%)'}],t);
-    el.parentElement.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],t);
-    mv.onfinish=mv.oncancel=()=>prev.remove();
+  // Headline (owner's pick, Dec 2026): "Every [missed call] becomes a [booked job]." The two words roll in turn.
+  const P=[['missed call','booked job.'],['cold lead','new patient.'],['late reply','signed case.'],['no-show','kept appointment.'],['ad click','paying customer.']];
+  const A=$('#hlA'),B=$('#hlB'),bars=nodes('.hl2__bars i'),ease='cubic-bezier(.22,1,.36,1)';
+  const swap=(el,text)=>{
+    const win=el.parentElement,nw=document.createElement('span');nw.textContent=text;nw.className='hl2__in';win.appendChild(nw);
+    el.animate([{transform:'translateY(0)',opacity:1,filter:'blur(0)'},{transform:'translateY(-70%)',opacity:0,filter:'blur(6px)'}],{duration:650,easing:ease,fill:'forwards'});
+    nw.animate([{transform:'translateY(70%)',opacity:0,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:750,delay:90,easing:ease,fill:'both'}).onfinish=()=>{el.textContent=text;el.getAnimations().forEach(x=>x.cancel());nw.remove()};
   };
-  let timers=[];
-  const show=(n,first)=>{
-    timers.forEach(clearTimeout);timers=[];cycle=n;
-    tabs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});
-    prob.classList.remove('struck');
-    if(!first)roll(prob,P[n][0]);
-    timers.push(setTimeout(()=>prob.classList.add('struck'),first?1700:700));
-    if(!first)timers.push(setTimeout(()=>roll(word,P[n][1]),1200));
-  };
-  tabs.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
-  show(0,true);
   setInterval(()=>{
-    if(!movingIntro||document.hidden||$('dialog[open]')||$('.hl__tabs:hover'))return;
-    show((cycle+1)%P.length);
-  },4200);
+    if(!movingIntro||document.hidden||$('dialog[open]'))return;
+    cycle=(cycle+1)%P.length;
+    swap(A,P[cycle][0]);setTimeout(()=>swap(B,P[cycle][1]),140);
+    bars.forEach((x,i)=>{x.classList.remove('on');void x.offsetWidth;if(i===cycle)x.classList.add('on')});
+  },3600);
   const fields=$('.floats');
   const stars=document.createDocumentFragment();
   for(let i=0;i<30;i++){

@@ -508,18 +508,13 @@ dialog select{border-radius:10px;font:inherit;border:1px solid #444;background-c
 }
 
 
-/* Headline: problem crossed out, outcome rolls in, problem tabs (Dec 2026) */
-.hero h1.hl .hl__p{color:#8d8d94}
-.hero h1.hl #problem{position:relative;display:inline-block}
-.hero h1.hl #problem::after{content:"";position:absolute;left:-.02em;right:-.02em;top:50%;height:.085em;border-radius:.05em;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.69,.04,.21,1)}
-.hero h1.hl #problem.struck::after{transform:scaleX(1)}
-.leaving-prob{color:#8d8d94;text-shadow:none}
-.hl__tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-.2em 0 1.4em}
-.hl__tab{position:relative;overflow:hidden;border:1px solid #ffffff26;background:#ffffff08;color:#cfcfd4;border-radius:999px;padding:.42rem .85rem;font:600 .82rem/1.2 inherit;font-family:inherit;transition:border-color .25s,color .25s,background .25s}
-.hl__tab:hover{border-color:#ffffff5c;color:#fff}
-.hl__tab.on{border-color:var(--red);color:#fff;background:#e5152114}
-.hl__tab i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red)}
-.hl__tab.on i{animation:hlBar 4.2s linear forwards}
-@keyframes hlBar{to{width:100%}}
-@media (prefers-reduced-motion:reduce){.hero h1.hl #problem::after{transform:scaleX(1);transition:none}.hl__tab.on i{animation:none;width:100%}}
-@media (max-width:600px){.hl__tabs{gap:6px}.hl__tab{font-size:.78rem;padding:.4rem .75rem}}
+/* Headline (owner's pick, Dec 2026): sentence case, two rolling words, thin progress bars */
+.hero h1.hl2{font-family:var(--display);text-transform:none;font-weight:700;font-stretch:100%;letter-spacing:-.035em;line-height:1.05;font-size:clamp(2.3rem,4.7vw,4.3rem);margin:.4em 0 .35em}
+.hl2__w{display:inline-block;position:relative;vertical-align:top;overflow:hidden;height:1.22em;margin-bottom:-.18em;white-space:nowrap}
+.hl2__w>span{display:block}.hl2__in{position:absolute;left:0;top:0}
+.hl2__a{color:#ff3b45}
+.hl2__bars{display:flex;gap:6px;margin:0 0 1.5em}
+.hl2__bars i{width:26px;height:3px;border-radius:3px;background:#2a2a2e;overflow:hidden;position:relative}
+.hl2__bars i.on::after{content:"";position:absolute;inset:0;background:#ff3b45;transform-origin:left;animation:hl2fill 3.6s linear forwards}
+@keyframes hl2fill{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.hl2__bars{display:none}}

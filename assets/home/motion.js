@@ -152,17 +152,7 @@
   document.querySelectorAll('.h2').forEach(h => { wi = 0; splitWords(h); });
 
   if (!reduce) {
-    // scramble-decode the hero kicker
-    const kick = document.querySelector('.hero .kicker');
-    if (kick) {
-      const final = kick.textContent, chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*';
-      let f = 0;
-      const tick = () => {
-        kick.textContent = final.split('').map((c, i) => (c === ' ' || c === '·' || i < f / 2) ? c : chars[Math.random() * chars.length | 0]).join('');
-        if (f++ < final.length * 2) setTimeout(tick, 19); else kick.textContent = final;
-      };
-      setTimeout(tick, 300);
-    }
+    // (the hero kicker no longer scrambles: owner asked for a calmer, more professional hero, Dec 2026)
 
     // hero stat cards count up on load
     document.querySelectorAll('.hcount').forEach(el => {
