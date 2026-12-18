@@ -8,7 +8,7 @@ let movingIntro=true, cycle=0;
 if(!minimal) {
   new IntersectionObserver(([e])=>{movingIntro=e.isIntersecting}).observe(hero);
   // Headline (owner's pick, Dec 2026): "Every [missed call] becomes a [booked job]." The two words roll in turn.
-  const P=[['missed call','booked job.'],['cold lead','new patient.'],['late reply','signed case.'],['no-show','kept appointment.'],['ad click','paying customer.']];
+  const P=[['Missed call','booked job.'],['Cold lead','new patient.'],['Late reply','signed case.'],['No-show','kept visit.'],['Ad click','customer.']];
   const A=$('#hlA'),B=$('#hlB'),bars=nodes('.hl2__bars i'),ease='cubic-bezier(.22,1,.36,1)';
   const swap=(el,text)=>{
     const win=el.parentElement,nw=document.createElement('span');nw.textContent=text;nw.className='hl2__in';win.appendChild(nw);
