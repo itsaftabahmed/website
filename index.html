@@ -397,6 +397,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="plan-terms">Prices are in USD. No setup fee. Three months to start, then month to month. Ad spend is separate.</div>
  </div>
 </section>
+<section class="section" id="content" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Content</div><h2 class="h2">I share what's<br>working, <em>as it happens</em></h2>
+        <a class="live-badge" href="https://www.youtube.com/@ItsAftab_Ahmed" target="_blank" rel="noopener"><i></i>Latest from my YouTube channel</a></div>
+      <div class="rail-ctrl">
+        <button type="button" id="prev" aria-label="Previous videos"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><path d="M14 8H2M7 3L2 8l5 5"/></svg></button>
+        <button type="button" id="next" aria-label="Next videos"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+    <!-- Filled from shorts.json, which a GitHub Action refreshes daily from the YouTube channel -->
+    <div class="rail" id="rail"><a class="short io in" href="https://www.youtube.com/@ItsAftab_Ahmed/shorts" target="_blank" rel="noopener"><div class="short__thumb"><span class="short__platform">YouTube Shorts</span><span class="short__play"><svg width="16" height="18" viewBox="0 0 14 16" fill="#fff"><path d="M0 0L14 8L0 16Z"/></svg></span><span class="short__title">Watch my latest Shorts</span></div></a></div>
+    <div class="platforms">
+      <a class="btn btn--ghost" href="https://www.youtube.com/@ItsAftab_Ahmed" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn btn--ghost" href="https://www.instagram.com/itsaftab.ahmed/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn--ghost" href="https://www.tiktok.com/@itsaftab_ahmed" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var rail=document.getElementById('rail');if(!rail)return;
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+    var play='<svg width="16" height="18" viewBox="0 0 14 16" fill="#fff"><path d="M0 0L14 8L0 16Z"/></svg>';
+    fetch('shorts.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.items||!j.items.length)return;
+      rail.innerHTML=j.items.slice(0,10).map(function(v){
+        var href=(j.shorts?'https://www.youtube.com/shorts/':'https://www.youtube.com/watch?v=')+v.id;
+        var thumb=v.thumb||('https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg');
+        return '<a class="short io in" href="'+href+'" target="_blank" rel="noopener" aria-label="Watch: '+esc(v.title)+'"><div class="short__thumb"><img src="'+esc(thumb)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg\'"><span class="short__platform">'+(j.shorts?'YouTube Shorts':'YouTube')+'</span><span class="short__play">'+play+'</span><span class="short__title">'+esc(v.title)+'</span></div></a>';
+      }).join('');
+    }).catch(function(){});
+    var step=function(){var c=rail.querySelector('.short');return c?c.offsetWidth+20:300};
+    document.getElementById('prev').addEventListener('click',function(){rail.scrollBy({left:-step(),behavior:'smooth'})});
+    document.getElementById('next').addEventListener('click',function(){rail.scrollBy({left:step(),behavior:'smooth'})});
+    rail.addEventListener('click',function(e){var a=e.target.closest('a.short');if(a&&window.gtag)gtag('event','video_play',{video:a.href})});
+  })();
+  </script>
+</section>
 <section class="section" id="guides" style="padding-top:0">
   <div class="wrap">
     <div class="lgh"><div><div class="kicker">Latest guides</div><h2 class="h2">Free, practical <em>guides</em></h2></div><a class="lgh__all" href="https://iamaftabahmed.com/blog/">All guides</a></div>
