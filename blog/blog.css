@@ -331,3 +331,14 @@ footer.ft .ft__soc a:hover{transform:translateY(-3px);background:var(--red);bord
 .nav__menu a.nav__row{display:flex;gap:12px;align-items:flex-start}
 .nav__ic{width:20px;height:20px;flex:none;margin-top:2px;color:var(--red-text)}
 .nav__menu a.nav__row small{margin-top:1px}
+
+/* Logo (owner's pick, Dec 2026): two-weight wordmark "aftab ahmed" with a red square */
+@font-face{font-family:'Inter Tight';font-weight:400;font-display:swap;src:url(../assets/intertight-400.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;font-display:swap;src:url(../assets/intertight-800.woff2) format('woff2')}
+.logo .wm,.wm{font-family:'Inter Tight',system-ui,sans-serif;font-size:23px;font-weight:400;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:#fff;text-transform:none;font-stretch:normal}
+.wm b{font-weight:800;color:inherit}.wm em{font-style:normal;font-weight:400;opacity:.72;color:inherit}
+.wm i{display:inline-block;width:.18em;height:.18em;background:#e5141f;margin-left:.06em}
+.ft .wm{font-size:26px}
+@media (max-width:600px){.logo .wm{font-size:21px}}
+.logo .wm>b,.logo .wm>em{display:inline;font-family:inherit;font-size:inherit;letter-spacing:inherit;text-transform:none;line-height:inherit;margin:0;padding:0}
+.logo .wm>b{font-weight:800}.logo .wm>em{font-weight:400}

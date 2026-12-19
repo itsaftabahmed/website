@@ -95,7 +95,7 @@ def nav(up):
     ind = ''.join(f'<a href="{up}{h}">{t}</a>' for h, t in INDUSTRIES) + f'<a href="{up}industries/">All industries&nbsp;→</a>'
     tools = ''.join(row(*x) for x in NAV_TOOLS) + f'<a class="nav__sm" href="{up}tools/">All free tools&nbsp;→</a>'
     dd = lambda label, cls, body: f'<div class="nav__dd"><button type="button" class="nav__l" aria-expanded="false">{label}<svg class="nav__chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="nav__menu {cls}">{body}</div></div>'
-    return (ann(up) + f'<header class="top"><div class="wrap"><a class="logo" href="{up}"><img class="logo__mk" src="{up}assets/aa.svg" width="38" height="28" alt=""><b>AFTAB <span>AHMED</span></b></a>'
+    return (ann(up) + f'<header class="top"><div class="wrap"><a class="logo" href="{up}" aria-label="Aftab Ahmed home"><span class="wm"><b>aftab</b><em>ahmed</em><i></i></span></a>'
             f'<button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i></i><i></i><i></i></button>'
             f'<nav class="nav" id="siteNav" aria-label="Main">'
             f'<a class="nav__l" href="{up}demo/">Demo</a>'
@@ -110,7 +110,7 @@ def footer(up, bare=False):   # bare: markup only (the homepage loads its own sc
     return (f'<footer class="ft"><div class="wrap">'
             f'<div class="ft__cta"><div><span class="ft__k">Let\'s talk</span><b>Ready for a business that <br>keeps working when you\'re not?</b></div><a class="btn" href="{up}#book">Book a free 30-minute call →</a></div>'
             f'<div class="ft__g">'
-            f'<div><a class="logo" href="{up}">AFTAB <span>AHMED</span></a><p>More booked jobs, patients and cases for home service companies, medical practices and law firms.</p><div class="ft__soc">{soc}</div></div>'
+            f'<div><a class="logo" href="{up}" aria-label="Aftab Ahmed home"><span class="wm"><b>aftab</b><em>ahmed</em><i></i></span></a><p>More booked jobs, patients and cases for home service companies, medical practices and law firms.</p><div class="ft__soc">{soc}</div></div>'
             + col('Solutions', [(up + h, t, '') for h, t, d in SOLUTIONS])
             + col('Services', [(up + h, t, '') for h, t, d in SERVICES])
             + col('Industries', [(up + h, t, '') for h, t in INDUSTRIES[:4]] + [(up + 'industries/', 'All industries →', '')])
