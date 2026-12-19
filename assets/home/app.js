@@ -156,9 +156,9 @@ nodes('dialog').forEach(d=>{
   d.querySelector('[data-close]').addEventListener('click',()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d)d.close()});
 });
-// Short interface sounds are activated only by the sound button.
-let audio, soundOn=false;
-const sound=$('.sound');
+// Short interface sounds are always on (owner's choice, Dec 2026). Browsers only allow audio after the
+// visitor's first tap, click or key press, so the audio context starts then.
+let audio, soundOn=true;
 function tone(hz,delay=0,level=.03){
   if(!soundOn||!audio||audio.state!=='running'||watch.open)return;
   const t=audio.currentTime+delay,osc=audio.createOscillator(), gain=audio.createGain();
@@ -166,14 +166,9 @@ function tone(hz,delay=0,level=.03){
   gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(level,t+.009);
   gain.gain.exponentialRampToValueAtTime(.0001,t+.125);osc.start(t);osc.stop(t+.14);
 }
-sound.addEventListener('click',async()=>{
- try{
-  audio=audio||new (window.AudioContext||window.webkitAudioContext)();await audio.resume();soundOn=!soundOn;
-  sound.setAttribute('aria-pressed',String(soundOn));$('#soundLabel').textContent=soundOn?'Sound on':'Sound off';sound.title=soundOn?'Turn sound off':'Turn sound on';
-  tone(523);tone(784,.08);
- }catch{sound.disabled=true;$('#soundLabel').textContent='No audio';sound.title='Sound is unavailable in this browser'}
-});
-document.addEventListener('click',e=>{if(e.target.closest('button:not(.sound),a,summary,[role=button]'))tone(610)});
+const wake=()=>{try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running')audio.resume()}catch{soundOn=false}};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,{capture:true,passive:true}));
+document.addEventListener('click',e=>{if(e.target.closest('button,a,summary,[role=button]'))tone(610)});
 let lastTone=0;
 document.addEventListener('pointerover',e=>{
   if(e.pointerType==='mouse'&&e.target.closest('button,a,summary')&&performance.now()-lastTone>150){tone(1120,0,.009);lastTone=performance.now()}
