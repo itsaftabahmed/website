@@ -16,7 +16,8 @@ SV = {'ai': ('AI automation & AI chatbots', 'services/ai-automation/'),
       'fb': ('Win customers on social media', 'services/facebook-ads/'),
       'lg': ('lead generation systems', 'services/lead-generation/')}
 # Blog posts that industry pages can link to in their Related box (key -> (title, path)).
-POSTS = {'inslead': ('How insurance agents can follow up on quote requests faster', 'blog/insurance-lead-follow-up/'),
+POSTS = {'hstext': ('Lead follow-up text scripts for home service businesses', 'blog/home-service-follow-up-text-scripts/'),
+         'inslead': ('How insurance agents can follow up on quote requests faster', 'blog/insurance-lead-follow-up/'),
          'fbrealestate': ('Facebook ads for real estate agents that generate real buyer leads', 'blog/facebook-ads-for-real-estate-agents/'),
          'fbdentists': ('Facebook ads for dentists: a practical guide', 'blog/facebook-ads-for-dentists/'),
          'lawintake': ('Law firm client intake: how to stop losing potential cases', 'blog/law-firm-client-intake/'),
@@ -178,7 +179,7 @@ I = [
        ('How fast should a home service business reply to a new lead?','A home service business should reply to a new call or form within minutes: an automatic text within a minute and a call from a person as soon as someone is free. Homeowners with an urgent problem usually call several companies and book the first one that responds.'),
        ('Should HVAC, plumbing or roofing companies use Google Ads or Facebook ads?','Use Google search ads and Local Services Ads for urgent jobs such as no heat, leaks or storm damage, because those homeowners are already searching. Use Facebook and Instagram ads for planned work such as tune-ups, maintenance plans, replacements and roof inspections, where an offer creates the demand.'),
        ('Is it legal to text people who call my business?','A text back to someone who just called you is generally a reply to their own request, but marketing texts need the customer\'s consent, and every message should include a way to opt out. Automated AI voice calls fall under the same calling rules as robocalls. This is general information, not legal advice; check your setup with your texting provider.')],
-  rel=['ai','ga','fbhome','hvacmissed','mctb']),
+  rel=['ai','ga','hstext','fbhome','hvacmissed']),
  dict(slug='med-spa', name='Med Spas & Aesthetics', short='Med spa', forname='med spas & aesthetics clinics', biz='clinic', who='client',
   title='Lead Generation & AI Booking for Med Spas | Aftab Ahmed',
   desc='Turn ad leads into booked consultations. Instant replies, AI booking, reminders and Facebook and Instagram ads for US med spas and aesthetics clinics.',

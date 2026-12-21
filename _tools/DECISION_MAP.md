@@ -65,8 +65,8 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | How fast should I reply to a lead? | `industries/home-services/` FAQ, `blog/speed-to-lead/`, `blog/lead-response-time/` |
 | Google Ads or Facebook ads for my trade? | `industries/home-services/` FAQ, `blog/facebook-ads-for-home-services/`. **GAP:** full comparison post (in topics queue) |
 | Is it legal to text people who call me? | `industries/home-services/` FAQ (short). **GAP:** plain-English texting consent guide |
-| What should my follow-up texts say? | **GAP:** home service follow-up scripts (in topics queue) |
-| How do I follow up on estimates that go quiet? | `industries/home-services/` (quote follow-up). **GAP:** estimate follow-up guide |
+| What should my follow-up texts say? | `blog/home-service-follow-up-text-scripts/`, `tools/missed-call-text-back-generator/` |
+| How do I follow up on estimates that go quiet? | `industries/home-services/` (quote follow-up), `blog/home-service-follow-up-text-scripts/` (day 1, 3, 7 quote texts) |
 
 ## How to use this
 - Blog run: before writing, find the topic's row here; answer that sub-question fully and link to the rows next to it.

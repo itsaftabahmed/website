@@ -9,6 +9,7 @@ AI receptionist topics are placed every 2nd or 3rd post because it is the fastes
 When a new industry page is added, its 4 starter topics are spread through the queue (see `_tools/INDUSTRY_GUIDE.md`).
 
 ## Published
+- [x] Lead follow-up text scripts for home service businesses | home service follow up text scripts
 - [x] What to automate first in a service business: a simple way to decide (link the automation quiz) | what to automate first small business
 - [x] How much should a small business spend on Google Ads? Work it out from your numbers | how much should a small business spend on google ads
 - [x] How to calculate your no-show rate and what no-shows really cost | no show rate
@@ -36,7 +37,6 @@ When a new industry page is added, its 4 starter topics are spread through the q
 
 ## Queue (in publishing order)
 - [ ] Missed call text back examples for contractors, dental offices and law firms (link the generator) | missed call text back message examples
-- [ ] Lead follow-up text scripts for home service businesses | home service follow up text scripts
 - [ ] How flooring companies can book more in-home estimates | flooring estimate leads
 - [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
 - [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
