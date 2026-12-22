@@ -50,9 +50,10 @@ Follow the "Google AI search rules" section in `blog/WRITING_GUIDE.md` (decision
    - `rel`: 2 service keys + up to 1 relevant blog post key from `POSTS`.
    - **Never invent statistics, client names, case results or quotes.**
 2. Run `python3 _tools/gen_industries.py`.
-3. Homepage `index.html`:
-   - Add a chip link to `<div class="who">` in the "Built for businesses like yours" tile.
-   - In the industries live demo (`id="demo"`): if the industry is already one of its picker tiles (roofing `roof`, flooring `floor`, insurance `insure`, fitness `fitness`), change that `<button class="itab">` into `<a class="itab" href="industries/<slug>/" data-k="...">` (keep the label). Don't add new tiles; the demo is limited to 9 high-value industries.
+3. Homepage `index.html` (cleaner version, 2026-12-22: keep it short, one idea per section):
+   - Trades and markets are named in the red strip (`marquee__track`, listed twice so it loops) and in the "Who do you work with?" FAQ. Keep that FAQ and its FAQPage JSON-LD the same.
+   - The demo has 6 businesses (HVAC, Plumbing, Roofing, Junk removal, Dental & medical, Law firms). Do not add more; swap one if needed. Its data is in `assets/home/industry.js` and `sectors` in `assets/home/studio.js`, with an icon in `#industryData`.
+   - When a homepage CSS or JS file changes, raise its `?v=` in `index.html` so visitors do not get the old file.
 4. `sitemap.xml`: add `https://iamaftabahmed.com/industries/<slug>/` (lastmod today) and update the `/industries/` lastmod.
 5. `llms.txt`: add a line under `## Industries` in the same format.
 6. `blog/WRITING_GUIDE.md`: add the new page to the list of industry pages posts should link to.
