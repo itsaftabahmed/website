@@ -142,7 +142,7 @@ def apply():
     n = 0
     for p in sorted(glob.glob(f'{ROOT}/**/index.html', recursive=True)):
         rel = os.path.relpath(p, ROOT)
-        if rel == 'index.html' or rel.startswith(('_', '.', 'node_modules')): continue
+        if rel == 'index.html' or rel.startswith(('_', '.', 'node_modules', 'my-work')): continue   # my-work: client-style sample sites keep their own header and footer
         up = '../' * rel.count('/')
         s = open(p).read()
         t = re.sub(r'(<div class="ann">.*?</a></div>)?<header class="top">.*?</header>', lambda m: nav(up), s, 1, flags=re.S)
