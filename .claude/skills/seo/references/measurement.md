@@ -1,7 +1,7 @@
 # Measuring SEO and AI visibility
 
 ## Google Search Console
-- Performance: queries, pages, CTR, position. Use the branded vs non-branded filter (Nov 2025) to watch brand growth. AI Mode traffic is counted inside "Web" totals; the AI features reports (Jun 2026) show AI Overviews/AI Mode impressions only (no clicks, no queries).
+- Performance: queries, pages, CTR, position. Use the branded vs non-branded filter (Nov 2025) to watch brand growth. AI Mode traffic is counted inside "Web" totals; the generative AI report (Jun 2026, all sites since Aug 31, 2026) shows AI Overviews and AI Mode together, with clicks and CTR next to impressions since Dec 1, 2026. Also reported: query groups with an impression-share range in Insights, a `generativeAi` type in the API, and a GA4 report when Search Console is linked. A missing report usually means too few AI impressions.
 - Pages (indexing): "Alternate page with proper canonical tag" and "Page with redirect" are normal; "Crawled/Discovered – currently not indexed" usually resolves as the site gains trust and internal links.
 - Sitemaps: submit once; Google re-reads on its own. Resubmit only if the URL changes or to force a re-read.
 - URL Inspection → Request indexing for important new pages (~10/day).

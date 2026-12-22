@@ -16,7 +16,7 @@ Every post needs first-hand input from Aftab, because Google rewards real experi
 ## Thursday: improve one post
 
 Do this instead of writing a new post on Thursdays.
-1. Pick the post: first any post whose question in `_tools/OWNER_QUESTIONS.md` has been answered but not added; otherwise the post improved least recently in the log at the bottom of `_tools/OWNER_QUESTIONS.md` (never improved counts as oldest).
+1. Pick the post: first any post whose question in `_tools/OWNER_QUESTIONS.md` has been answered but not added; otherwise the post improved least recently in the log at the bottom of `_tools/OWNER_QUESTIONS.md` (never improved counts as oldest). While the January 2027 core update (freshness) is expected or running, when two posts are equally due, take the one with prices, dates or rules that may have gone stale and recheck those facts against their sources.
 2. Make real improvements, not cosmetic ones. Changing the date alone counts as nothing. Do at least three of these:
    - Add the owner's answer as a "From my work" callout (when available).
    - Answer 1 or 2 missing buyer questions from `_tools/DECISION_MAP.md` or "People also ask".
