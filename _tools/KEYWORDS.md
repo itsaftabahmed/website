@@ -4,33 +4,37 @@ Who searches: US small-business owners looking for help (not their customers). T
 
 Volume figures are public estimates from third-party sources (ranges, not exact). Replace them with Google Keyword Planner / Search Console data when the owner shares it.
 
-## Focus list: home services, doctors, lawyers (US) (researched 2026-12-22, waiting for the owner's go-ahead)
+## Current plan (2026-12-22): home services first, doctors and lawyers second
+Owner decision: the site speaks to home service owners, medical and dental practices and law firms only, with home services leading. Full plan, dates and rules: `_tools/SEO_AGENT_BRIEF.md` (from Search Console, Sep 30 to Dec 20, 2026).
 
-How it was picked: Search Console queries from the 2026-12-12 report plus one US web search per phrase. "Open" means small or free-hosted sites (pages.dev, github.io, demo sites) or off-topic pages show up among the results. The search tool is not Google, and there are no volume or difficulty numbers here: check both in Keyword Planner or Search Console when available.
+**Queue change, 2026-12-22:** 12 home service trade posts moved to the top of `blog/topics.md`. Removed because another page covers them: "Missed call text back examples for contractors, dental offices and law firms", "How contractors can follow up on quotes and win more jobs", and the doubled "Google Ads vs Facebook Ads" lines (one kept). Topics for real estate, accounting, med spas, insurance and chiropractors moved to "Parked".
 
-### A. Already showing on Google: improve the page we have
-| Phrase | Position (Sep 30 to Dec 9) | Page |
-|---|---|---|
-| calculate patient no-show rate / how to calculate no show rate | 15.7 / 26.8 | `/blog/no-show-rate/` |
-| facebook ads for dentists (and variants) | 22.8 to 41.4 | `/blog/facebook-ads-for-dentists/` |
-| hvac missed calls, after-hours missed call text | 37.9 (page) | `/blog/hvac-missed-calls/` |
+### Wording owners type, by trade (Google US autocomplete, 2026-12-22, no volume data)
+Use these as wording inside the trade's one post. Do not give each its own page.
+| Trade | Searches |
+|---|---|
+| All trades | how to follow up on an estimate, how to follow up after sending an estimate, missed call text back for contractors, do facebook ads work for contractors, do google ads work for contractors, gohighlevel for contractors |
+| HVAC | gohighlevel for hvac, missed call text back for hvac, how to get hvac install leads, how to get commercial hvac leads, google ads for hvac contractors |
+| Plumbing | do facebook ads work for plumbers, missed call text back for plumbers, how to get more leads for my plumbing business, how to get drain cleaning leads, local service ads for plumbers |
+| Roofing | how to get roofing leads without door knocking, how to get roofing leads from insurance companies, do facebook ads work for roofing, how much does a roofing lead cost |
+| Flooring and epoxy | how to get epoxy flooring leads, google ads for epoxy flooring, how to get more flooring leads |
+| Electrical | google ads for electricians, facebook ads for electricians, how to get electrical leads |
+| Remodeling | facebook ads for bathroom remodeling, facebook ads for kitchen remodeling, how to get more remodeling leads |
+| Painting | facebook ads for painting business, google ads for painters, how to get house painting leads, how to get commercial painting leads |
+| Tree service | google ads for tree service, facebook ads for tree service, tree trimming leads |
+| Junk removal | facebook ads for junk removal, google ads for junk removal, how to get leads for junk removal |
+| Cleaning | facebook ads for cleaning business, google ads for commercial cleaning, how to get office cleaning leads, how to get house cleaning leads |
+| Landscaping, lawn care | how to get leads for landscaping business, facebook ads for landscapers, how to get lawn care customers fast, how to get lawn care contracts |
+| Pressure washing | facebook ads for pressure washing, how to get commercial pressure washing leads |
+| Pest control, garage doors | google ads for pest control, how to get pest control leads, garage door google ads, garage door repair leads |
 
-### B. Open phrases with no page yet: one new post each
-| Phrase | Who searches | Competition seen |
-|---|---|---|
-| missed call text back for plumbers (and contractors) | home services | open: demo and pages.dev sites, small vendors |
-| roofing estimate follow up text templates | home services | open: github.io, dev.to, some roofing software |
-| missed call text back for dental offices (message examples) | dentists | open: most results are voicemail greetings, not text-back examples |
-| missed call text back for medical practices (HIPAA) | doctors | medium: HHS pages and a few vendors |
-| missed call text back for law firms (with templates) | lawyers | medium: small vendors, a few larger ones |
-| personal injury lead follow up | lawyers | medium: one pages.dev blog high up, then Lawmatics, CallRail, Law Ruler |
+### Doctors and lawyers: for improvement runs, not Monday posts
+- `/blog/no-show-rate/`: "calculate patient no-show rate" was at 15.7 in the Dec 12 report, but the page has since lost its recent impressions.
+- `/blog/facebook-ads-for-dentists/`: "facebook ads for dentists" and variants, 23 to 41.
+- Ideas after Mar 15: missed call text back for dental offices, for medical practices (HIPAA) and for law firms; personal injury lead follow up.
 
-The three "missed call text back" posts must be really different (emergency jobs, patient privacy, ethics rules and conflict checks), not one post with the trade swapped. They replace the first queue topic, "Missed call text back examples for contractors, dental offices and law firms".
-
-### C. Skip for now
-- family law intake automation, legal intake and appointment setting: Clio, CosmoLex, Lawmatics, ABA Journal.
-- hvac answering service cost: many funded vendors.
-- "hire ... expert" searches (GoHighLevel expert, law firm automation consultant): Fiverr and Upwork listings fill the results, so a profile there fits better than a page.
+### Do not chase yet
+ai receptionist for hvac or plumbers, missed call text back, lead response time, facebook ads cost, bare "leads" terms, family law intake automation, hvac answering service cost. Bigger companies hold them.
 
 ## Priority 1: AI receptionist (fastest-growing topic)
 - Short tail: "ai receptionist" (about 4,400 to 5,400 US searches a month in mid-2026 and rising fast; DataForSEO/Google Ads estimates cited by findskill.ai and credminds.com). Very competitive (vendors).

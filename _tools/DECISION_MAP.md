@@ -66,7 +66,10 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Google Ads or Facebook ads for my trade? | `industries/home-services/` FAQ, `blog/facebook-ads-for-home-services/`. **GAP:** full comparison post (in topics queue) |
 | Is it legal to text people who call me? | `industries/home-services/` FAQ (short). **GAP:** plain-English texting consent guide |
 | What should my follow-up texts say? | `blog/home-service-follow-up-text-scripts/`, `tools/missed-call-text-back-generator/` |
-| How do I follow up on estimates that go quiet? | `industries/home-services/` (quote follow-up), `blog/home-service-follow-up-text-scripts/` (day 1, 3, 7 quote texts) |
+| What does it cost for a home service business? | `industries/home-services/` FAQ, `pricing/` |
+| AI receptionist or answering service after hours? | `industries/home-services/` FAQ, `blog/ai-receptionist-vs-answering-service/` |
+| How is this different for my trade? | `industries/home-services/` (HVAC, plumbing, roofing, flooring). **GAP:** more trades as their posts go live |
+| How do I follow up on estimates that go quiet? | `industries/home-services/` FAQ, `blog/home-service-follow-up-text-scripts/` (day 1, 3, 7 quote texts) |
 
 ## How to use this
 - Blog run: before writing, find the topic's row here; answer that sub-question fully and link to the rows next to it.

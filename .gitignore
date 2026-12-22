@@ -1,6 +1,7 @@
 *.png
 !images/*.png
 !images/og/*.png
+!/apple-touch-icon.png
 __pycache__/
 research_notes/
 reports/

@@ -47,6 +47,19 @@ Runs once a month. Goal: keep the site technically clean, connect it to every pr
 
 - **Free tools check (monthly):** search for each tool's main phrase from `_tools/TOOLS_GUIDE.md`, note whether the tool page appears, and write one improvement idea per tool in the report. If the owner shares Search Console data, list which tools get impressions and clicks.
 
+## Home services targets (report every month, US data, last 28 days)
+Ask the owner for a fresh Search Console export first. Targets and stop rules: `_tools/SEO_AGENT_BRIEF.md`, section 9.
+| Measure | Sep 30 to Dec 20, 2026 | Goal by Mar 21, 2027 |
+|---|---|---|
+| Home service terms showing | 5 | 40 |
+| Home service impressions | 13 in 12 weeks | 300 a month |
+| Home service terms in the top 20 | 0 | 6 |
+| US clicks | 2 in 12 weeks | 20 a month |
+| Sites linking here | 2 | 10 |
+| Case studies with a real result | 0 of 10 | 3 |
+
+US average position went from 78.3 (week of Oct 12) to 24.6 (week of Dec 14), partly because the site now shows for more specific questions.
+
 ## Analytics baseline (Search Console + GA4, pulled 2026-12-12 by the owner's Chrome session)
 - Search Console, Sep 30 to Dec 9: 5 clicks, 1.79K impressions, 0.3% CTR, average position 56; 242 queries, none with a click (all 5 clicks anonymized/branded). Last 28 days: 4 clicks, 887 impressions, position 45.1.
 - Best positions to push next (Thursday runs and backlinks first): "calculate patient no-show rate" 15.7 and "how to calculate no show rate" 26.8 (`/blog/no-show-rate/`, 31.5); "facebook ads for dentists" variants 22 to 41 (`/blog/facebook-ads-for-dentists/`, 45.7); `/blog/insurance-lead-follow-up/` 40.1; `/blog/hvac-missed-calls/` 37.9.

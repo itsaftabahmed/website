@@ -3,6 +3,8 @@
 Audience: US small-business owners (dental, real estate, accounting, home services, med spa, law, local services).
 Author voice: Aftab Ahmed, 8+ years in design and marketing, now AI, automation and marketing. Plain, direct, practical. "No hype."
 
+**Current priorities (owner, 2026-12-22): read `_tools/SEO_AGENT_BRIEF.md` first.** Until March 15, 2027, Monday posts follow its section 5 (date, phrase, slug and angle for each trade, plus the extra rules and the swap test) and Thursday improvements follow the dates in its section 6. Where the brief and this guide differ on what to write, the brief wins; quality, honesty and testing rules here always apply. On the day a trade post goes live, add that trade to `trades` in the `home-services` entry of `_tools/gen_industries.py`. Every Monday, also ask Aftab the question for the following Monday's post.
+
 Pace (owner decision, 2026-11-23, after the November 2026 core update hit sites publishing AI content at scale): **one new post a week (Monday)**. **Thursday is an improvement run**: make one existing post clearly better instead of adding a page (see "Thursday: improve one post" below). Google ranks helpful, original content, not volume; its scaled-content policy targets sites publishing lots of low-value pages, and its guidance on AI content says to fact-check and review AI-written text before publishing. Each post should be the most useful answer on its topic: specific steps, a worked example, real sources and the author's view.
 
 ## Owner's experience in every post (human review)

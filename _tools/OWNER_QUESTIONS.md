@@ -2,6 +2,15 @@
 
 Answer any of these in one or two lines, in chat or as a voice note. Each answer is added to the post as a short "From my work" note on the next Thursday improvement run. This gives every post real first-hand experience, which Google rewards and asks for when content is written with AI.
 
+## Needed before the next post
+- **Dec 28, missed call text back for contractors:** What do callers usually reply to the first text?
+- **Jan 4, how to get epoxy flooring leads:** What brought the best leads for a flooring client?
+
+## Needed for proof and accuracy
+- **Case studies:** one real number each for HVAC (Austin), roofing (Denver) and flooring (Charlotte), for example booked calls or estimates per week before and after. If nothing was recorded, say so.
+- **Homepage testimonials:** for each of the 9, is it a real client, did they agree to be quoted, and can the site show their company, photo or original review?
+- **Calculator presets:** a normal job value for HVAC, plumbing, roofing, electrical, and flooring and remodeling.
+
 ## Waiting for an answer
 
 - **Lead follow-up text scripts for home service businesses** (`/blog/home-service-follow-up-text-scripts/`): Which follow-up text gets the most replies for the HVAC, plumbing or roofing businesses you work with, and roughly what does it say?

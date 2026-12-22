@@ -221,6 +221,7 @@ page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business',
     <thead><tr><th>Feature</th><th>Get Found<small>$297/mo</small></th><th>Get Leads<small>$497/mo</small></th><th>Full Growth<small>$997/mo</small></th></tr></thead>
     <tbody>{rows}</tbody>
   </table></div>
+  <p style="text-align:center;color:var(--soft);margin:18px 0 0">Only need your phone answered? See <a href="../blog/ai-receptionist-cost/">what an AI receptionist costs</a> on its own.</p>
 </section>
 
 <section class="pz__sec" aria-labelledby="tlH">

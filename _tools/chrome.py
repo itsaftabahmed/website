@@ -37,17 +37,21 @@ def latest_post():
     m = re.search(CARD_RE, b)
     return (m.group(3), 'blog/' + m.group(1)) if m else ('Latest guides', 'blog/')
 
+# Always first on the homepage guide cards (home services focus, _tools/SEO_AGENT_BRIEF.md T3); the newest other post fills the last card.
+PINNED_GUIDES = ['hvac-missed-calls/', 'facebook-ads-for-home-services/']
+
 def latest_guides(n=3):
-    """Newest n posts for the homepage "Latest guides" list: (kicker, title, path, date, read)."""
+    """Homepage guide cards: the pinned posts, then the newest others: (kicker, title, path, date, read)."""
     b = open(f'{ROOT}/blog/index.html').read()
     out = []
-    for m in re.finditer(CARD_RE, b):
+    cards = list(re.finditer(CARD_RE, b))
+    cards = sorted((m for m in cards if m.group(1) in PINNED_GUIDES), key=lambda m: PINNED_GUIDES.index(m.group(1))) + [m for m in cards if m.group(1) not in PINNED_GUIDES]
+    for m in cards[:n]:
         post = open(f'{ROOT}/blog/{m.group(1)}index.html').read()
         d = re.search(r'"datePublished": "(\d{4})-(\d\d)-(\d\d)"', post)
         mins = re.search(r'(\d+) min read', post)
         mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][int(d.group(2)) - 1] if d else ''
         out.append((m.group(2), m.group(3), 'blog/' + m.group(1), f'{mon} {int(d.group(3))}, {d.group(1)}' if d else '', mins.group(1) if mins else ''))
-        if len(out) == n: break
     return out
 
 def guides_html():

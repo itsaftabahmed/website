@@ -178,7 +178,17 @@ I = [
        ('Will it work with my scheduling or field service software?','Often, yes. Field service tools such as ServiceTitan, Jobber and Housecall Pro can usually connect directly or through an automation platform, so new jobs land in the schedule you already use. If a tool can\'t connect, bookings go into a shared calendar with an instant alert to you or your office.'),
        ('How fast should a home service business reply to a new lead?','A home service business should reply to a new call or form within minutes: an automatic text within a minute and a call from a person as soon as someone is free. Homeowners with an urgent problem usually call several companies and book the first one that responds.'),
        ('Should HVAC, plumbing or roofing companies use Google Ads or Facebook ads?','Use Google search ads and Local Services Ads for urgent jobs such as no heat, leaks or storm damage, because those homeowners are already searching. Use Facebook and Instagram ads for planned work such as tune-ups, maintenance plans, replacements and roof inspections, where an offer creates the demand.'),
-       ('Is it legal to text people who call my business?','A text back to someone who just called you is generally a reply to their own request, but marketing texts need the customer\'s consent, and every message should include a way to opt out. Automated AI voice calls fall under the same calling rules as robocalls. This is general information, not legal advice; check your setup with your texting provider.')],
+       ('Is it legal to text people who call my business?','A text back to someone who just called you is generally a reply to their own request, but marketing texts need the customer\'s consent, and every message should include a way to opt out. Automated AI voice calls fall under the same calling rules as robocalls. This is general information, not legal advice; check your setup with your texting provider.'),
+       ('How much does this cost for a home service business?','Plans for home service businesses cost $297, $497 or $997 a month, with no setup fee. The $297 plan covers the website, CRM, missed call text back and automatic follow-up. The $497 plan adds managed Facebook and Instagram ads, and the $997 plan adds Google Ads and an AI phone receptionist. Every plan has a 3-month minimum and then runs month to month. Ad spend is separate and paid straight to Google or Meta.',('pricing/','Compare the plans')),
+       ('Is an AI receptionist or an answering service better for after-hours calls to an HVAC or plumbing company?','For most after-hours calls to an HVAC or plumbing company, pick an AI receptionist: it answers at once, handles several calls at the same time and can book a morning visit while the caller is still on the line. Pick a live answering service if most of your night calls are true emergencies, such as a burst pipe or no heat in winter, where a stressed caller needs a person to make a judgment call. You can also use both: the AI answers first and passes emergencies to your on-call tech or a live agent.',('blog/ai-receptionist-vs-answering-service/','See the full comparison')),
+       ('How should a contractor follow up on an estimate that goes quiet?','A contractor should follow up on a quiet estimate one, three and seven days after sending it, with one short text and one easy question each time. In the last text, ask whether to keep the quote open or close it, because a homeowner who is allowed to say no will often tell you what is holding them up. Stop as soon as they answer, book or opt out.',('blog/home-service-follow-up-text-scripts/','Copy the follow-up texts'))],
+  # Trade blocks: add one only when that trade has a page or post to link to (see _tools/SEO_AGENT_BRIEF.md, T2)
+  trades_h='How do calls and jobs differ by trade?',
+  trades_a='HVAC and plumbing calls are often urgent, so the fastest reply wins the job. Roofing and flooring jobs take longer to decide, so steady follow-up wins them.',
+  trades=[('HVAC','No-heat and no-cooling calls peak on the hottest and coldest days, often after hours, when every tech is already out. The first text asks whether it\'s no heat, no cooling or a tune-up, so emergencies reach the on-call tech first. In spring and fall, maintenance reminders to past customers help fill the slow weeks.','blog/hvac-missed-calls/','What missed calls cost an HVAC company'),
+          ('Plumbing','A burst pipe or a backed-up drain can\'t wait, so the caller dials the next plumber if nobody answers. The first text asks whether it\'s a leak, a clog or something else, and flags active leaks right away. Leaks come from Google searches, while planned jobs such as water heaters and repipes can also come from Facebook ads.','blog/facebook-ads-for-home-services/','Which jobs suit Facebook ads and which suit Google'),
+          ('Roofing','Calls jump after a storm, then slow down while homeowners wait on an insurance claim or compare quotes. The first reply separates water coming in now from damage that needs an inspection. After the visit, check-ins on a schedule keep your quote in front of the homeowner until they decide.','blog/home-service-follow-up-text-scripts/','Follow-up texts for roofing and other trades'),
+          ('Flooring','You can\'t price a floor without the square footage, the material and the condition of what\'s there now. The form or chat collects those details and room photos before the visit, so the estimator arrives prepared. Homeowners often compare several estimates, so each quote gets a planned follow-up.','industries/flooring/','See the full flooring page')],
   rel=['ai','ga','hstext','fbhome','hvacmissed']),
  dict(slug='med-spa', name='Med Spas & Aesthetics', short='Med spa', forname='med spas & aesthetics clinics', biz='clinic', who='client',
   title='Lead Generation & AI Booking for Med Spas | Aftab Ahmed',
@@ -410,7 +420,7 @@ PROJECTS = [
   stages=['Appointment request', 'Acknowledgment', 'Front desk follow-up', 'First visit confirmed']),
 ]
 PJ = {x['id']: x for x in PROJECTS}
-IND_PROJ = {'dental': ['dental'], 'real-estate': ['real-estate'], 'accounting': ['accounting'], 'home-services': ['hvac', 'roofing'], 'med-spa': ['med-spa'], 'law': ['law'], 'chiropractic': ['chiropractic'], 'insurance': ['insurance'], 'flooring': ['flooring']}
+IND_PROJ = {'dental': ['dental'], 'real-estate': ['real-estate'], 'accounting': ['accounting'], 'home-services': ['hvac', 'roofing', 'flooring'], 'med-spa': ['med-spa'], 'law': ['law'], 'chiropractic': ['chiropractic'], 'insurance': ['insurance'], 'flooring': ['flooring']}
 
 def flow(x):
     return '<div class="pflow" aria-label="Workflow">' + '<i aria-hidden="true">→</i>'.join(f'<span>{e(t)}</span>' for t in x['stages']) + '</div>'
@@ -476,7 +486,7 @@ def page(it):
         {"@type":"ListItem","position":1,"name":"Home","item":U},
         {"@type":"ListItem","position":2,"name":"Industries","item":U+"industries/"},
         {"@type":"ListItem","position":3,"name":it['name'],"item":url}]},
-      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in it['faq']]}]}
+      {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a,*_ in it['faq']]}]}
     tk = ''.join(f'<li>{e(x)}</li>' for x in it['takeaways'])
     pains = ''.join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a,b in it['pains'])
     fixes = ''.join(f'<div><b>{e(a)}</b><p>{e(b)}</p></div>' for a,b,_ in it['fixes'])
@@ -486,7 +496,11 @@ def page(it):
     svc_links = ', '.join(f'<a href="../../{SV[k][1]}">{e(SV[k][0])}</a>' for k in used)
     journey = ''.join(f'<li>{e(x)}</li>' for x in it['journey'])
     fit = ''.join(f'<li>{e(x)}</li>' for x in it['fit'])
-    faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q,a in it['faq'])
+    faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}' + ''.join(f' <a href="../../{u}">{e(t)}</a>.' for u,t in l) + '</p>' for q,a,*l in it['faq'])   # optional third item: (path, link text)
+    trades = ''
+    if it.get('trades'):
+        trades = f'  <h2 id="trades">{e(it["trades_h"])}</h2>\n  <p>{e(it["trades_a"])}</p>\n  <div class="svc-grid pains" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">' + ''.join(f'<div><b>{e(n)}</b><p>{e(d)} <a href="../../{u}">{e(t)}</a>.</p></div>' for n,d,u,t in it['trades']) + '</div>\n\n'
+    many = len(IND_PROJ.get(it['slug'], [])) > 1
     rel = ''
     for k in it['rel']:
         t,u = SV[k] if k in SV else POSTS[k]
@@ -516,7 +530,7 @@ def page(it):
   <ol class="steps">{journey}</ol>
 
   <div class="callout">You stay in control: anything sensitive, complex or high-value is handed to you or your team, with the full conversation attached.</div>
-{('  <h2 id="example">Case study: what does this look like in practice?</h2>' + chr(10) + '  <p>Client names are kept private. Here is how a similar system was set up for another business in this industry.</p>' + chr(10) + chr(10).join('  ' + proj_block(PJ[k], '../../') for k in IND_PROJ.get(it['slug'], [])) + chr(10)) if IND_PROJ.get(it['slug']) else ''}
+{trades}{('  <h2 id="example">' + ('Case studies' if many else 'Case study') + ': what does this look like in practice?</h2>' + chr(10) + '  <p>Client names are kept private. ' + ('Here is how similar systems were set up for other businesses in this industry.' if many else 'Here is how a similar system was set up for another business in this industry.') + '</p>' + chr(10) + chr(10).join('  ' + proj_block(PJ[k], '../../') for k in IND_PROJ.get(it['slug'], [])) + chr(10)) if IND_PROJ.get(it['slug']) else ''}
 
   <h2 id="fit">Who is this for?</h2>
   <ul class="check">{fit}</ul>

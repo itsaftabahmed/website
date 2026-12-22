@@ -8,7 +8,7 @@ Audience: US small-business owners in that industry. Voice: Aftab Ahmed, plain, 
 
 **New industry pages are paused.** The site has 9 industry pages, which is enough for a new site with few backlinks: depth now beats breadth, and many look-alike pages risk being treated as low-value. Do not build pages from the queue below unless the owner asks.
 
-**Focus industries** (they have real case studies and existing posts): **home services** (HVAC, plumbing, roofing, electrical, flooring), **medical and dental practices** ("doctors") and **law firms**. Three of every four runs improve a focus page (home-services, dental, law; flooring counts as home services); every fourth run improves one of the others (real estate, insurance, accounting, chiropractic, med spa). Focus changed 2026-12-18 by the owner.
+**Focus industries** (they have real case studies and existing posts): **home services** (HVAC, plumbing, roofing, electrical, flooring), **medical and dental practices** ("doctors") and **law firms**. Every run improves one of these pages (home-services, dental, law; flooring counts as home services). Do not spend runs on real estate, insurance, accounting, chiropractic or med spa: they stay live as they are. Focus set 2026-12-18 and narrowed to these three markets only on 2026-12-22, both by the owner.
 
 ## Queue (paused, kept for later)
 
@@ -33,7 +33,7 @@ When the queue is empty, do a **refresh run** instead (see below). The owner wan
 ## Every run
 
 1. `git fetch origin main && git merge origin/main` first.
-2. Do **B. Deepen one page** (new pages are paused, see Focus above). Pick the page by the focus rotation and the log below (the focus page improved least recently; every fourth run, the non-focus page improved least recently).
+2. Do **B. Deepen one page** (new pages are paused, see Focus above). Pick the page by the focus rotation and the log below (the focus page improved least recently).
 4. Test, commit and push (see **Finish**).
 
 ## A. New industry page
@@ -87,3 +87,4 @@ Make the chosen page clearly more useful than a generic agency page for that ind
 - 2026-12-09: insurance deepened: 2 new self-contained FAQs (quote-request reply speed; Meta financial products and services special ad category and 18+ targeting for insurance ads), agency management FAQ now names Applied Epic, Vertafore AMS360, HawkSoft and EZLynx, Related now links the Google Ads budget and lead response time posts; buyer questions added to `_tools/DECISION_MAP.md`
 - 2026-12-16: law deepened (fourth run, non-focus page): 2 new self-contained FAQs (reply speed for new inquiries; Clio, MyCase, PracticePanther and Lawmatics fit), all three existing FAQ answers rewritten to name their subject, advertising FAQ now cites ABA Model Rule 7.1, Related now links the lead response time and Google Ads budget posts; buyer questions added to `_tools/DECISION_MAP.md`
 - 2026-12-18: owner changed positioning to outcome-focused and the focus to home services, medical and dental practices and law firms (real estate and insurance move to non-focus)
+- 2026-12-22: home-services deepened (from `_tools/SEO_AGENT_BRIEF.md`, T2): "How do calls and jobs differ by trade?" with HVAC, plumbing, roofing and flooring blocks (`trades` in the generator), 3 new FAQs (cost with plan prices, AI receptionist or answering service after hours, following up on a quiet estimate), flooring case study added. FAQs can now carry one link (optional third item). Add a trade block when that trade's post goes live. Next runs: dental, then law (focus is home services, doctors and lawyers only).

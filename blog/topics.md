@@ -3,9 +3,7 @@
 The automated blog job publishes the **first unchecked topic** in this list, then changes its `[ ]` to `[x]`.
 To change the plan: reorder, add or delete lines. Format: `- [ ] Title | primary search phrase`
 
-The queue rotates through the industries so every industry page gets supporting posts evenly:
-dental, real estate, general, home services, accounting, general, med spa, law, general (then repeat).
-AI receptionist topics are placed every 2nd or 3rd post because it is the fastest-growing search in this niche (see `_tools/KEYWORDS.md`).
+**The first 12 lines are fixed: one home service trade post each Monday, Dec 28, 2026 to Mar 15, 2027.** The dates, URL slugs and angle for each are in `_tools/SEO_AGENT_BRIEF.md`, section 5. After Mar 15, write the next trades in the order that section gives, before going back to the older topics below.
 When a new industry page is added, its 4 starter topics are spread through the queue (see `_tools/INDUSTRY_GUIDE.md`).
 
 ## Published
@@ -36,18 +34,27 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [x] Speed to lead: why the first 5 minutes decide the sale | speed to lead
 
 ## Queue (in publishing order)
-- [ ] Missed call text back examples for contractors, dental offices and law firms (link the generator) | missed call text back message examples
+- [ ] Missed call text back for contractors and plumbers: setup and message examples | missed call text back for contractors
+- [ ] How to get epoxy flooring leads without buying shared lists | how to get epoxy flooring leads
+- [ ] Roofing estimate follow-up texts: what to send, and what to send during a claim | roofing estimate follow up text
+- [ ] Google Ads for tree service companies: jobs to bid on and jobs to skip | google ads for tree service
+- [ ] Do Facebook ads work for plumbers? When they do and when they don't | do facebook ads work for plumbers
+- [ ] Facebook ads for junk removal: offers, photos and a starter budget | facebook ads for junk removal
+- [ ] How to get roofing leads without door knocking | how to get roofing leads without door knocking
+- [ ] GoHighLevel for HVAC companies: what to set up first and what to skip | gohighlevel for hvac
+- [ ] Facebook ads for a painting business: interior, exterior and slow months | facebook ads for painting business
+- [ ] Facebook ads for bathroom and kitchen remodeling: fewer, better leads | facebook ads for bathroom remodeling
+- [ ] Google Ads for electricians: panels, EV chargers and repair calls | google ads for electricians
+- [ ] Facebook ads for a cleaning business: win repeat clients, not one-offs | facebook ads for cleaning business
+- [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
 - [ ] How flooring companies can book more in-home estimates | flooring estimate leads
 - [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
-- [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
 - [ ] Facebook ads for law firms: what works and what gets rejected | facebook ads for lawyers
 - [ ] Facebook ads for flooring companies: what actually works | facebook ads for flooring
 - [ ] Is an AI receptionist HIPAA compliant? What dental practices should know | hipaa compliant ai receptionist
 - [ ] Dental front desk phone scripts that book more new patients | dental phone scripts
 - [ ] AI receptionist for law firms: answer every new case call | ai receptionist for law firms
-- [ ] How contractors can follow up on quotes and win more jobs | contractor quote follow up
 - [ ] How to follow up on flooring quotes and win more jobs | flooring quote follow up
-- [ ] Why patients drop off care plans (and how to keep them coming back) | chiropractic patient retention
 - [ ] Google Ads for flooring stores and installers | google ads for flooring
 - [ ] AI intake for law firms: what it can and can't do | ai intake for law firms
 - [ ] Google Ads for dentists: keywords, budgets and landing pages | google ads for dentists
@@ -68,63 +75,33 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] Google Ads vs Facebook Ads for local service businesses: which fits which job | google ads vs facebook ads for local business
 - [ ] How to tell Google Ads which leads became customers (offline conversion import for service businesses) | google ads offline conversion import small business
 - [ ] Google AI Max for small businesses: what it changes and what to check before you turn it on | google ai max small business
-- [ ] Facebook ads for accountants and CPA firms | facebook ads for accountants
 - [ ] What can an AI chatbot actually do for a service business? | ai chatbot for small business
-- [ ] Google Ads vs Facebook Ads for local service businesses | google ads vs facebook ads for local business
 - [ ] Virtual receptionist vs AI receptionist: which is better for a small business? | virtual receptionist vs ai receptionist
-- [ ] Facebook ads for med spas and aesthetic clinics | facebook ads for med spa
-- [ ] How to reduce no-shows at a chiropractic clinic | chiropractic no shows
 - [ ] AI automation for small businesses: where to start | ai automation for small business
-- [ ] Facebook ads for insurance agents: what works and what gets rejected | facebook ads for insurance agents
 - [ ] How to choose an AI receptionist: questions to ask before you buy | best ai receptionist for small business
 - [ ] Missed call text back vs voicemail: what customers actually do | missed call text back vs voicemail
-- [ ] How fast should agents respond to Zillow leads? | zillow lead response time
 - [ ] How much do Google Ads cost for a small business in the US? | google ads cost small business
-- [ ] Med spa advertising: what works on Google, Facebook and Instagram | med spa advertising
-- [ ] Tax season workflow automation for CPA firms | tax season automation
 - [ ] Lead generation for small businesses: the complete 2026 guide | lead generation for small business
-- [ ] AI receptionist for real estate agents: never miss a buyer call | ai receptionist for real estate
 - [ ] CRM vs spreadsheet for lead follow-up: when to switch | crm vs spreadsheet for small business
-- [ ] Med spa lead follow-up: turning Instagram leads into bookings | med spa lead follow up
-- [ ] Marketing for med spas: the complete 2026 playbook | med spa marketing
-- [ ] How insurance agencies can automate renewal reminders and reviews | insurance renewal reminders
-- [ ] AI receptionist for med spas: booking consultations around the clock | ai receptionist for med spa
 - [ ] Why your website gets traffic but no leads | website traffic but no leads
-- [ ] Google Ads for real estate: what actually works | google ads for real estate
 - [ ] Facebook Lead Forms vs landing pages: which gets better leads? | facebook lead forms vs landing page
 - [ ] Facebook ad account disabled? What to do next | facebook ad account disabled
 - [ ] Why your Facebook leads never answer the phone | facebook leads not answering
-- [ ] Google Ads for med spas and cosmetic clinics | google ads for med spa
-- [ ] Buying insurance leads vs generating your own: what agents should know | buying insurance leads
-- [ ] Google Ads for chiropractors: what to bid on and what to skip | google ads for chiropractors
-- [ ] Google Ads vs Facebook ads: which is better for leads? | google ads vs facebook ads for leads
-- [ ] Best CRM for real estate agents: how to choose | best crm for real estate agents
 - [ ] How to write a Facebook ad offer people actually act on | facebook ad offer examples
-- [ ] How accountants can win new clients year-round | how to get accounting clients
 - [ ] Meta Pixel and Conversions API explained for business owners | meta conversions api setup
-- [ ] AI for med spas: booking, rebooking and reviews | ai for med spa
 - [ ] Why your Facebook cost per lead keeps going up | facebook cost per lead increasing
-- [ ] Lead generation for real estate agents in 2026 | real estate lead generation
 - [ ] Facebook ad creative that converts: 12 angles to test | facebook ad creative ideas
-- [ ] Lead generation for accounting firms | lead generation for accountants
 - [ ] Retargeting on Facebook: bringing back visitors who didn't book | facebook retargeting small business
 - [ ] Advantage+ campaigns: should small businesses use them? | advantage plus campaigns small business
-- [ ] Open house follow-up: turning sign-ins into clients | open house follow up
 - [ ] Instagram ads vs Facebook ads for local businesses | instagram ads vs facebook ads
-- [ ] Automating document collection for accountants | client document collection automation
 - [ ] How to scale Facebook ads without killing performance | how to scale facebook ads
-- [ ] Instagram marketing for med spas that brings in bookings | med spa instagram marketing
 - [ ] Video ads for small businesses: a simple production guide | video ads for small business
-- [ ] AI for real estate agents: tools and workflows | ai for real estate agents
 - [ ] Why your Google Ads get clicks but no conversions | google ads clicks no conversions
-- [ ] AI for accountants and bookkeepers | ai for accountants
 - [ ] Local Services Ads vs Google Search ads explained | local services ads vs google ads
 - [ ] Negative keywords: the fastest way to stop wasting ad spend | google ads negative keywords
 - [ ] Performance Max for small businesses: worth it or not? | performance max small business
 - [ ] How to set up Google Ads conversion tracking (calls and forms) | google ads conversion tracking
-- [ ] Marketing for real estate agents: the complete 2026 playbook | real estate marketing ideas
 - [ ] Google Ads Quality Score explained in plain English | google ads quality score
-- [ ] Marketing for accounting firms: the complete 2026 playbook | accounting firm marketing
 - [ ] Call-only and call ads: getting more phone calls from Google | google call ads
 - [ ] Google Ads audit checklist: 20 things to check this week | google ads audit checklist
 - [ ] Should you run Google Ads yourself or hire an expert? | hire google ads expert
@@ -167,3 +144,34 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] Getting more 5-star reviews without breaking the rules | how to get more google reviews
 - [ ] Customer acquisition cost and lifetime value explained | cac vs ltv small business
 - [ ] Why most small business marketing fails (and the fix) | why small business marketing fails
+
+## Parked (owner focus is home services, doctors and lawyers since 2026-12-22; do not publish)
+- Why patients drop off care plans (and how to keep them coming back) | chiropractic patient retention
+- Facebook ads for accountants and CPA firms | facebook ads for accountants
+- Facebook ads for med spas and aesthetic clinics | facebook ads for med spa
+- How to reduce no-shows at a chiropractic clinic | chiropractic no shows
+- Facebook ads for insurance agents: what works and what gets rejected | facebook ads for insurance agents
+- How fast should agents respond to Zillow leads? | zillow lead response time
+- Med spa advertising: what works on Google, Facebook and Instagram | med spa advertising
+- Tax season workflow automation for CPA firms | tax season automation
+- AI receptionist for real estate agents: never miss a buyer call | ai receptionist for real estate
+- Med spa lead follow-up: turning Instagram leads into bookings | med spa lead follow up
+- Marketing for med spas: the complete 2026 playbook | med spa marketing
+- How insurance agencies can automate renewal reminders and reviews | insurance renewal reminders
+- AI receptionist for med spas: booking consultations around the clock | ai receptionist for med spa
+- Google Ads for real estate: what actually works | google ads for real estate
+- Google Ads for med spas and cosmetic clinics | google ads for med spa
+- Buying insurance leads vs generating your own: what agents should know | buying insurance leads
+- Google Ads for chiropractors: what to bid on and what to skip | google ads for chiropractors
+- Best CRM for real estate agents: how to choose | best crm for real estate agents
+- How accountants can win new clients year-round | how to get accounting clients
+- AI for med spas: booking, rebooking and reviews | ai for med spa
+- Lead generation for real estate agents in 2026 | real estate lead generation
+- Lead generation for accounting firms | lead generation for accountants
+- Open house follow-up: turning sign-ins into clients | open house follow up
+- Automating document collection for accountants | client document collection automation
+- Instagram marketing for med spas that brings in bookings | med spa instagram marketing
+- AI for real estate agents: tools and workflows | ai for real estate agents
+- AI for accountants and bookkeepers | ai for accountants
+- Marketing for real estate agents: the complete 2026 playbook | real estate marketing ideas
+- Marketing for accounting firms: the complete 2026 playbook | accounting firm marketing
