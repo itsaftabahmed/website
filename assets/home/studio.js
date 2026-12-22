@@ -303,6 +303,8 @@ const sectors={
  roof:[5,2,'Capture the property location and a good time to call before the inspection.','Use Google Ads and respond to inspection requests after hours.'],
  medspa:[7,1,'Move social media inquiries into a clear consultation schedule.','Connect social ads to consultation requests and booking reminders.'],
  law:[8,0,'Track initial inquiries and assign the next step to a team member.','Keep intake details organized and prompt the team to call back.'],
+ plumb:[0,2,'','Reach people on Google and answer service calls after hours.'],
+ junk:[5,2,'','Reach people on Google and book pickups from a photo.'],
  fitness:[-1,1,'A first-time visitor picks a trial class and gets a reminder before it starts.','Promote trial classes on social media and follow up with each new member.']
 };
 const studyButton=one('[data-study]'),caseCard=one('.focus-case'),reader=one('#reader');
@@ -319,15 +321,14 @@ function highlight(key,chosen=false){
      one('#planTip').textContent=entry.innerText.trim()+' · '+plans[level];
      one('#planDescription').textContent=guide+' Take the quiz to refine this suggestion.';
    }
-   const line=one('#services .lead');
-   line.textContent=guide;
    const ix=level===2?'t-mkt':level===1?'t-ai':'t-auto';
    all('.tile').forEach(t=>t.classList.toggle('featured',t.classList.contains(ix)));
  }
  one('.case-symbol').replaceChildren(one('svg',entry).cloneNode(true));
  one('#caseLocation').textContent=study?'Case study · '+study.location:'Fitness · Illustrative example';
  one('#caseHeadline').textContent=study?study.name:'From a trial request to a first class';
- one('#caseBody').textContent=blurb;
+ const page=one('#sectorPage'),pg={dental:['dental','See the dental and medical page'],law:['law','See the law firms page']}[key]||['home-services','See the home services page'];
+ page.href='https://iamaftabahmed.com/industries/'+pg[0]+'/';page.textContent=pg[1];
  studyButton.textContent=study?'Read case study':'Explore services';
  if(chosen)rise(caseCard);
 }
@@ -360,7 +361,7 @@ function reading(which,isCase){
   put(body,'small',one('figcaption small',original).textContent);
   const result=one('.tcard__m',original);
   if(result)put(body,'strong',result.textContent.trim());
-  put(body,'blockquote',one('blockquote',original).textContent);
+  put(body,'blockquote',(q=>q.dataset.full||q.textContent)(one('blockquote',original)));
   const related=put(body,'button','Explore a related case study','v-link');
   related.onclick=()=>reading([4,3,1,8,6,2,6,0,5][at],true);
  }
@@ -445,7 +446,7 @@ lab.addEventListener('close',()=>{request?.abort();request=null;log.replaceChild
 all('[data-chat]').forEach(btn=>btn.addEventListener('click',()=>{
  const key=preference||current;
  kind.value=key==='realty'?'realestate':profiles[key]?key:'hvac';newChat();show(lab);
- if(!profiles[key]&&key!=='realty')bubble('info','Live chat supports five example businesses. Pick one above to try it.');
+ if(!profiles[key]&&key!=='realty')bubble('info','Live chat has three example businesses: HVAC, dental and law. Pick one above.');
 }));
 
 
@@ -478,7 +479,7 @@ if(reduce)advance(1);else{stepRoad();addEventListener('scroll',stepRoad,{passive
 
 // Context and motion are kept separate from the forms and scheduling.
 const eye=one('.abot__eyes'),bot=one('#abot'),prompt=one('#botPrompt');
-const prompts={intro:'Have a question for Aftab?',problems:'What’s slowing you down?',services:'Want to try the receptionist?',compare:'Want to run your numbers?',industries:'Want to type your own question?',testimonials:'Want to discuss your project?',pricing:'Need help choosing a plan?',guides:'What would you like to explore?',book:'How would you like to get in touch?',faq:'Still have a question?'};
+const prompts={intro:'Have a question for Aftab?',services:'What’s slowing you down?',compare:'Want to run your numbers?',industries:'Want to type your own question?',testimonials:'Want to discuss your project?',pricing:'Need help choosing a plan?',guides:'What would you like to explore?',book:'How would you like to get in touch?',faq:'Still have a question?'};
 const aware=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  const id=e.target.id;

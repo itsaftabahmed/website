@@ -13,6 +13,8 @@
     floor:   {skin:'#e0b08c', hair:'#6a4a2a', hs:'side',  fem:0, outfit:'work'},
     insure:  {skin:'#a8724f', hair:'#1e1612', hs:'long',  fem:1, outfit:'suit'},
     fitness: {skin:'#8a5a3e', hair:'#120c09', hs:'buzz',  fem:0, outfit:'tee'},
+    plumb:   {skin:'#b97f5a', hair:'#1c130d', hs:'short', fem:0, outfit:'work'},
+    junk:    {skin:'#8a5a3e', hair:'#120c09', hs:'buzz',  fem:0, outfit:'work'},
     law:     {skin:'#e6bfa0', hair:'#8d8d8d', hs:'side',  fem:0, outfit:'suit2', glasses:1}
   };
   function shade(hex, a) { hex = hex.replace('#', ''); const n = parseInt(hex, 16); const f = v => Math.max(0, Math.min(255, Math.round(v + a * 255))); return '#' + [n >> 16, n >> 8 & 255, n & 255].map(v => f(v).toString(16).padStart(2, '0')).join(''); }
@@ -94,7 +96,7 @@
       '<rect x="230" y="300" width="160" height="72" rx="6" fill="' + M + '"/><path d="M300 240 v56 M270 252 h60 M276 252 l-12 26 h24z M324 252 l-12 26 h24z" stroke="#E01119" stroke-width="3" fill="none" opacity=".85"/>'
   };
   function scene(k) {
-    return '<rect width="400" height="420" fill="' + W + '"/>' + SC[k]() + floorBand +
+    return '<rect width="400" height="420" fill="' + W + '"/>' + (SC[k]||SC[{plumb:'hvac',junk:'roof'}[k]])() + floorBand +
       '<rect width="400" height="420" fill="url(#vg)"/><defs><radialGradient id="vg" cx="50%" cy="55%" r="70%"><stop offset=".55" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.6)"/></radialGradient></defs>';
   }
 
@@ -162,6 +164,10 @@ function fig(k,pose){
       t:['Today 4 pm','Tomorrow 10 am'], pick:1},
     fitness: {name:'Fitness', biz:'Forge Fitness', owner:'Marcus', role:'owns a fitness studio', call:0,
       t:['Today 6 pm','Sat 9 am'], pick:1},
+    plumb:   {name:'Plumbing', biz:'Blue Pipe Plumbing', owner:'Sam', role:'runs a plumbing company', call:1,
+      t:['8:30 am','1:00 pm']},
+    junk:    {name:'Junk removal', biz:'Clear Haul Junk Removal', owner:'Dre', role:'runs a junk removal company', call:0,
+      t:['Today 3 pm','Tomorrow 9 am'], pick:1},
     law:     {name:'Law firms', biz:'Carter Law', owner:'David', role:'runs a law firm', call:1,
       t:['Tomorrow 9 am','Tomorrow 2 pm']}
   };
@@ -178,6 +184,8 @@ function fig(k,pose){
     floor:   {src:'google', q:'hardwood floor installation near me', ah:'Heritage Flooring · In-home estimates', at:'Hardwood, LVP and tile. Samples brought to you.', via:'Google quote request · 4:47 pm'},
     insure:  {src:'google', q:'home and auto insurance quote', ah:'Shield Insurance · Compare home + auto', at:'One call, several carriers. Local agent.', via:'Google quote request · 12:10 pm'},
     fitness: {src:'meta', ah:'Free trial week at Forge Fitness', at:'Coached small-group strength classes. Beginners welcome.', cta:'Sign up', via:'Trial sign-up from Instagram · 7:30 am'},
+    plumb:   {src:'google', q:'plumber near me', ah:'Blue Pipe Plumbing · Leaks and clogs', at:'Local plumbers. Evening and weekend slots.', via:'Call from Google · 6:41 pm'},
+    junk:    {src:'google', q:'junk removal near me', ah:'Clear Haul · Same-day junk removal', at:'Send a photo, get a price. We do the lifting.', via:'Photo quote from Google · 1:15 pm'},
     law:     {src:'google', q:'car accident lawyer near me', ah:'Carter Law · Injured in a crash?', at:'Talk to an attorney. Evening calls answered.', via:'Call from Google · 8:52 pm'}
   };
 
@@ -191,6 +199,8 @@ function fig(k,pose){
     roof: ['Can I schedule a roof inspection?', 'Sure. Which kind of property would you like us to inspect?', ['House','Townhouse'], 'We have two Thursday appointments. Which one works best?', 'Roof inspection'],
     insure: ['Could I schedule a call for an insurance quote?', 'Sure. What would you like to discuss with Rachel?', ['Home','Auto'], 'Rachel can talk at either of these times. Which suits you?', 'Quote review'],
     fitness: ['I just signed up for a trial. What happens next?', 'Let’s set up your first class. Have you tried strength training before?', ['First timer','Yes, I have'], 'Great. Choose a time to meet your coach.', 'Intro session'],
+    plumb: ['My kitchen sink is backing up. Can someone come out?', 'Yes. Is water still running or is it shut off?', ['Shut off','Still running'], 'Thanks, Sam has two openings tomorrow. Which works for you?', 'Drain visit'],
+    junk: ['Can you take an old couch and some boxes?', 'Sure. Where should the crew pick them up?', ['Garage','Inside the house'], 'Got it. Pick a pickup time and Dre will confirm the price from your photo.', 'Junk pickup'],
     law: ['I’d like to schedule a call with an attorney.', 'Certainly. Would you prefer a phone call or a video call?', ['Phone','Video'], 'David has these openings tomorrow. Which works for you?', 'Consultation']
   };
   Object.assign(X.dental,{q:'dental checkup near me',ah:'Bright Smile Dental · New patients welcome',at:'Checkups and cleanings. Schedule an appointment online.'});

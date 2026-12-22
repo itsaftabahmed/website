@@ -61,16 +61,11 @@ Array.from(quotes.children).forEach((item,i)=>{
  b.textContent='Read full story';b.setAttribute('aria-label','Read the story from '+item.querySelector('figcaption b').textContent);
  item.append(b);
 });
-if(!minimal){
-  Array.from(quotes.children).forEach(item=>{
-    const copy=item.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('button').forEach(button=>button.tabIndex=-1);quotes.appendChild(copy);
-  });
-  const pause=$('#quoteMotion');
-  pause.addEventListener('click',()=>{
-    const now=quotes.classList.toggle('stopped');
-    pause.textContent=now?'Play stories':'Pause stories';pause.setAttribute('aria-pressed',String(now));
-  });
-}else $('#quoteMotion').hidden=true;
+// Free tips: videos and guides share one section.
+const tipTabs=nodes('.tips__t [role=tab]');
+function tipTab(t,focus){tipTabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+tipTabs.forEach((b,i)=>{b.addEventListener('click',()=>tipTab(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tipTab(tipTabs[(i+1)%tipTabs.length],true)}})});
+if(location.hash==='#guides')tipTab(tipTabs[1]);
 
 const bot=$('#abot'),tip=$('#abotSay');
 function botOpen(on) {

@@ -116,7 +116,7 @@ def footer(up, bare=False):   # bare: markup only (the homepage loads its own sc
             f'<div><a class="logo" href="{up}" aria-label="Aftab Ahmed home"><span class="wm"><b>aftab</b><em>ahmed</em><i></i></span></a><p>More booked jobs, patients and cases for home service companies, medical practices and law firms.</p><div class="ft__soc">{soc}</div></div>'
             + col('Solutions', [(up + h, t, '') for h, t, d in SOLUTIONS])
             + col('Services', [(up + h, t, '') for h, t, d in SERVICES])
-            + col('Industries', [(up + h, t, '') for h, t in INDUSTRIES[:4]] + [(up + 'industries/', 'All industries →', '')])
+            + col('Industries', [(up + h, t, '') for h, t in INDUSTRIES[:3]] + [(up + 'industries/', 'All industries →', '')])
             + col('Resources', [(up + 'blog/', 'Blog', ''), (up + 'case-studies/', 'Case studies', ''), (up + 'tools/', 'Free tools', ''), (up + 'pricing/', 'Pricing', ''), (up + 'about/', 'About', '')])
             + col('Contact', [('mailto:hello@iamaftabahmed.com', 'hello@iamaftabahmed.com', ''), (up + '#book', 'Book a free call', ''), (up + 'privacy/', 'Privacy', '')])
             + f'</div><div class="ft__big" aria-hidden="true">AFTAB AHMED</div><div class="ft__b"><span>© 2026 Aftab Ahmed · AI, Automation &amp; Marketing</span><span>Serving businesses across the United States</span></div></div></footer>'
