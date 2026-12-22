@@ -92,15 +92,14 @@ def nav(up):
     row = lambda h, t, d, i: f'<a class="nav__row" href="{up}{h}">{IC(i)}<span>{t}<small>{d}</small></span></a>'
     svc = (''.join(row(*x) for x in NAV_SERVICES) + '<span class="nav__grp">Problems we solve</span>'
            + ''.join(f'<a href="{up}{h}" class="nav__sm">{t}</a>' for h, t, d in SOLUTIONS))
-    ind = ''.join(f'<a href="{up}{h}">{t}</a>' for h, t in INDUSTRIES) + f'<a href="{up}industries/">All industries&nbsp;→</a>'
     tools = ''.join(row(*x) for x in NAV_TOOLS) + f'<a class="nav__sm" href="{up}tools/">All free tools&nbsp;→</a>'
     dd = lambda label, cls, body: f'<div class="nav__dd"><button type="button" class="nav__l" aria-expanded="false">{label}<svg class="nav__chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button><div class="nav__menu {cls}">{body}</div></div>'
     return (ann(up) + f'<header class="top"><div class="wrap"><a class="logo" href="{up}" aria-label="Aftab Ahmed home"><span class="wm"><b>aftab</b><em>ahmed</em><i></i></span></a>'
             f'<button type="button" class="nav__burger" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i></i><i></i><i></i></button>'
             f'<nav class="nav" id="siteNav" aria-label="Main">'
             f'<a class="nav__l" href="{up}demo/">Demo</a>'
-            + dd('Services', 'nav__menu--sol', svc) + dd('Industries', 'nav__menu--2', ind)
-            + f'<a class="nav__l" href="{up}case-studies/">Results</a><a class="nav__l" href="{up}pricing/">Pricing</a>'
+            + dd('Services', 'nav__menu--sol', svc)
+            + f'<a class="nav__l" href="{up}case-studies/">Results</a><a class="nav__l" href="{up}my-work/">My work</a><a class="nav__l" href="{up}pricing/">Pricing</a>'
             + dd('Tools', 'nav__menu--sol', tools)
             + f'<a class="btn" href="{up}#book">Book a free call</a></nav></div></header>')
 
@@ -142,7 +141,7 @@ def apply():
     n = 0
     for p in sorted(glob.glob(f'{ROOT}/**/index.html', recursive=True)):
         rel = os.path.relpath(p, ROOT)
-        if rel == 'index.html' or rel.startswith(('_', '.', 'node_modules', 'my-work')): continue   # my-work: client-style sample sites keep their own header and footer
+        if rel == 'index.html' or rel.startswith(('_', '.', 'node_modules')) or re.match(r'my-work/.+/', rel): continue   # sample sites in my-work/ keep their own header and footer
         up = '../' * rel.count('/')
         s = open(p).read()
         t = re.sub(r'(<div class="ann">.*?</a></div>)?<header class="top">.*?</header>', lambda m: nav(up), s, 1, flags=re.S)
