@@ -35,17 +35,20 @@ When a new industry page is added, its 4 starter topics are spread through the q
 
 ## Queue (in publishing order)
 - [ ] Missed call text back for contractors and plumbers: setup and message examples | missed call text back for contractors
+- [ ] Facebook ads for junk removal: offers, photos and a starter budget | facebook ads for junk removal
 - [ ] How to get epoxy flooring leads without buying shared lists | how to get epoxy flooring leads
 - [ ] Roofing estimate follow-up texts: what to send, and what to send during a claim | roofing estimate follow up text
 - [ ] Google Ads for tree service companies: jobs to bid on and jobs to skip | google ads for tree service
 - [ ] Do Facebook ads work for plumbers? When they do and when they don't | do facebook ads work for plumbers
-- [ ] Facebook ads for junk removal: offers, photos and a starter budget | facebook ads for junk removal
 - [ ] How to get roofing leads without door knocking | how to get roofing leads without door knocking
 - [ ] GoHighLevel for HVAC companies: what to set up first and what to skip | gohighlevel for hvac
 - [ ] Facebook ads for a painting business: interior, exterior and slow months | facebook ads for painting business
 - [ ] Facebook ads for bathroom and kitchen remodeling: fewer, better leads | facebook ads for bathroom remodeling
 - [ ] Google Ads for electricians: panels, EV chargers and repair calls | google ads for electricians
 - [ ] Facebook ads for a cleaning business: win repeat clients, not one-offs | facebook ads for cleaning business
+- [ ] Google Ads for dumpster rental: searches to pay for and searches to block | google ads for dumpster rental
+- [ ] How to get septic customers: pumping reminders, home sales and emergency calls | how to get septic customers
+- [ ] Trash bin cleaning: how to get monthly customers with Facebook ads | trash bin cleaning facebook ads
 - [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
 - [ ] How flooring companies can book more in-home estimates | flooring estimate leads
 - [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office

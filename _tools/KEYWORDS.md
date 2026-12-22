@@ -23,6 +23,7 @@ Use these as wording inside the trade's one post. Do not give each its own page.
 | Painting | facebook ads for painting business, google ads for painters, how to get house painting leads, how to get commercial painting leads |
 | Tree service | google ads for tree service, facebook ads for tree service, tree trimming leads |
 | Junk removal | facebook ads for junk removal, google ads for junk removal, how to get leads for junk removal |
+| Dumpster rental, septic, trash bin cleaning (niche, not from autocomplete yet) | google ads for dumpster rental, how to get septic customers, trash bin cleaning facebook ads |
 | Cleaning | facebook ads for cleaning business, google ads for commercial cleaning, how to get office cleaning leads, how to get house cleaning leads |
 | Landscaping, lawn care | how to get leads for landscaping business, facebook ads for landscapers, how to get lawn care customers fast, how to get lawn care contracts |
 | Pressure washing | facebook ads for pressure washing, how to get commercial pressure washing leads |

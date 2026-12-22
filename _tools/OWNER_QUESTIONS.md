@@ -4,7 +4,7 @@ Answer any of these in one or two lines, in chat or as a voice note. Each answer
 
 ## Needed before the next post
 - **Dec 28, missed call text back for contractors:** What do callers usually reply to the first text?
-- **Jan 4, how to get epoxy flooring leads:** What brought the best leads for a flooring client?
+- **Jan 4, Facebook ads for junk removal:** Have you worked with a junk removal company? If yes, what offer or photo worked best?
 
 ## Needed for proof and accuracy
 - **Case studies:** one real number each for HVAC (Austin), roofing (Denver) and flooring (Charlotte), for example booked calls or estimates per week before and after. If nothing was recorded, say so.

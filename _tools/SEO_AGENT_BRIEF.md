@@ -157,11 +157,11 @@ One new post a week, as the owner decided on 2026-11-23. **All 12 are home servi
 | Monday | Phrase | URL slug | What makes this post different | Question for the owner |
 |---|---|---|---|---|
 | Dec 28 | missed call text back for contractors | `missed-call-text-back-for-contractors` | Emergency call against quote call, with a separate text for each | What do callers usually reply to the first text? |
-| Jan 4 | how to get epoxy flooring leads | `epoxy-flooring-leads` | Garage photos, square footage and floor condition before the visit; shared leads against your own | What brought the best leads for a flooring client? |
-| Jan 11 | roofing estimate follow up text | `roofing-estimate-follow-up-texts` | Texts for a retail job and for an open insurance claim | How long do roofing customers take to decide? |
-| Jan 18 | google ads for tree service | `google-ads-for-tree-service` | Storm and hazard work against trimming; searches to block, such as DIY and jobs | Have you run ads for a tree company? What surprised you? |
-| Jan 25 | do facebook ads work for plumbers | `do-facebook-ads-work-for-plumbers` | A straight yes or no by job type; leaks need search ads | Which plumbing offer worked or failed on Facebook? |
-| Feb 1 | facebook ads for junk removal | `facebook-ads-for-junk-removal` | Pricing from a photo, same-day slots, before and after pictures | Have you worked with a junk removal company? |
+| Jan 4 | facebook ads for junk removal | `facebook-ads-for-junk-removal` | Pricing from a photo, same-day slots, before and after pictures | Have you worked with a junk removal company? |
+| Jan 11 | how to get epoxy flooring leads | `epoxy-flooring-leads` | Garage photos, square footage and floor condition before the visit; shared leads against your own | What brought the best leads for a flooring client? |
+| Jan 18 | roofing estimate follow up text | `roofing-estimate-follow-up-texts` | Texts for a retail job and for an open insurance claim | How long do roofing customers take to decide? |
+| Jan 25 | google ads for tree service | `google-ads-for-tree-service` | Storm and hazard work against trimming; searches to block, such as DIY and jobs | Have you run ads for a tree company? What surprised you? |
+| Feb 1 | do facebook ads work for plumbers | `do-facebook-ads-work-for-plumbers` | A straight yes or no by job type; leaks need search ads | Which plumbing offer worked or failed on Facebook? |
 | Feb 8 | how to get roofing leads without door knocking | `roofing-leads-without-door-knocking` | Channels compared by speed and cost, with an order to try them | Which channel gave your roofing client the best jobs? |
 | Feb 15 | gohighlevel for hvac | `gohighlevel-for-hvac` | Screenshots of a real pipeline, and what GoHighLevel does badly for dispatch | Can you share screenshots of an HVAC setup? |
 | Feb 22 | facebook ads for painting business | `facebook-ads-for-painting-business` | Interior work in slow months; quotes from photos and room counts | Which photo or video style gets the most replies? |
@@ -178,7 +178,9 @@ Ask the owner question **the week before**, so that the answer is in the post on
 - If the owner has not worked in that trade, say so plainly or leave experience out. Never imply it.
 - Link to `/industries/home-services/`, one matching tool and one related post. Add the trade block to the hub page (T2) on the same day.
 
-After March 15, continue in this order, one a week: landscaping, pressure washing, lawn care, pest control, garage doors, moving, handyman, solar, window cleaning, carpet cleaning, gutters, fencing, concrete, water damage, appliance repair, locksmiths, pools, septic. At one a week, all 28 trades are covered by July 19, 2027.
+After March 15, continue in this order, one a week: dumpster rental, septic, trash bin cleaning, landscaping, pressure washing, lawn care, pest control, garage doors, moving, handyman, solar, window cleaning, carpet cleaning, gutters, fencing, concrete, water damage, appliance repair, locksmiths, pools. At one a week, all 30 trades are covered by early August 2027.
+
+**Changed 2026-12-22 (owner: include niche trades such as garbage and junk removal):** junk removal moved from Feb 1 to Jan 4, the next four posts moved back one week, and dumpster rental, septic and trash bin cleaning now come first after March 15. Page one for trash bin cleaning ads is mostly general cleaning guides and old press releases.
 
 **Separate trade pages stay paused** (owner decision, 2026-11-22). Propose one, for example `/industries/roofing/`, only when all three are true:
 1. The trade's post got 100 or more US impressions in 28 days.
