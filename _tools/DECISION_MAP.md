@@ -55,6 +55,19 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Where do I start? | `blog/what-to-automate-first-small-business/`, `tools/automation-quiz/` |
 | Freelancer or agency? What does it cost per month? | `solutions/*` pages ("Plans start from $297/month"). **GAP:** honest comparison page |
 
+## Industry: dental and medical practices
+"How do I stop losing new patients at the phone?"
+| Buyer sub-question | Answered on |
+|---|---|
+| Is an AI receptionist HIPAA compliant? | `industries/dental/` FAQ (short). **GAP:** full guide (in topics queue) |
+| What can a missed call text say to a patient? | `industries/dental/` FAQ. **GAP:** full post for medical practices (idea in `_tools/KEYWORDS.md`) |
+| Are automatic reminders allowed under HIPAA? | `industries/dental/` FAQ, `blog/reduce-dental-no-shows/` |
+| Will it work with Dentrix, Eaglesoft or Open Dental? | `industries/dental/` FAQ |
+| How is this different for doctors and specialists? | `industries/dental/` ("How do calls differ for dentists and doctors?") |
+| What does it cost for a practice? | `industries/dental/` FAQ, `pricing/` |
+| How do I get more patients from ads? | `blog/facebook-ads-for-dentists/`. Post "Google Ads for dentists" is in the topics queue |
+| How do I cut no-shows? | `blog/reduce-dental-no-shows/`, `blog/no-show-rate/`, `tools/no-show-cost-calculator/` |
+
 ## Industry: home services (HVAC, plumbing, roofing, flooring)
 "How do I stop losing jobs to the contractor who answers first?"
 | Buyer sub-question | Answered on |
