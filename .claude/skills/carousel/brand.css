@@ -1,0 +1,43 @@
+/* Aftab Ahmed brand kit for 1080 x 1350 slides. Values come from the live website (assets/home/*.css). */
+@font-face{font-family:'Archivo';font-stretch:62% 125%;font-weight:100 900;src:url(../../../assets/archivo.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-stretch:62% 125%;font-weight:100 900;font-style:italic;src:url(../../../assets/archivo-italic.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(../../../assets/jakarta.woff2) format('woff2')}
+:root{
+  --bg:#0A0A0A; --surface:#141414; --surface-2:#1B1B1B; --line:#2E2E2E;
+  --text:#fff; --soft:#D9D9D9; --muted:#B2B2B6;
+  --red:#ED1825; --red-deep:#C70C13; --red-text:#FF5A63;
+  --display:'Archivo',sans-serif; --body:'Plus Jakarta Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:#333;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--body);padding:96px 90px;display:flex;flex-direction:column}
+
+/* text */
+.display{font-family:var(--display);font-weight:900;font-stretch:104%;font-size:150px;line-height:.93;letter-spacing:-.045em;text-transform:uppercase}
+.h{font-family:var(--display);font-weight:800;font-stretch:115%;font-size:88px;line-height:1.04;letter-spacing:-.035em}
+.h em{font-stretch:100%;font-weight:600;font-style:italic;color:var(--soft);background:linear-gradient(var(--red),var(--red)) 0 100%/100% .09em no-repeat;padding-bottom:.14em}
+.red{color:var(--red)}
+.p{font-size:42px;line-height:1.45;color:var(--soft)}
+.small{font-size:30px;line-height:1.4;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:18px;font-size:28px;font-weight:700;letter-spacing:.108em;text-transform:uppercase;color:var(--red-text)}
+.kicker::before{content:"";width:18px;height:18px;background:var(--red)}
+
+/* logo wordmark: aftab (bold) ahmed (light) red square */
+.wm{font-family:var(--display);font-size:42px;font-weight:400;font-stretch:118%;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#fff}
+.wm b{font-weight:800}.wm em{font-style:normal;opacity:.75}
+.wm i{display:inline-block;width:.18em;height:.18em;background:var(--red);margin-left:.06em}
+
+/* building blocks */
+.glow{position:absolute;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,#fb142989,#c107162f 36%,transparent 67%);pointer-events:none}
+.dots{position:absolute;inset:0;background:radial-gradient(#ff999962 1.4px,transparent 1.8px) 0 0/30px 30px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse 60% 60% at 78% 45%,#000,transparent 80%);mask-image:radial-gradient(ellipse 60% 60% at 78% 45%,#000,transparent 80%)}
+.strip{position:absolute;left:-40px;right:-40px;transform:rotate(-2deg);background:var(--red);padding:30px 0;display:flex;gap:52px;justify-content:center;align-items:center;font-family:var(--display);font-weight:900;font-stretch:120%;font-size:44px;text-transform:uppercase;white-space:nowrap;box-shadow:0 40px 100px -20px rgba(224,17,25,.5)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:48px;padding:52px}
+.pill{display:inline-flex;align-items:center;gap:18px;min-height:104px;padding:0 54px;border-radius:999px;font-weight:700;font-size:38px;background:var(--red);color:#fff;width:fit-content}
+.pill--ghost{background:none;border:2px solid #555}
+.bubble{border-radius:40px;padding:34px 42px;font-size:38px;line-height:1.4;max-width:84%}
+.bubble--in{background:#232325;align-self:flex-start;border-bottom-left-radius:10px}
+.bubble--out{background:var(--red);align-self:flex-end;border-bottom-right-radius:10px}
+.num{flex:none;width:92px;height:92px;border-radius:28px;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:44px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.icon3d{width:150px;height:150px}.icon3d svg{width:100%;height:100%}
+.photo{position:absolute;pointer-events:none}
