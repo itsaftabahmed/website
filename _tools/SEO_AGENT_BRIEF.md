@@ -210,7 +210,7 @@ Leave `/blog/hvac-missed-calls/` alone until mid-January. It was improved on Dec
 
 Send this list to Aftab. Remind him once a week, and do not act for him.
 
-1. **Check the new Search Console owner added on 2026-12-22.** If it is not his account, remove it under Settings, then Users and permissions.
+1. ~~Check the new Search Console owner added on 2026-12-22.~~ Done: Aftab confirmed on 2026-12-23 that he added it. Do not ask again.
 2. **Answer the 11 waiting questions** in `_tools/OWNER_QUESTIONS.md`. One or two lines each, or one voice note for all.
 3. **Give one real number for each home service case study:** HVAC in Austin, roofing in Denver, flooring in Charlotte. For example, booked calls per week before and after. If nothing was recorded, say so and use a screenshot of the setup.
 4. **Confirm each of the 9 homepage testimonials.** For each one: is this a real client, did they agree to be quoted, and can the site show their company, photo or a link to the original? Take down any he cannot confirm. US consumer rules ban fake testimonials.
