@@ -49,6 +49,7 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] Google Ads for dumpster rental: searches to pay for and searches to block | google ads for dumpster rental
 - [ ] How to get septic customers: pumping reminders, home sales and emergency calls | how to get septic customers
 - [ ] Trash bin cleaning: how to get monthly customers with Facebook ads | trash bin cleaning facebook ads
+- [ ] How to ask customers for Google reviews without breaking the rules (link the review request generator) | how to ask customers for google reviews
 - [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
 - [ ] How flooring companies can book more in-home estimates | flooring estimate leads
 - [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
@@ -144,7 +145,6 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] How to choose a marketing agency (and red flags to avoid) | how to choose a marketing agency
 - [ ] Seasonal marketing calendar for local businesses | marketing calendar small business
 - [ ] Google Business Profile optimization checklist | google business profile optimization
-- [ ] Getting more 5-star reviews without breaking the rules | how to get more google reviews
 - [ ] Customer acquisition cost and lifetime value explained | cac vs ltv small business
 - [ ] Why most small business marketing fails (and the fix) | why small business marketing fails
 

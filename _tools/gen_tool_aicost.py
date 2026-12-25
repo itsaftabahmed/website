@@ -262,7 +262,8 @@ open(f'{ROOT}/tools/{SLUG}/index.html', 'w').write(page)
 # ---------------------------------------------------------------- tools hub
 # Newest first. Add a tuple here when a new tool launches, then rerun this script.
 TOOLS = [
- ('missed-call-text-back-generator/', 'Generator · New', 'Missed call text back generator', 'Pick your industry and tone, add your business name and copy 5 ready-to-send texts for missed calls.', 'Write my messages →'),
+ ('review-request-generator/', 'Generator · New', 'Review request generator', 'Pick your industry, choose text or email, and copy 5 polite messages that ask for a Google review the right way.', 'Write my messages →'),
+ ('missed-call-text-back-generator/', 'Generator', 'Missed call text back generator', 'Pick your industry and tone, add your business name and copy 5 ready-to-send texts for missed calls.', 'Write my messages →'),
  ('automation-quiz/', 'Quiz', 'What should you automate first?', 'Answer 7 quick questions about calls, leads, appointments, ads and admin to find the first thing to automate.', 'Take the quiz →'),
  ('google-ads-budget-calculator/', 'Calculator', 'Google Ads budget calculator', 'Enter the customers you want, your close rate, conversion rate and cost per click to work out a monthly budget.', 'Open the calculator →'),
  ('no-show-cost-calculator/', 'Calculator', 'No-show cost calculator', 'Enter your appointments, no-show rate and visit value to see what no-shows cost each month and year.', 'Open the calculator →'),
@@ -272,7 +273,7 @@ TOOLS = [
  ('../demo/', 'Live demo', 'AI receptionist demo', 'Chat with an example AI receptionist for a dental office, HVAC company, law firm and more.', 'Try the demo →')]
 hub_url = f'{U}tools/'
 HT = 'Free Tools for Service Businesses | Aftab Ahmed'
-HD = 'Free tools for service businesses: a text back generator, an automation quiz and calculators for missed calls, no-shows, Google Ads and AI receptionists.'
+HD = 'Free tools for service businesses: text back and review request generators, an automation quiz, and calculators for missed calls, no-shows and Google Ads.'
 hub_ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "CollectionPage", "name": "Free tools for service businesses", "url": hub_url, "description": HD, "author": person},
   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": U}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": hub_url}]},
