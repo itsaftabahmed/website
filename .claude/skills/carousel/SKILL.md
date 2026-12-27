@@ -24,14 +24,14 @@ Everything is in `brand.css`. Start each deck with `<link rel="stylesheet" href=
 | Headlines | Archivo, wide and heavy: `.display` (900, uppercase) and `.h` (800). The key phrase goes in `<em>`: light italic with a red underline |
 | Body | Plus Jakarta Sans |
 | Logo | text wordmark `<span class="wm"><b>aftab</b><em>ahmed</em><i></i></span>` with the red square |
-| Photo | `images/aftab-cutout.webp` (transparent, 1312 x 1199, cap and black shirt), round one: `images/aftab-avatar.webp` |
+| Photo (website only, not in carousels) | `images/aftab-cutout.webp` (transparent, 1312 x 1199, cap and black shirt), round one: `images/aftab-avatar.webp` |
 | Icons | red, white and black 3D icons: `python3 .claude/skills/carousel/scripts/icon.py` lists them, add a name to print the SVG |
 | Signature pieces | red glow behind the photo (`.glow`), tilted red strip (`.strip`), dot grid (`.dots`), chat bubbles, big round corners, pill buttons |
 
 `examples/website-look.html` shows the website look at slide size. It is an example, not the carousel style. For anything not covered here, look at `index.html` and `assets/home/*.css`.
 
-**What the owner likes:** bold type, black and red, his photo large, real-looking phone and chat scenes, 3D icons, one clear idea at a time.
-**What he has rejected:** white backgrounds, green, clutter and long text, generic "AI slop" (stock gradients, purple, emoji rows, identical card grids), and also designs that are too plain.
+**What the owner likes:** bold type, black and red, real-looking phone and chat scenes, 3D icons, one clear idea at a time.
+**What he has rejected:** his own photo in carousels (2026-12-27; it stays on the website), white backgrounds, green, clutter and long text, generic "AI slop" (stock gradients, purple, emoji rows, identical card grids), and also designs that are too plain.
 
 ## 3. Writing rules
 - Plain words a busy owner understands. US spelling. No em dashes, no hype words, no jargon without explaining it.

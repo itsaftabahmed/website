@@ -1,0 +1,24 @@
+# Carousel style (owner's direction, 2026-12-27; first set sent, waiting for final approval)
+
+A mix of two references he sent (kallawaymarketing "Story Diamond", tom__youngs "micro-cult"). Copy the look, never their words or artwork.
+
+**Owner's rules**
+- Never put Aftab (photo or name in the headline) in a carousel. The small wordmark in the footer is fine.
+- Every carousel is about one customer type and one topic, named on the cover ("plumbers, text this after a missed call").
+- 100% helpful: the reader can use it without hiring anyone. End with "save this", not a sales pitch.
+- Animated slides (MP4). 4 to 5 slides each. Single images are generic and shareable (a joke or a hard truth any owner knows).
+
+**Look** (`style.css`, loaded after `brand.css`)
+- Slides alternate near-black with grain and solid red (`.slide.r`).
+- Headline: `.lo` (Archivo, lowercase, tight) plus one huge italic word or phrase `.se` (Playfair). Red with `.neon` glow on black, white on red.
+- Handwriting `.hw` for short side notes only. Few words.
+- One hand-drawn picture from the customer's world per cover (burst pipe, storm-hit roof, forgotten quote): white wobbly outline, black fill, hatch shading, red glow.
+- Text messages sit in dark phone frames. Footer: wordmark left, arrow right; last slide shows the website.
+- Label example companies, charts and numbers.
+
+**Motion**
+- Covers loop and look complete on the first frame. Inside slides build up in reading order, finish by about 4.5 s, then hold.
+
+**Files:** `_tools/carousels/build.py` makes all decks. Reuse its helpers (`sec`, `foot`, `boil`, `hatch`, `hand`, `steps`, `save`).
+`NODE_PATH=$(npm root -g) node .claude/skills/carousel/scripts/animate.js <deck.html> <out>` makes the MP4s and still PNGs. Run decks at the same time. Use `render.js` for single images.
+Fonts Playfair Display and Reenie Beanie are both under the open OFL license.

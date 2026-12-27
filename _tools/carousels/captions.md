@@ -1,0 +1,27 @@
+# Captions, first set
+
+## Plumbers: missed calls
+Plumbers: you can't answer the phone with both hands on a pipe. But a text can go out for you.
+Say your name, say sorry, ask one easy question, and tell them what happens next.
+Save this and set it up this week. Do you text people back now, or does it go to voicemail?
+#plumbing #plumber #plumbingbusiness #contractors #homeservices
+
+## HVAC: quiet quotes
+A quiet quote is not always a no. People get busy.
+Send three short texts, on day 1, day 3 and day 7. Then stop.
+Save these for your next quote. Which one do you skip?
+#hvac #hvacbusiness #hvactech #contractors #homeservices
+
+## Roofers: phone check
+Roofers: call your own office tonight at 5:45, from a number they don't know. What does a homeowner hear?
+Then check 30 days of missed calls and put your own numbers in the math. The numbers in this post are only an example.
+Tell me what you heard.
+#roofing #roofer #roofingcontractor #contractors #homeservices
+
+## Single image: a good lead
+We have all been to this funeral. Tag someone who says "I'll call them back later."
+#smallbusiness #businessowner #contractors #sales
+
+## Single image: fix the bucket
+More leads won't help if they leak out. Which hole is yours: missed calls, slow replies or no follow-up?
+#smallbusiness #businessowner #contractors #leadgeneration
