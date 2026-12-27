@@ -9,10 +9,12 @@
 - QuickBooks 2026 late payments report: about 59% of small businesses have invoices 30+ days overdue.
 - No source ranks carousel topics by likes. The ideas below are our judgment.
 
+## Made (picked 2026-12-28, source in `build_viral.py`)
+1. Support a small business for $0
+2. Why it costs that much (iceberg)
+3. How to ask for late money without being awkward
+
 ## Waiting for his choice
-1. Support a small business for $0 (made to share)
-2. Why it costs that much: what the customer sees and what they don't, as an iceberg (made to share)
-3. How to ask for late money without being awkward: copy and paste texts (made to save)
 4. They want a discount: polite ways to say no (made to save)
 5. How to reply to a 1-star review (made to save)
 6. Small business owner bingo (made for comments)

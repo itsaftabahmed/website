@@ -45,3 +45,23 @@ Call your own business tonight at 5:45, from a number your team doesn't know. Wh
 Then check 30 days of missed calls and put your own numbers in the math. The numbers in this post are only an example.
 Tell me what you heard.
 #smallbusiness #smallbusinessowner #businessowner #customerservice #smallbusinesstips
+
+# Made to share (any business)
+
+## Support a small business for $0
+You don't have to spend money to help a small business.
+Leave a review. Tell a friend. Share a post. Show up on time.
+Tag a small business you love, so they know.
+#supportsmallbusiness #shopsmall #smallbusiness #shoplocal #smallbusinessowner
+
+## Why it costs that much
+"That's a lot for one hour."
+The hour is the part you see. The years, the tools, the insurance and the taxes are the part you don't. The $100 in this post is only an example.
+Owners: what is the one cost customers never see?
+#smallbusiness #smallbusinessowner #knowyourworth #businessowner #shopsmall
+
+## How to ask for late money
+Asking for your own money should not feel awkward.
+Three short texts: 1 day late, 7 days late, 14 days late. Change the words to sound like you, and check your contract before you pause any work.
+Save this. You will need it one day.
+#smallbusiness #freelancer #invoicing #smallbusinesstips #businessowner
