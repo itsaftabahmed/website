@@ -19,7 +19,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
     }, k);
     const seek = t => p.evaluate(t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; }); return new Promise(r => requestAnimationFrame(() => r())); }, t * 1000);
     const name = path.join(out, String(k).padStart(2, '0'));
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', name + '.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', name + '.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r()));
     for (let f = 0; f < o.dur * FPS; f++) { await seek(f / FPS); const img = await p.screenshot({ type: 'jpeg', quality: 97 }); if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await done;

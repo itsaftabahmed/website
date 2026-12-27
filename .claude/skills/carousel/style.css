@@ -2,11 +2,10 @@
 @font-face{font-family:'Playfair';font-style:italic;font-weight:400 900;src:url(fonts/playfair-italic.woff2) format('woff2')}
 @font-face{font-family:'Hand';src:url(fonts/reenie-beanie.woff2) format('woff2')}
 .slide{padding:92px 90px;background:#141415;isolation:isolate}.slide.r{background:#da1420}
-/* moving paper: 5 frames, 5 a second, loops every second. Only the background moves. */
-.slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(textures/black.webp) 0 0/1080px 6750px;animation:paper 1s steps(5) infinite}
-.slide.r::before{background-image:url(textures/red.webp)}
-.slide:nth-of-type(n+3)::before{transform:scaleX(-1)}
-@keyframes paper{to{background-position:0 -6750px}}
+/* soft moving TV grain over the whole slide: 15 jumps a second, loops every second. Change opacity for strength. */
+.slide::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;background:url(textures/grain.webp) 0 0/640px 640px;opacity:.15;animation:grain 1s step-end infinite}
+.slide.r::after{opacity:.18}
+@keyframes grain{0.00%{background-position:243px 606px}6.67%{background-position:557px 133px}13.33%{background-position:378px 618px}20.00%{background-position:485px 594px}26.67%{background-position:67px 620px}33.33%{background-position:13px 480px}40.00%{background-position:265px 564px}46.67%{background-position:239px 196px}53.33%{background-position:481px 553px}60.00%{background-position:562px 487px}66.67%{background-position:406px 154px}73.33%{background-position:237px 155px}80.00%{background-position:535px 399px}86.67%{background-position:15px 65px}93.33%{background-position:163px 605px}}
 .c{align-items:center;text-align:center}
 .lo{font-family:var(--display);font-weight:800;font-stretch:102%;font-size:82px;line-height:1;letter-spacing:-.055em;word-spacing:.06em;white-space:nowrap}
 .se{font-family:'Playfair';font-style:italic;font-weight:500;font-size:200px;line-height:.98;letter-spacing:-.035em;color:var(--red);white-space:nowrap}
