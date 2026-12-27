@@ -13,7 +13,7 @@ hop = '@keyframes hop{0%,60%,100%{transform:none}8%,24%,40%{transform:translateY
 def hd(a, b, neon=True, size=150): return f'<div class="lo">{a}</div><div class="se {"neon" if neon else ""}" style="font-size:{size}px">{b}</div>'
 def at(y, body, d=None, x=110, extra=''): return f'<div class="{"pop" if d is not None else ""}" style="--d:{d or 0}s;position:absolute;left:{x}px;right:110px;top:{y}px;{extra}">{body}</div>'
 def zoom(body, k, cx, cy, dy=0): return f'<g transform="translate({cx*(1-k):.1f} {cy*(1-k)+dy:.1f}) scale({k})">{body}</g>'
-def num(i, red): return f'<span style="flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:42px;{"background:#fff;color:#dc101c" if red else "background:var(--red);color:#fff"}">{i+1}</span>'
+def num(i, red): return f'<span style="flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:42px;{"background:#fff;color:#b8111c" if red else "background:var(--red);color:#fff"}">{i+1}</span>'
 def todo(items, red, y=500, gap=165): return ''.join(at(y+i*gap, num(i, red)+f'<p class="b">{t}</p>', .4+i*.8, extra='display:flex;gap:34px;align-items:center;height:125px') for i, t in enumerate(items))
 def keep(t, red, y=1060, d=3): return svg(boil(f'<path d="M116 {y-46}h48v72l-24-20-24 20z" stroke="{"#fff" if red else "#ff5a63"}" stroke-width="6"/>') + hand(192, y+10, t, 60, 0, '#fff' if red else '#ff5a63', 'start', d))
 
