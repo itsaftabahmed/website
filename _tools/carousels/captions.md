@@ -25,3 +25,23 @@ We have all been to this funeral. Tag someone who says "I'll call them back late
 ## Single image: fix the bucket
 More leads won't help if they leak out. Which hole is yours: missed calls, slow replies or no follow-up?
 #smallbusiness #businessowner #contractors #leadgeneration
+
+# Any small business versions
+
+## Missed calls
+You can't answer every call. But every caller can get a text.
+Say your name, say sorry, ask one easy question, and tell them what happens next.
+Save this and set it up this week. What happens today when you miss a call?
+#smallbusiness #smallbusinessowner #businessowner #entrepreneur #smallbusinesstips
+
+## Quiet quotes
+A quiet quote is not always a no. People get busy.
+Send three short texts, on day 1, day 3 and day 7. Then stop.
+Save these for your next quote. Which one do you skip?
+#smallbusiness #smallbusinessowner #businessowner #salestips #smallbusinesstips
+
+## Phone check
+Call your own business tonight at 5:45, from a number your team doesn't know. What does a customer hear?
+Then check 30 days of missed calls and put your own numbers in the math. The numbers in this post are only an example.
+Tell me what you heard.
+#smallbusiness #smallbusinessowner #businessowner #customerservice #smallbusinesstips

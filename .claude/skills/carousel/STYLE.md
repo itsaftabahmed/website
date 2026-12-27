@@ -8,6 +8,8 @@ A mix of two references he sent (kallawaymarketing "Story Diamond", tom__youngs 
 - 100% helpful: the reader can use it without hiring anyone. End with "save this", not a sales pitch.
 - Animated slides (MP4). 4 to 5 slides each. Single images are generic and shareable (a joke or a hard truth any owner knows).
 
+- On 2026-12-27 he also asked for versions for any small business. Those use everyday scenes (desk phone, shop front) and no trade words: `_tools/carousels/build_smb.py`.
+
 **Look** (`style.css`, loaded after `brand.css`)
 - Slides alternate near-black with grain and solid red (`.slide.r`).
 - Headline: `.lo` (Archivo, lowercase, tight) plus one huge italic word or phrase `.se` (Playfair). Red with `.neon` glow on black, white on red.
