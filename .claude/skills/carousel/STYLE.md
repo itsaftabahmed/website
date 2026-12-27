@@ -10,8 +10,10 @@ A mix of two references he sent (kallawaymarketing "Story Diamond", tom__youngs 
 
 - On 2026-12-27 he also asked for versions for any small business. Those use everyday scenes (desk phone, shop front) and no trade words: `_tools/carousels/build_smb.py`.
 
+- 2026-12-27: "do not cover too much space, easier to read". Use the airy layout for all new decks: add `air` to `.slide` and copy the helpers in `build_smb.py`. Headline about 150px, side margins 110px, body 48px, texts 52px, one idea and about 20 words per slide, nothing crossing over words, bold handwriting (Caveat), clear empty space between headline and content.
+
 **Look** (`style.css`, loaded after `brand.css`)
-- Slides alternate near-black with grain and solid red (`.slide.r`).
+- Slides alternate flat near-black and flat red (`.slide.r`) on moving paper texture (grain, fibers, creases). No gradients: owner asked for texture instead, animated. `scripts/texture.py` makes it.
 - Headline: `.lo` (Archivo, lowercase, tight) plus one huge italic word or phrase `.se` (Playfair). Red with `.neon` glow on black, white on red.
 - Handwriting `.hw` for short side notes only. Few words.
 - One hand-drawn picture from the customer's world per cover (burst pipe, storm-hit roof, forgotten quote): white wobbly outline, black fill, hatch shading, red glow.
