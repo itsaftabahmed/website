@@ -50,6 +50,7 @@
 
 ## Blog (newest first)
 <!-- NEW POSTS GO HERE -->
+- [Missed call text back for contractors and plumbers: setup and message examples](https://iamaftabahmed.com/blog/missed-call-text-back-for-contractors/): How contractors and plumbers can use missed call text back: separate texts for emergency and quote callers, setup options when the business number is a cell phone, 10DLC registration for one-person businesses, and an after-hours reply plan.
 - [Lead follow-up text scripts for home service businesses](https://iamaftabahmed.com/blog/home-service-follow-up-text-scripts/): Copy-ready follow-up text scripts for HVAC, plumbing and roofing businesses: first reply to a new lead, quote follow-up, estimate no-shows, review requests and maintenance reminders, with when to send each.
 - [What to automate first in a service business: a simple way to decide](https://iamaftabahmed.com/blog/what-to-automate-first-small-business/): How a small service business can decide what to automate first: the lost-customer test, a scoring table for missed calls, follow-up, no-shows, ads and busywork, and a four-week plan.
 - [How much should a small business spend on Google Ads? Work it out from your numbers](https://iamaftabahmed.com/blog/google-ads-budget-small-business/): How to set a Google Ads budget from customer value, close rate, conversion rate and cost per click, with a worked roofing example, test budgets and when to scale.

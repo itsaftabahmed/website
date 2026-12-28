@@ -3,8 +3,8 @@
 Answer any of these in one or two lines, in chat or as a voice note. Each answer is added to the post as a short "From my work" note on the next Thursday improvement run. This gives every post real first-hand experience, which Google rewards and asks for when content is written with AI.
 
 ## Needed before the next post
-- **Dec 28, missed call text back for contractors:** What do callers usually reply to the first text?
 - **Jan 4, Facebook ads for junk removal:** Have you worked with a junk removal company? If yes, what offer or photo worked best?
+- **Jan 11, how to get epoxy flooring leads:** What brought the best leads for a flooring client?
 
 ## Needed for proof and accuracy
 - **Case studies:** one real number each for HVAC (Austin), roofing (Denver) and flooring (Charlotte), for example booked calls or estimates per week before and after. If nothing was recorded, say so.
@@ -13,6 +13,7 @@ Answer any of these in one or two lines, in chat or as a voice note. Each answer
 
 ## Waiting for an answer
 
+- **Missed call text back for contractors and plumbers** (`/blog/missed-call-text-back-for-contractors/`): When a contractor you work with misses a call and the text goes out, what do homeowners usually reply?
 - **Lead follow-up text scripts for home service businesses** (`/blog/home-service-follow-up-text-scripts/`): Which follow-up text gets the most replies for the HVAC, plumbing or roofing businesses you work with, and roughly what does it say?
 - **What to automate first in a service business** (`/blog/what-to-automate-first-small-business/`): When a new client asks what to automate first, what do you usually end up starting with, and what made you choose it?
 - **How much should a small business spend on Google Ads?** (`/blog/google-ads-budget-small-business/`): When a client asks how much to put into Google Ads, what starting budget do you usually suggest, and what makes you raise or cut it?

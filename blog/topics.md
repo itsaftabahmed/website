@@ -7,6 +7,7 @@ To change the plan: reorder, add or delete lines. Format: `- [ ] Title | primary
 When a new industry page is added, its 4 starter topics are spread through the queue (see `_tools/INDUSTRY_GUIDE.md`).
 
 ## Published
+- [x] Missed call text back for contractors and plumbers: setup and message examples | missed call text back for contractors
 - [x] Lead follow-up text scripts for home service businesses | home service follow up text scripts
 - [x] What to automate first in a service business: a simple way to decide (link the automation quiz) | what to automate first small business
 - [x] How much should a small business spend on Google Ads? Work it out from your numbers | how much should a small business spend on google ads
@@ -34,7 +35,6 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [x] Speed to lead: why the first 5 minutes decide the sale | speed to lead
 
 ## Queue (in publishing order)
-- [ ] Missed call text back for contractors and plumbers: setup and message examples | missed call text back for contractors
 - [ ] Facebook ads for junk removal: offers, photos and a starter budget | facebook ads for junk removal
 - [ ] How to get epoxy flooring leads without buying shared lists | how to get epoxy flooring leads
 - [ ] Roofing estimate follow-up texts: what to send, and what to send during a claim | roofing estimate follow up text

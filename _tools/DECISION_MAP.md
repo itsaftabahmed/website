@@ -73,7 +73,8 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Buyer sub-question | Answered on |
 |---|---|
 | What do missed calls cost an HVAC company? | `blog/hvac-missed-calls/`, `tools/missed-call-calculator/` |
-| Does missed-call text back work with my number? | `industries/home-services/` FAQ |
+| Does missed-call text back work with my number, or my cell phone? | `industries/home-services/` FAQ, `blog/missed-call-text-back-for-contractors/` |
+| What do I text an emergency caller compared with a quote caller? | `blog/missed-call-text-back-for-contractors/`, `tools/missed-call-text-back-generator/` |
 | Will it work with ServiceTitan, Jobber or Housecall Pro? | `industries/home-services/` FAQ |
 | How fast should I reply to a lead? | `industries/home-services/` FAQ, `blog/speed-to-lead/`, `blog/lead-response-time/` |
 | Google Ads or Facebook ads for my trade? | `industries/home-services/` FAQ, `blog/facebook-ads-for-home-services/`. **GAP:** full comparison post (in topics queue) |
