@@ -1,7 +1,5 @@
 # SEO brief for the agent: rank iamaftabahmed.com in US home services
 
-> **HOLD (Dec 30, 2026):** the new homepage and pricing page are on the working branch and wait for the owner's OK. Until this note is removed, do scheduled work in a separate worktree made from `origin/main` and push only that commit to `main`. Never push this branch's HEAD to `main`.
-
 Written 2026-12-22 from two sources: Google Search Console (Sep 30 to Dec 20, 2026) and the code in `itsaftabahmed/website` at commit `7ba7fb4`.
 
 **Goal (owner, 2026-12-22):** rank on Google in the USA for home service businesses, across all home service trades. The reader is the business owner (HVAC, plumbing, roofing and so on), not the homeowner.
