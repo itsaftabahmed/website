@@ -8,7 +8,7 @@ Check weekly (automate where possible). Confirm industry reports against an offi
 | Google Search Status Dashboard (core/spam updates, incidents) | status.search.google.com; Atom: status.search.google.com/en/feed.atom | Daily–weekly |
 | Google Search Central Blog | developers.google.com/search/blog (feed likely /search/blog/feed.xml) | Weekly |
 | Google docs updates (deprecations like FAQ rich results) | developers.google.com/search/updates | Weekly |
-| Google generative AI guide / AI features page | developers.google.com/search/docs/fundamentals/ai-optimization-guide; /search/docs/appearance/ai-features | Monthly |
+| Google generative AI guide (the old AI features page redirects here since Dec 2, 2026) | developers.google.com/search/docs/fundamentals/ai-optimization-guide | Monthly |
 | Google crawlers | developers.google.com/crawling | Monthly |
 | Search Off the Record podcast | developers.google.com/search/podcasts/search-off-the-record | Weekly |
 | Google Search Central on X | @googlesearchc (Search Liaison inactive since Aug 2025) | Weekly |

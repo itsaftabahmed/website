@@ -3,7 +3,7 @@
 Verify time-sensitive items with a web search before quoting them; Google changes things several times a year.
 
 ## AI Overviews and AI Mode
-- Same indexing and ranking systems as classic Search. No extra requirements, no special optimizations: a page must be indexed and eligible to show a snippet. Source: Search Central "AI features and your website" (developers.google.com/search/docs/appearance/ai-features).
+- Same indexing and ranking systems as classic Search. No extra requirements, no special optimizations: a page must be indexed and eligible to show a snippet. Source: Search Central AI optimization guide (developers.google.com/search/docs/fundamentals/ai-optimization-guide). The older "AI features and your website" page was removed on Dec 2, 2026 and redirects there; the guide now also covers how to control your content in AI features.
 - Both use **query fan-out**: several related sub-searches per question. Pages that answer sub-questions (cost, timeline, comparisons, how-to steps) get pulled in even if they don't rank top 10 for the main query.
 - May 2025 post "Top ways to ensure your content performs well in Google's AI experiences": unique non-commodity content; prepare for longer, follow-up questions; good page experience (all devices, fast, main content clear); crawlable/indexable; structured data that matches visible content.
 - May 2026 "Guide to Optimizing for Generative AI Features" (developers.google.com/search/docs/fundamentals/ai-optimization-guide): focus on unique, first-hand content. Explicitly skip llms.txt, content chunking, AI-specific rewriting, inauthentic brand mentions, and over-investing in structured data for AI.

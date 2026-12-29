@@ -2,6 +2,8 @@
 
 ## Google Search Console
 - Performance: queries, pages, CTR, position. Use the branded vs non-branded filter (Nov 2025) to watch brand growth. AI Mode traffic is counted inside "Web" totals; the generative AI report (Jun 2026, all sites since Aug 31, 2026) shows AI Overviews and AI Mode together, with clicks and CTR next to impressions since Dec 1, 2026. Also reported: query groups with an impression-share range in Insights, a `generativeAi` type in the API, and a GA4 report when Search Console is linked. A missing report usually means too few AI impressions.
+- Platform properties (Jul 2026): a YouTube, Instagram, TikTok or X account can be added as its own property (Add property, pick the platform, authorize) to see how that content does on Google Search. It does not count views inside the platform.
+- Connecting tools: use the official Search Console API or exports. The unannounced `searchconsole.googleapis.com/mcp` server found in Dec 2026 is not official; Google said it will be taken down. Do not build on it.
 - Pages (indexing): "Alternate page with proper canonical tag" and "Page with redirect" are normal; "Crawled/Discovered – currently not indexed" usually resolves as the site gains trust and internal links.
 - Sitemaps: submit once; Google re-reads on its own. Resubmit only if the URL changes or to force a re-read.
 - URL Inspection → Request indexing for important new pages (~10/day).
