@@ -39,7 +39,7 @@ Everything is in `brand.css`. Start each deck with `<link rel="stylesheet" href=
 - Slide 1 names the reader or their problem in 10 words or fewer. The last slide has one action: "Book a free 30-minute call" with iamaftabahmed.com, or one comment or follow request.
 - Get topics and facts from this repo: `blog/` posts, `_tools/KEYWORDS.md` (words owners type), `_tools/social/` (existing captions), `_tools/SEO_AGENT_BRIEF.md` (one trade per week, so carousels can match that week's post).
 
-**Never make up** results, clients, quotes, statistics or experience. Facts that can be used: 1,500+ projects, 8+ years in design and marketing, plans at $297, $497 and $997 a month with no setup fee and ad spend separate. The website testimonials are not confirmed yet, so do not use them or their numbers (such as "3x more booked calls") until the owner confirms them. The case studies have no result numbers. Use outside statistics only with a checked source named on the slide. Label sample companies and messages as examples. No guarantees.
+**Never make up** results, clients, quotes, statistics or experience. Facts that can be used: 1,500+ projects, 8+ years in design and marketing, plans at $297 (Standard, no setup fee, cancel anytime), $997 (Premium, 90 days to start) and from $2,497 (Custom) a month with the ad budget separate. The website testimonials are not confirmed yet, so do not use them or their numbers (such as "3x more booked calls") until the owner confirms them. The case studies have no result numbers. Use outside statistics only with a checked source named on the slide. Label sample companies and messages as examples. No guarantees.
 
 ## 4. Size and export
 - 1080 x 1350 (4:5) for every slide, up to 20 slides. 6 to 9 is a good length.

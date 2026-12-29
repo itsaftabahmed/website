@@ -10,6 +10,7 @@ Answer any of these in one or two lines, in chat or as a voice note. Each answer
 - **Case studies:** one real number each for HVAC (Austin), roofing (Denver) and flooring (Charlotte), for example booked calls or estimates per week before and after. If nothing was recorded, say so.
 - **Homepage testimonials:** for each of the 9, is it a real client, did they agree to be quoted, and can the site show their company, photo or original review?
 - **Calculator presets:** a normal job value for HVAC, plumbing, roofing, electrical, and flooring and remodeling.
+- (Dec 30, 2026) New plans: the promises are real money (a free month on Standard, no fee on Premium until the lead number is reached). Is the lead number per trade ready, and is the contract wording ready (95% of mobile calls, qualified lead, website is yours after 6 paid months or $497)?
 
 ## Waiting for an answer
 

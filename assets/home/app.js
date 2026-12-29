@@ -4,23 +4,7 @@ const nodes = s=>Array.from(document.querySelectorAll(s));
 const minimal = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const price = n=>'$'+Math.round(n).toLocaleString('en-US');
 const hero=$('.hero');
-let movingIntro=true, cycle=0;
 if(!minimal) {
-  new IntersectionObserver(([e])=>{movingIntro=e.isIntersecting}).observe(hero);
-  // Headline (owner's offer, Dec 29, 2026). Only the word after "Get" rolls.
-  const P=['customers','new jobs','patients','new cases'];
-  const A=$('#hlA'),bars=nodes('.hl2__bars i'),ease='cubic-bezier(.22,1,.36,1)';
-  const swap=(el,text)=>{
-    const win=el.parentElement,nw=document.createElement('span');nw.textContent=text;nw.className='hl2__in';win.appendChild(nw);
-    el.animate([{transform:'translateY(0)',opacity:1,filter:'blur(0)'},{transform:'translateY(-70%)',opacity:0,filter:'blur(6px)'}],{duration:650,easing:ease,fill:'forwards'});
-    nw.animate([{transform:'translateY(70%)',opacity:0,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:750,delay:90,easing:ease,fill:'both'}).onfinish=()=>{el.textContent=text;el.getAnimations().forEach(x=>x.cancel());nw.remove()};
-  };
-  setInterval(()=>{
-    if(!movingIntro||document.hidden||$('dialog[open]'))return;
-    cycle=(cycle+1)%P.length;
-    swap(A,P[cycle]);
-    bars.forEach((x,i)=>{x.classList.remove('on');void x.offsetWidth;if(i===cycle)x.classList.add('on')});
-  },3600);
   const fields=$('.floats');
   const stars=document.createDocumentFragment();
   for(let i=0;i<30;i++){
@@ -43,18 +27,6 @@ function shutNav(){
 navToggle.addEventListener('click',()=>navToggle.setAttribute('aria-label',$('#nav').classList.contains('open')?'Close menu':'Open menu'));
 document.addEventListener('click', e=>{if(!e.target.closest('#nav')||e.target.closest('#nav a'))shutNav()});
 
-const plans=[
-  ['Get Found','Give every inquiry a next step.',['Custom website and Google Business Profile','CRM, instant lead alerts and missed-call texts','Automated email, text follow-up and booking reminders','Review requests and past customer reactivation']],
-  ['Get Leads','Turn ad clicks into conversations.',['Everything in Get Found','Facebook and Instagram ads, offers and lead forms','AI website chat that answers and books 24/7','Lead and booking reports every two weeks']],
-  ['Full Growth System','Answer calls around the clock.',['Everything in Get Leads','Google Ads and ongoing SEO','24/7 AI phone receptionist that books calls','Up to two custom automations, weekly reports and a monthly call']]
-];
-nodes('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
-  const [name,title,list]=plans[b.dataset.plan];
-  nodes('[data-plan]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
-  const el=$('#packageContent');
-  el.innerHTML='<span class="kicker">'+name+'</span><h3>'+title+'</h3><ul>'+list.map(item=>'<li>'+item+'</li>').join('')+'</ul>';
-  if(!minimal)Array.from(el.querySelectorAll('.kicker,h3,li')).forEach((x,i)=>x.animate([{opacity:.1,transform:'translateX(22px)'},{opacity:1,transform:'none'}],{duration:410,delay:i*56,fill:'backwards',easing:'cubic-bezier(.22,.9,.2,1)'}));
-}));
 const quotes=$('.ttrack');
 Array.from(quotes.children).forEach((item,i)=>{
  const b=document.createElement('button'); b.type='button';b.className='story-open';b.dataset.client=i;
@@ -82,7 +54,7 @@ Array.from(quotes.children).forEach((item,i)=>{
   const dt=Math.min(48,t-last)/1000;last=t;
   if(!hold){
    if(aim!==null){const go=(aim-x)*Math.min(1,dt*7);x+=go;if(Math.abs(aim-x)<.5)aim=null;v=0}
-   else{const base=stopped||over||document.body.querySelector('#reader[open]')?0:52;v+=(base-v)*Math.min(1,dt*(Math.abs(v)>120?2.2:5));if(Math.abs(base-v)<2)v=base;x+=v*dt}
+   else{const base=stopped||over||document.body.querySelector('#reader[open]')?0:52;v+=(base-v)*Math.min(1,dt*(stopped?12:Math.abs(v)>120?2.2:5));if(Math.abs(base-v)<2)v=base;x+=v*dt}
   }
   paint();requestAnimationFrame(tick);
  };
@@ -110,11 +82,23 @@ Array.from(quotes.children).forEach((item,i)=>{
  if(minimal)return;
  new IntersectionObserver(([e])=>{clearInterval(timer);list.classList.toggle('run',e.isIntersecting);if(e.isIntersecting)timer=setInterval(()=>{if(!list.matches(':hover'))pick((at+1)%items.length)},3200)},{threshold:.3}).observe(list);
 })();
-// Free tips: videos and guides share one section.
-const tipTabs=nodes('.tips__t [role=tab]');
-function tipTab(t,focus){tipTabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
-tipTabs.forEach((b,i)=>{b.addEventListener('click',()=>tipTab(b));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();tipTab(tipTabs[(i+1)%tipTabs.length],true)}})});
-if(location.hash==='#guides')tipTab(tipTabs[1]);
+// Page story: the phones and the day fill up when they come into view.
+nodes('.fphone,.fday').forEach(el=>{
+ if(minimal)return;
+ el.classList.add('fmove');
+ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){el.classList.add('go');o.disconnect()}},{threshold:.3}).observe(el);
+});
+// What it costs: missed calls a week x 52/12 x 1 in 4 x average job.
+(()=>{
+ const calls=$('#lossCalls'),job=$('#lossJob'),total=$('#lossTotal');
+ const run=()=>{
+  [calls,job].forEach(r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%'));
+  $('#lossCallsOut').textContent=calls.value;$('#lossJobOut').textContent=price(+job.value);
+  job.setAttribute('aria-valuetext',price(+job.value));
+  total.textContent=price(calls.value*52/12*.25*job.value);total.classList.toggle('long',total.textContent.length>7);
+ };
+ calls.addEventListener('input',run);job.addEventListener('input',run);run();
+})();
 
 const bot=$('#abot'),tip=$('#abotSay');
 function botOpen(on) {

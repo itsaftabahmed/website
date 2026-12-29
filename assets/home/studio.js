@@ -106,36 +106,18 @@ document.addEventListener('click',e=>{
  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();booking();
 });
-const split=one('#split'),wipe=one('#wipe'),staff=one('#staffCost');
-function compare(){
- const n=Number(split.value);
- wipe.style.setProperty('--cut',n+'%');split.setAttribute('aria-valuetext',n+'% AI and '+(100-n)+'% manual');
- all('[data-split]').forEach(b=>b.setAttribute('aria-pressed',String(n===+b.dataset.split)));
-}
-split.addEventListener('input',compare);
-all('[data-split]').forEach(b=>b.addEventListener('click',()=>{
- wipe.classList.add('ease');split.value=b.dataset.split;compare();setTimeout(()=>wipe.classList.remove('ease'),450)
-}));
-function cost(){
- const n=Number(staff.value)-997;
- one('#staffAmount').textContent=money(Number(staff.value));
- one('#staffDelta').textContent=n===0?'Equal monthly cost.':'The plan costs '+money(Math.abs(n))+(n>0?' less':' more')+' per month.';
- staff.setAttribute('aria-valuetext',money(Number(staff.value)));
-}
-staff.addEventListener('input',cost);compare();cost();
-const plans=['Get Found','Get Leads','Full Growth System'],fees=[297,497,997];
+const plans=['Standard','Premium','Custom'],fees=[297,997,2497];
 const quiz=one('#quiz'),question=one('#question'),options=one('#options');
 const questions=[
- ['What would help you most?',['Follow up with leads I already have','Bring in new leads','Answer phone calls around the clock']],
- ['Where do you want to reach people?',['My website and existing contacts','Facebook and Instagram ads','Google Ads and social media']],
- ['How should new inquiries get a reply?',['Automatic texts and reminders','An assistant that chats on my website','An AI receptionist that answers calls']]
+ ['What do you need most?',['Stop losing the leads I already get','Bring in new leads','Someone to run the whole system']],
+ ['Do you want to run ads?',['Not yet','Yes, on Google or Meta','Yes, on both']],
+ ['How should new leads be followed up?',['A quick text, then my team takes over','Automatic messages until they decide','AI that answers calls and books']]
 ];
-let responses=[],manualPlan=false;
-function setPlan(n){
- const btn=one('[data-plan="'+n+'"]');btn.click();
+let responses=[];
+function pickPlan(n){
+ all('.fplan').forEach(c=>c.classList.toggle('pick',+c.dataset.tier===n));
  one('#roiPlan').value=String(fees[n]);
 }
-all('[data-plan]').forEach(b=>b.addEventListener('click',e=>{if(e.isTrusted)manualPlan=true;one('#roiPlan').value=String(fees[+b.dataset.plan])}));
 function quizStep(){
  const i=responses.length,done=i===3;
  one('#qTrack').textContent=done?'Your recommended plan':'Question '+(i+1)+' of 3';
@@ -151,9 +133,9 @@ function quizStep(){
  }else{
   const tier=Math.max(...responses);
   question.textContent=plans[tier];
-  const reason=tier===0?'You can follow up with your current leads through a website, CRM and reminders.':tier===1?'This covers Facebook and Instagram campaigns, follow-up and a website chat assistant.':'This includes Google Ads, Meta ads and an AI receptionist for phone calls.';
-  options.innerHTML='<strong>'+money(fees[tier])+' per month</strong><p>'+reason+'</p><p>Three months to start. Ad spend is separate.</p><button class="btn btn--red">See this plan</button>';
-  one('button',options).onclick=()=>{quiz.close();manualPlan=true;setPlan(tier);one('#planTip').textContent='Your match · '+plans[tier];one('#planDescription').textContent=reason;scrollToBlock(one('#pricing'))};
+  const reason=['Every missed call gets a text back, and every lead lands in one inbox.','Ads bring in new leads, and automatic messages follow up until they decide.','Two ad platforms, full SEO and AI that answers your calls.'][tier];
+  options.innerHTML='<strong>'+(tier===2?'From ':'')+money(fees[tier])+' per month</strong><p>'+reason+'</p><p>'+(tier?'90 days to start. Your ad budget is separate.':'No setup fee. Cancel anytime.')+'</p><button class="btn btn--red">See this plan</button>';
+  one('button',options).onclick=()=>{quiz.close();pickPlan(tier);scrollToBlock(one('.fplan[data-tier="'+tier+'"]'))};
  }
  question.focus({preventScroll:true});rise(options);
 }
@@ -312,15 +294,10 @@ const stories=all('.ttrack .tcard:not([aria-hidden])');
 let current='hvac',readingCase=false,at=0,preference='';
 function highlight(key,chosen=false){
  if(!sectors[key])return;
- const [index,level,blurb,guide]=sectors[key],study=cases[index],entry=one('[data-industry="'+key+'"]');
+ const [index,level]=sectors[key],study=cases[index],entry=one('[data-industry="'+key+'"]');
  current=key;
  if(chosen){
    preference=key;
-   if(!manualPlan){
-     setPlan(level);
-     one('#planTip').textContent=entry.innerText.trim()+' · '+plans[level];
-     one('#planDescription').textContent=guide+' Take the quiz to refine this suggestion.';
-   }
    const ix=level===2?'t-mkt':level===1?'t-ai':'t-auto';
    all('.tile').forEach(t=>t.classList.toggle('featured',t.classList.contains(ix)));
  }
@@ -497,7 +474,7 @@ if(reduce)advance(1);else{
 
 // Context and motion are kept separate from the forms and scheduling.
 const eye=one('.abot__eyes'),bot=one('#abot'),prompt=one('#botPrompt');
-const prompts={intro:'Have a question for Aftab?',services:'What’s slowing you down?',compare:'Want to run your numbers?',industries:'Want to type your own question?',testimonials:'Want to discuss your project?',pricing:'Need help choosing a plan?',guides:'What would you like to explore?',book:'How would you like to get in touch?',faq:'Still have a question?'};
+const prompts={intro:'Have a question for Aftab?',problems:'Does this sound like you?',why:'Is your phone ringing on jobs?',loss:'Want to run your numbers?',gain:'Want evenings like this?',services:'What should we fix first?',industries:'Want to type your own question?',testimonials:'Want to discuss your project?',pricing:'Need help choosing a plan?',book:'How would you like to get in touch?'};
 const aware=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(!e.isIntersecting)return;
  const id=e.target.id;

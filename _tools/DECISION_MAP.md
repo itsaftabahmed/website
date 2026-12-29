@@ -124,3 +124,7 @@ Update this file whenever a page is added. Paths are relative to the site root.
 
 ## Offer (owner's words, Dec 29, 2026)
 "I help small & medium business owners get customers using AI & marketing systems within 90 days." It is the homepage headline and meta description. The kicker above it still says home services, doctors and lawyers, and SEO work stays on those three. "How it works" ends at day 90. Do not add dated milestones (day 7, week 2) or call it a guarantee unless the owner gives them. No comparison slider: the owner dislikes it.
+
+## Homepage story and plans (owner's drawing and pricing file, Dec 30, 2026)
+Homepage order: hero, intro video, problem, why, what it costs, what you gain (then reviews), solution (services, demo, 90 days), investment, contact. The owner removed: comparison slider, on/off switch, "Which one sounds like you?", FAQ, videos and guides. Do not bring them back unless asked.
+Plans live in `_tools/plans.py` (Standard $297, Premium $997, Custom from $2,497). Run `python3 _tools/gen_pricing.py` and then `python3 _tools/chrome.py` after a change. AI call answering is in Custom only, so never write that Standard or Premium answers calls. Standard includes AEO and maintenance because the owner asked for them.

@@ -1,191 +1,122 @@
-# Builds pricing/index.html (the separate Pricing page). Shell and head come from gen_tool_aicost.py,
-# header and footer from chrome.py. Edit PLANS / COMPARE / FAQ here, then run: python3 _tools/gen_pricing.py
-import html, os, sys
+# Builds pricing/index.html and refreshes the plan cards on the homepage. Shell and head come from gen_tool_aicost.py,
+# header and footer from chrome.py, plans from plans.py. Edit COMPARE / FAQ here, then run: python3 _tools/gen_pricing.py
+import html, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import chrome
+import chrome, plans
 import gen_tool_aicost as A
 U, ROOT = A.U, A.ROOT
 url = f'{U}pricing/'
-TITLE = 'Pricing: Website, CRM & Lead Generation Plans | Aftab Ahmed'
-DESC = 'Monthly plans for service businesses: a website and CRM from $297/month, Facebook and Google lead generation, and a full growth system. Ad spend separate.'
+TITLE = 'Pricing: Website, Leads & Ads from $297/month | Aftab Ahmed'
+DESC = 'Three monthly plans: Standard $297 with a website and missed call text back, Premium $997 with managed ads, and Custom from $2,497. Ad budget is separate.'
 e = lambda t: html.escape(t, quote=False)
-
-# name, headline, price, note, outcome, intro line, key items, button style
-PLANS = [
- dict(name='Get Found', video='', head='A website that works and brings you customers', price=297, hot=False,
-      note='Website build included, no setup fee.',
-      outcome='Customers find you online, every lead gets a reply in seconds, and past customers come back to book again.',
-      plus=None,
-      items=['<b>Custom website</b>, built for you and ready for Google and AI answers like ChatGPT',
-             '<b>Google Business Profile</b> set up so you show on Google Maps',
-             '<b>CRM with instant lead alerts</b> and missed call text back',
-             '<b>Automatic follow-up</b> texts and emails, booking and reminders',
-             '<b>Review requests</b> after every job',
-             '<b>Database reactivation:</b> win business back from old leads']),
- dict(name='Get Leads', video='', head='New leads every month, answered in seconds', price=497, hot=True,
-      note='Ad spend is separate, paid by you directly to Meta.',
-      outcome='A steady flow of new inquiries from Facebook and Instagram, answered in seconds and booked without you chasing anyone.',
-      plus='Everything in Get Found, plus:',
-      items=['<b>Facebook and Instagram lead generation</b>, built and managed for you',
-             '<b>Offer and lead form</b> written to attract the right customers',
-             '<b>AI chat assistant</b> that answers and books on your website 24/7',
-             'New leads go <b>straight into your CRM</b> with an instant reply',
-             '<b>Bi-weekly reports:</b> leads, booked jobs and cost per lead']),
- dict(name='Full Growth System', short='Full Growth', video='', head='New customers every month, on autopilot', price=997, hot=False,
-      note='Ad spend is separate, paid by you directly to Google and Meta.',
-      outcome='New customers every month from Google and Facebook, every call answered and every lead followed up for you.',
-      plus='Everything in Get Leads, plus:',
-      items=['<b>Google Ads</b> as well as Facebook and Instagram',
-             '<b>AI phone receptionist</b> that answers and books calls 24/7',
-             '<b>Ongoing SEO:</b> articles, Google Business Profile posts and site checks',
-             '<b>Custom automations</b> for your busywork',
-             '<b>Monthly strategy call</b> and <b>weekly reports</b>']),
-]
-# feature, Get Found, Get Leads, Full Growth (True = included, text = included with detail)
 COMPARE = [
  ('Your website', None),
- ('Custom website, built for you', True, True, True),
- ('SEO and AI-search ready (Google, ChatGPT, Gemini)', True, True, True),
- ('Google Business Profile setup', True, True, True),
- ('Hosting, updates and monthly maintenance', True, True, True),
- ('Ongoing SEO: 2 articles a month, weekly Google Business Profile posts', False, False, True),
- ('Your CRM and follow-up', None),
- ('Instant new-lead alerts', True, True, True),
+ ('Website, up to 5 pages', True, True, True),
+ ('Hosting, security and backups', True, True, True),
+ ('Small website edits', '2 a month', '2 a month', '2 a month'),
+ ('SEO and AEO basics, Google profile setup', True, True, True),
+ ('New pages or posts', '1 a month', '1 a month', '4 a month'),
+ ('A page for each service area', False, False, True),
+ ('Catch every lead', None),
  ('Missed call text back', True, True, True),
- ('Automatic follow-up texts and emails', True, True, True),
- ('Online booking and appointment reminders', True, True, True),
- ('Review requests', True, True, True),
- ('Database reactivation for old leads', True, True, True),
- ('AI chat assistant on your website', False, True, True),
- ('AI phone receptionist', False, False, True),
- ('Custom automations for busywork', False, False, 'Up to 2'),
- ('Getting new leads', None),
- ('Facebook and Instagram ads, managed', False, True, True),
- ('Google Ads, managed', False, False, True),
- ('Reports and support', None),
- ('Reports', 'Monthly', 'Every 2 weeks', 'Weekly'),
- ('Strategy call with Aftab', False, False, 'Monthly'),
+ ('One inbox for calls, forms and messages', True, True, True),
+ ('Review requests after each job', True, True, True),
+ ('Old quote follow-up in month one', True, True, True),
+ ('Landing page, quote form and web chat', False, True, True),
+ ('AI that answers calls 24/7', False, False, True),
+ ('Follow up until they decide', None),
+ ('New leads', 'One text back', '14 days', '14 days'),
+ ('Open quotes', False, True, True),
+ ('People who aren’t ready yet', False, '12 months', '12 months'),
+ ('AI that texts and chats back', False, False, True),
+ ('Past customer campaigns', False, False, 'Every 3 months'),
+ ('Bring new leads', None),
+ ('Ads, run for you', False, 'Google or Meta', 'Google and Meta'),
+ ('New ads each month', False, '3', '6'),
+ ('Your ad budget, paid to Google or Meta', 'None', 'From $1,500', 'From $3,000'),
+ ('Reports and help', None),
+ ('Report', 'Monthly', 'Weekly', 'Weekly, plus live dashboard'),
+ ('Strategy call', False, 'Monthly', 'Every 2 weeks'),
+ ('Connected to your software', False, False, True),
+ ('Several locations or teams', False, False, True),
+ ('Terms', None),
+ ('Setup', '$0', '$0', 'From $1,500'),
+ ('Commitment', 'Cancel anytime', '90 days, then monthly', '90 days, then monthly'),
 ]
-STEPS = [('Week 1 to 2', 'Your website and CRM go live. Lead alerts, follow-up, reminders and review requests start working with your existing customers right away.'),
-         ('Month 1', 'For Get Leads and Full Growth: your offer, ads and lead forms launch, and every new lead gets an instant reply.'),
-         ('Month 2 onward', 'We improve what is working, cut what is not, and report the numbers that matter: leads, booked jobs and cost per lead.'),
-         ('Month 6 to 12', 'SEO builds up. Most businesses see steady results from Google search in 6 to 12 months, because ranking takes time.')]
+STEPS = [('Week 1 to 2', 'Missed call text back starts, and your old quotes get a follow-up.', ''),
+         ('Every month', 'You see how many leads were saved. On Premium, you see it every week.', ''),
+         ('By day 90', 'Premium: you have the lead number we set together, or you pay no fee until you do.', 'r'),
+         ('Month 6 to 12', 'SEO builds up. Ranking on Google takes time.', '')]
 FAQ = [
- ('Is ad spend included in the price?', 'No. Ad spend is never included in any plan. You pay Google or Meta directly for your ads, so you always own your ad accounts and see exactly what is spent. The monthly plan price covers the work, the tools and the management.'),
- ('Are there any hidden charges?', 'No. The plan price includes your website, hosting, the CRM and normal texting and email use. The only separate cost is your ad spend, paid directly to Google or Meta. Anything extra, such as more locations, is quoted and agreed before it starts.'),
- ('Is there a contract or minimum term?', 'Every plan starts with a 3-month minimum, because the website and system are built at no setup fee. After the first 3 months, plans run month to month and you can cancel any time with 30 days notice.'),
- ('Who owns the website and accounts?', 'You do. Your website, domain, ad accounts and customer data stay in your name, even if you leave.'),
- ('How long does SEO take to bring customers?', 'SEO usually takes 6 to 12 months to bring steady results from Google, depending on your market and competition. That is why every plan also includes tools that work in week one, such as instant lead alerts, follow-up and review requests.'),
- ('I already have a website. Can I still use a plan?', 'Yes. On a free call we look at your current site. If it works well, we connect it to your CRM and follow-up; if it is holding you back, the new website is included in your plan.'),
+ ('Is the ad budget included in the price?', 'No. You pay Google or Meta directly, so the ad account is yours. Premium needs at least $1,500 a month for ads, and Custom at least $3,000. Standard has no ads.'),
+ ('How does the 60-second promise work?', 'Standard sends a text within 60 seconds of a missed call. The promise covers calls from mobile numbers, because landlines can’t get texts. If fewer than 95 out of 100 of those calls get a text in time, that month is free.'),
+ ('How does the Premium lead promise work?', 'Before we start, we agree on a number of qualified leads for your trade and ad budget. If you don’t have that number after 90 days, you pay no monthly fee until you do. Your ad budget has to keep running during that time.'),
+ ('What counts as a qualified lead?', 'A qualified lead is someone who asked for a quote, needs a service you offer, is in your area and gave a real phone number.'),
+ ('Can I cancel?', 'Yes. Standard is month to month, so you can cancel anytime. Premium and Custom start with 90 days, then run month to month.'),
+ ('Who owns the website?', 'Your domain, your content and your leads are always yours. The website is yours after 6 paid months. If you leave earlier, you can buy it for $497.'),
+ ('What do SEO and AEO basics include?', 'SEO basics means every page is set up around your main service and city, your Google Business Profile is set up, and the site is submitted to Google. AEO means the pages answer questions clearly, so tools like ChatGPT can use them. Nobody can promise a ranking.'),
+ ('How long does SEO take to bring customers?', 'SEO usually takes 6 to 12 months to bring steady results from Google, depending on your market and competition. That is why Standard also includes tools that work right away, such as missed call text back and review requests.'),
+ ('I already have a website. Can I still use a plan?', 'Yes. On a free call we look at your current site. If it works well, I connect it. If it’s holding you back, the new website is included in your plan.'),
 ]
-PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
-INTRO_VIDEO = 'CI87I9J2kJg'   # homepage "Hi, I'm Aftab" video, shown until a plan has its own video
-def vbtn(p):
-    # Plan walkthrough video (VSL). Set PLANS[...]['video'] to the plan's YouTube video id when it is recorded;
-    # until then the button plays the intro video with matching wording.
-    if p.get('video'):
-        vid, t, sub = p['video'], 'Watch Aftab explain this plan', '2-minute video: what is included and who it is for'
-    else:
-        vid, t, sub = INTRO_VIDEO, 'Watch Aftab explain the plans', 'Short video: who I help and how it works'
-    return f'<button type="button" class="pc__vid" data-vid="{vid}" data-title="{p["name"]}: video"><span class="pc__play">{PLAY}</span><span><b>{t}</b><small>{sub}</small></span></button>'
-cards = ''
-for p in PLANS:
-    plus = f'<p class="pc__plus">{p["plus"]}</p>' if p['plus'] else '<p class="pc__plus">What you get:</p>'
-    cards += f'''  <div class="pc{' pc--hot' if p['hot'] else ''}">
-    {'<div class="pc__tag">Most popular</div>' if p['hot'] else ''}<div class="pc__name">{p['name']}</div>
-    <h2 class="pc__head">{p['head']}</h2>
-    <div class="pc__price">${p['price']}<small>/ month</small></div>
-    <div class="pc__note">{p['note']}</div>
-    <div class="pc__out"><b>The outcome</b>{p['outcome']}</div>
-    {vbtn(p)}
-    {plus}
-    <ul>{''.join(f'<li><span>{i}</span></li>' for i in p['items'])}</ul>
-    <a class="btn{'' if p['hot'] else ' pc__ghost'}" href="../#book" data-plan="{p['name']}">Start with {p.get('short', p['name'])} →</a>
-  </div>
-'''
-TICK = '<span class="cmp__y" aria-label="Included">✓</span>'
-NO = '<span class="cmp__n" aria-label="Not included">–</span>'
-cell = lambda v: TICK if v is True else NO if v is False else f'<span class="cmp__t">{e(v)}</span>'
+TICK = '<svg class="cmp__y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Included"><path d="M5 12l5 5L20 7"/></svg>'
+NO = '<span class="cmp__n" role="img" aria-label="Not included"></span>'
+cell = lambda v: TICK if v is True else NO if v is False else e(v)
 rows = ''
 for r in COMPARE:
-    if r[1] is None: rows += f'<tr class="cmp__g"><th colspan="4">{e(r[0])}</th></tr>'
-    else: rows += f'<tr><td>{e(r[0])}</td>' + ''.join(f'<td>{cell(v)}</td>' for v in r[1:]) + '</tr>'
-steps = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in STEPS)
-faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    if r[1] is None: rows += f'<tr class="cmp__g"><th colspan="4" scope="colgroup">{e(r[0])}</th></tr>'
+    else: rows += f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{cell(v)}</td>' for v in r[1:]) + '</tr>'
+steps = ''.join(f'<li{" class=" + chr(34) + c + chr(34) if c else ""}><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b, c in STEPS)
+faq = ''.join(f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for i, (q, a) in enumerate(FAQ))
+offer = lambda p: {"@type": "Offer", "name": p['name'], "description": p['line'], "priceCurrency": "USD",
+   "priceSpecification": {"@type": "UnitPriceSpecification", ("minPrice" if p['pre'] else "price"): p['price'], "priceCurrency": "USD", "unitText": "month"}}
 ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "WebPage", "name": "Pricing", "url": url, "description": DESC},
   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": U}, {"@type": "ListItem", "position": 2, "name": "Pricing", "item": url}]},
-  {"@type": "Service", "name": "Website, CRM and lead generation for service businesses", "provider": A.person, "areaServed": "US",
-   "offers": [{"@type": "Offer", "name": p['name'], "description": p['outcome'], "priceCurrency": "USD",
-               "priceSpecification": {"@type": "UnitPriceSpecification", "price": p['price'], "priceCurrency": "USD", "unitText": "month"}} for p in PLANS]},
+  {"@type": "Service", "name": "Website, missed call text back and lead generation for service businesses", "provider": A.person, "areaServed": "US", "offers": [offer(p) for p in plans.PLANS]},
   {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
-CSS = '''.pz{padding:10px 0 30px}
-.pz__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:10px}
-.pc{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 28px}
-.pc--hot{border-color:rgba(224,17,25,.7);background:linear-gradient(180deg,rgba(224,17,25,.10),rgba(224,17,25,0) 40%),var(--surface);box-shadow:0 30px 80px -30px rgba(224,17,25,.55)}
-.pc__tag{position:absolute;top:-13px;left:28px;background:#E01119;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
-.pc__name{font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-text)}
-.pc__head{font-family:'Plus Jakarta Sans',sans-serif;font-stretch:100%;color:#fff;font-size:20px;font-weight:700;margin:10px 0 18px;line-height:1.3;min-height:2.6em}
-.pc__price{font-family:var(--display);font-stretch:115%;font-weight:900;font-size:54px;letter-spacing:-.03em;color:#fff;line-height:1}
-.pc__price small{font-family:'Plus Jakarta Sans',sans-serif;font-stretch:100%;font-weight:600;font-size:16px;color:var(--muted);letter-spacing:0;margin-left:6px}
-.pc__note{color:var(--muted);font-size:13.5px;line-height:1.6;margin:10px 0 18px;min-height:44px}
-.pc__out{padding:14px 16px;border-radius:16px;background:#141414;border:1px solid #262626;color:var(--soft);font-size:14.5px;line-height:1.55;margin-bottom:20px;min-height:140px;box-sizing:border-box}
-.pc--hot .pc__out{border-color:rgba(224,17,25,.35);background:rgba(224,17,25,.06)}
-.pc__out b{display:block;color:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.pc__vid{display:flex;align-items:center;gap:12px;width:100%;margin:-6px 0 20px;padding:10px 12px;border-radius:16px;background:#111;border:1px solid #2c2c2c;color:#fff;text-align:left;cursor:pointer;font:inherit;transition:border-color .3s,background .3s}
-.pc__vid:hover{border-color:var(--red);background:#161010}
-.pc__play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#E01119;box-shadow:0 0 0 6px rgba(224,17,25,.15)}.pc__play svg{width:18px;height:18px;margin-left:2px;color:#fff}
-.pc__vid b{display:block;font-size:14.5px}.pc__vid small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-.vm{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82)}.vm.on{display:flex}
-.vm__box{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 90px -20px rgba(224,17,25,.5)}
-.vm__box iframe{width:100%;height:100%;border:0}
-.vm__x{position:absolute;top:-46px;right:0;width:38px;height:38px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;font-size:20px;cursor:pointer}
-.pc__plus{color:#fff;font-weight:700;font-size:15px;margin:0 0 12px}
-.pc ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:11px;flex:1;align-content:start}
-.pc li{display:flex;gap:10px;color:var(--soft);font-size:15px;line-height:1.45}
-.pc li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:rgba(224,17,25,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4a50' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;border:1px solid rgba(224,17,25,.4)}
-.pc li b{color:#fff;font-weight:700}
-.pc .btn{justify-content:center;text-align:center;width:100%;box-sizing:border-box}
-.pc__ghost{background:none!important;border:1px solid #3a3a3a!important;box-shadow:none!important}
-.pz__all{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 0}
-.pz__all span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;color:var(--soft)}
-.pz__all span::before{content:"✓";color:#4ade80;font-weight:800}
-.pz__sec{margin:90px auto 0;max-width:1000px}
-.pz__sec>.kicker{display:flex;justify-content:center}
-.pz__sec>h2{font-family:var(--display);font-stretch:115%;font-weight:900;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:10px 0 24px;text-align:center}
-.cmpw{overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--surface)}
-.cmp{width:100%;min-width:620px;border-collapse:collapse;font-size:15px}
-.cmp th,.cmp td{padding:13px 18px;border-bottom:1px solid var(--line);text-align:center;color:var(--soft)}
-.cmp td:first-child,.cmp th:first-child{text-align:left}
-.cmp thead th{color:#fff;font-size:14px;font-weight:800;position:sticky;top:0;background:#121212}
-.cmp thead th small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:2px}
-.cmp .cmp__g th{background:#101010;color:var(--red-text);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:left}
-.cmp tr:last-child td{border-bottom:0}
-.cmp__y{color:#4ade80;font-weight:800}.cmp__n{color:#555}.cmp__t{color:#fff;font-weight:600;font-size:14px}
-.cmp td:nth-child(3),.cmp thead th:nth-child(3){background:rgba(224,17,25,.05)}
+CSS = """.wrap.pz{max-width:none;width:min(90%,1296px);padding:54px 0 90px;--red:#ed1825;--red-text:#ff5a63}
+.pz h2,.pzh h1{font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.pzh{text-align:center}.pzh h1{font-size:clamp(36px,5.4vw,78px);line-height:1.02;letter-spacing:-.045em}
+.pzh h1 em,.pz h2 em{font-stretch:100%;font-weight:600;color:#dedee0;background:linear-gradient(#ed1825,#ed1825) 0 100%/100% .085em no-repeat;padding-bottom:.07em}
+.pzh .lead{margin-left:auto;margin-right:auto}
+.pz .fplan a.btn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:99px;text-align:center}
+.pz .fplan .btn--ghost{background:none;border:1px solid #ffffff3d;color:#fff}.pz .fplan .btn--ghost:hover{border-color:#fff}
+.pz .fplan .btn--w{background:#fff;color:#111}
+.pz__sec{margin:clamp(84px,9vw,130px) 0 0}.pz__sec>h2,.pzqa h2{font-size:clamp(30px,3.9vw,56px);line-height:1.06;margin:14px 0 38px}
+.pzm{display:grid;grid-template-columns:1.15fr .85fr;border:1px solid #333;border-radius:36px;overflow:hidden;background:#131314}.pzm>div{padding:50px}
+.pzm h2{font-size:clamp(27px,3vw,43px);line-height:1.08;margin:14px 0 28px}
+.pzm__o{display:grid;gap:11px}.pzm__o button{font:inherit;font-weight:700;font-size:17px;text-align:left;color:#e2e2e5;padding:18px 24px;border-radius:18px;background:#1d1d1f;border:1px solid #ffffff1f;cursor:pointer}
+.pzm__o button:hover{border-color:#fff}.pzm__o button[aria-pressed=true]{background:#fff;color:#111}
+.pzm__r{background:radial-gradient(110% 110% at 90% 0,#ee1f2c,#b30f1a 55%,#7b0911);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.pzm__r small{font-weight:650;font-size:16px}.pzm__r b{font:850 clamp(46px,5.6vw,80px)/1 var(--display);letter-spacing:-.055em;margin:8px 0 12px}.pzm__r p{margin:0 0 26px;font-size:17px;line-height:1.5;color:#fff;min-height:3em}
+.pzw{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:99px;background:#fff;color:#111;font-weight:750;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}.pzw:hover{background:#f1f1f2}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.cmp th,.cmp td{padding:15px 16px;text-align:center;border-bottom:1px solid #ffffff14;color:#e6e6e9;font-weight:600}
+.cmp tbody th[scope=row]{text-align:left;padding-left:4px;font-weight:550;color:#dedee2}
+.cmp thead th{font:800 23px/1.1 var(--display);letter-spacing:-.03em;color:#fff;padding:24px 14px 20px;width:19%}.cmp thead small{display:block;font:600 14.5px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:0;color:#c4c4c9;margin-top:6px}
+.cmp tr>:nth-child(3){background:#ed18251f}.cmp thead th:nth-child(3){background:#d3121f;border-radius:22px 22px 0 0}.cmp thead th:nth-child(3) small{color:#fff}
+.cmp .cmp__g th{background:none;text-align:left;padding:34px 4px 12px;color:var(--red-text);font-weight:750}
+.cmp__y{width:21px;height:21px;color:var(--red-text);vertical-align:middle}.cmp__n{display:inline-block;width:12px;height:2px;background:#6b6b70;vertical-align:middle}
 .cmp-tabs{display:none}
+.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tl li{padding:28px 24px 30px;border-radius:26px;background:#141415;border:1px solid #2d2d30}
+.tl b{display:block;font:790 24px/1.15 var(--display);letter-spacing:-.035em;color:#fff;margin-bottom:10px}.tl span{color:#c2c2c7;font-size:16px;line-height:1.5}.tl .r{background:radial-gradient(120% 120% at 90% 0,#ee1f2c,#a30d17);border-color:#ff5a63}.tl .r span{color:#fff}
+.pzqa{display:grid;grid-template-columns:.75fr 1.25fr;gap:7%}
+.pzqa details{border-top:1px solid #ffffff24;padding:21px 0}.pzqa details:last-child{border-bottom:1px solid #ffffff24}.pzqa summary{display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:18px;color:#fff;cursor:pointer;list-style:none}.pzqa summary::-webkit-details-marker{display:none}
+.pzqa summary::after{content:"+";color:var(--red-text);font-size:24px;line-height:1}.pzqa details[open] summary::after{content:"\\2212"}.pzqa p{color:#c6c6cb;margin:12px 0 0;line-height:1.65;max-width:40em}
+.pzh .pc__vid{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;padding:0 22px;border-radius:99px;background:none;border:1px solid #ffffff4d;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}.pzh .pc__vid:hover{border-color:#fff}.pzh .pc__vid svg{width:13px;height:13px}
+.vm{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82)}.vm.on{display:flex}
+.vm__box{position:relative;width:min(960px,100%);aspect-ratio:16/9;border-radius:18px;background:#000}.vm__box iframe{width:100%;height:100%;border:0;border-radius:18px}
+.vm__x{position:absolute;top:-52px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid #666;background:#111;color:#fff;font-size:20px;cursor:pointer}
+@media (max-width:980px){.tl{grid-template-columns:1fr 1fr}.pzm,.pzqa{grid-template-columns:1fr}.pzm>div{padding:32px 24px}.pzqa h2{margin-bottom:22px}}
 @media (max-width:760px){
-  .cmp-tabs{display:flex;gap:4px;margin:0 0 16px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#121212}
-  .cmp-tabs button{flex:1;border:0;border-radius:999px;background:none;color:#cfcfcf;font-family:inherit;font-size:13px;font-weight:700;padding:9px 2px;line-height:1.25;cursor:pointer}
-  .cmp-tabs button small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
-  .cmp-tabs button.on{background:var(--red);color:#fff;box-shadow:0 8px 20px -8px rgba(224,17,25,.9)}
-  .cmp-tabs button.on small{color:#ffd9db}
-  .cmpw{overflow:visible}
-  .cmp{min-width:0}
-  .cmp th,.cmp td{padding:12px 14px}
-  .cmp[data-p] tr>:nth-child(n+2){display:none}
-  .cmp[data-p="1"] tr>:nth-child(2),.cmp[data-p="2"] tr>:nth-child(3),.cmp[data-p="3"] tr>:nth-child(4){display:table-cell;width:96px}
+ .cmp-tabs{position:sticky;top:76px;z-index:5;display:flex;gap:4px;margin:0 0 10px;padding:5px;border:1px solid #333;border-radius:99px;background:#121212}
+ .cmp-tabs button{flex:1;min-height:44px;border:0;border-radius:99px;background:none;color:#e0e0e3;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.cmp-tabs button.on{background:#ed1825;color:#fff}
+ .cmp thead{display:none}.cmp[data-p] tr>:nth-child(n+2){display:none}.cmp[data-p="1"] tr>:nth-child(2),.cmp[data-p="2"] tr>:nth-child(3),.cmp[data-p="3"] tr>:nth-child(4){display:table-cell;width:38%;background:none}
+ .cmp th,.cmp td{padding:14px 6px}.cmp td{text-align:right}
 }
-.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.tl li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
-.tl b{display:block;color:var(--red-text);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}.tl span{color:var(--soft);font-size:14.5px;line-height:1.55}
-.pfaq details{border-bottom:1px solid var(--line);padding:18px 4px}.pfaq summary{cursor:pointer;color:#fff;font-weight:700;font-size:17px;list-style:none}
-.pfaq summary::after{content:"+";float:right;color:var(--red-text);font-size:22px;line-height:1}.pfaq details[open] summary::after{content:"–"}
-.pfaq p{color:var(--soft);margin:12px 0 0;line-height:1.65}
-@media (max-width:980px){.pz__grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}.pc--hot{order:-1}.pc__head,.pc__note,.pc__out{min-height:0}.tl{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.tl{grid-template-columns:1fr}.pz__sec{margin-top:70px}}
-'''
-VSCRIPT = '''<script>
+@media (max-width:560px){.tl{grid-template-columns:1fr}}
+"""
+VSCRIPT = """<script>
 (function(){
   var vm=document.getElementById('vm'),pl=document.getElementById('vmPlayer'),last=null;
   function close(){vm.classList.remove('on');pl.innerHTML='';if(last)last.focus()}
@@ -197,53 +128,65 @@ VSCRIPT = '''<script>
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vm.classList.contains('on'))close()});
   var cmp=document.querySelector('.cmp');   // phones: the comparison shows one plan at a time
   document.querySelectorAll('.cmp-tabs button').forEach(function(b,i,all){b.addEventListener('click',function(){cmp.dataset.p=b.dataset.p;all.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})})});
-  document.querySelectorAll('.pc .btn[data-plan]').forEach(function(a){a.addEventListener('click',function(){(window.gtag&&gtag('event','plan_cta',{plan:a.dataset.plan}))})});
+  var T=[['Standard','Every missed call gets a text back, and every lead lands in one inbox.'],['Premium','Ads bring new leads, and automatic follow-up runs for 14 days.'],['Custom','Both ad platforms, full SEO and AI that answers every call.']];
+  var mb=document.querySelectorAll('.pzm__o button');
+  mb.forEach(function(b,i){b.addEventListener('click',function(){mb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('pzmN').textContent=T[i][0];document.getElementById('pzmT').textContent=T[i][1]})});
+  document.querySelectorAll('[data-plan-cta]').forEach(function(a){a.addEventListener('click',function(){(window.gtag&&gtag('event','plan_cta',{plan:a.dataset.planCta}))})});
 })();
-</script>'''
-page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../') + f'''
-<section class="hero"><div class="wrap" style="text-align:center">
+</script>"""
+page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../').replace('</head>', '<link rel="stylesheet" href="../assets/plans.css">\n</head>', 1) + f"""
+<section class="hero"><div class="wrap pzh">
   <nav class="crumbs" aria-label="Breadcrumb" style="justify-content:center"><a href="../">Home</a><span>/</span>Pricing</nav>
-  <div class="kicker" style="justify-content:center">Pricing</div>
-  <h1>Simple plans that bring you business</h1>
-  <p class="lead" style="margin-left:auto;margin-right:auto">More calls, a fuller calendar and less time chasing leads. One monthly price, no hidden charges, and you own your website, domain and ad accounts.</p>
+  <h1>Simple plans that <em>bring you business</em></h1>
+  <p class="lead">Start at $297 a month with no setup fee. Move up when you want more leads.</p>
+  <button type="button" class="pc__vid" data-vid="CI87I9J2kJg" data-title="Aftab intro"><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0L14 8L0 16Z"/></svg>Watch my intro</button>
 </div></section>
 
 <main class="wrap pz">
-<div class="pz__grid">
-{cards}</div>
-<div class="pz__all" aria-label="Included in every plan"><span>No setup fee</span><span>No hidden charges</span><span>Ad spend separate, paid by you</span><span>You own everything</span><span>Month to month after 3 months</span></div>
+{plans.cards('../#book', '', 'h2')}
+
+<section class="pz__sec" aria-labelledby="pickH"><div class="pzm"><div>
+  <div class="kicker">Not sure?</div>
+  <h2 id="pickH">What do you need <em>right now?</em></h2>
+  <div class="pzm__o" role="group" aria-label="What do you need right now?"><button type="button" aria-pressed="false">Stop losing the leads I already get</button><button type="button" aria-pressed="true">Bring in new leads</button><button type="button" aria-pressed="false">Someone to run the whole system</button></div></div>
+  <div class="pzm__r" aria-live="polite"><small>Your plan</small><b id="pzmN">Premium</b><p id="pzmT">Ads bring new leads, and automatic follow-up runs for 14 days.</p><a class="pzw" href="../#book">Book a free call</a></div></div>
+</section>
 
 <section class="pz__sec" aria-labelledby="cmpH">
-  <div class="kicker" style="justify-content:center">Compare plans</div>
-  <h2 id="cmpH">Everything in each plan</h2>
-  <div class="cmp-tabs" role="group" aria-label="Show one plan"><button type="button" data-p="1" aria-pressed="false">Get Found<small>$297/mo</small></button><button type="button" data-p="2" aria-pressed="true" class="on">Get Leads<small>$497/mo</small></button><button type="button" data-p="3" aria-pressed="false">Full Growth<small>$997/mo</small></button></div>
-  <div class="cmpw"><table class="cmp" data-p="2">
-    <thead><tr><th>Feature</th><th>Get Found<small>$297/mo</small></th><th>Get Leads<small>$497/mo</small></th><th>Full Growth<small>$997/mo</small></th></tr></thead>
+  <div class="kicker">Compare</div>
+  <h2 id="cmpH">Everything <em>in each plan</em></h2>
+  <div class="cmp-tabs" role="group" aria-label="Show one plan"><button type="button" data-p="1" aria-pressed="false">Standard</button><button type="button" data-p="2" aria-pressed="true" class="on">Premium</button><button type="button" data-p="3" aria-pressed="false">Custom</button></div>
+  <table class="cmp" data-p="2">
+    <thead><tr><td></td>{''.join(f'<th scope="col">{p["name"]}<small>{p["pre"]} ${p["price"]:,} a month</small></th>' for p in plans.PLANS)}</tr></thead>
     <tbody>{rows}</tbody>
-  </table></div>
-  <p style="text-align:center;color:var(--soft);margin:18px 0 0">Only need your phone answered? See <a href="../blog/ai-receptionist-cost/">what an AI receptionist costs</a> on its own.</p>
+  </table>
+  <p style="color:var(--soft);margin:24px 0 0">Only need your phone answered? See <a href="../blog/ai-receptionist-cost/">what an AI receptionist costs</a> on its own.</p>
 </section>
 
 <section class="pz__sec" aria-labelledby="tlH">
-  <div class="kicker" style="justify-content:center">What to expect</div>
-  <h2 id="tlH">From sign-up to new customers</h2>
+  <div class="kicker">What to expect</div>
+  <h2 id="tlH">Your first <em>90 days and after</em></h2>
   <ol class="tl">{steps}</ol>
 </section>
 
-<section class="pz__sec pfaq" aria-labelledby="pfH" style="max-width:820px">
-  <div class="kicker" style="justify-content:center">Questions</div>
-  <h2 id="pfH">Pricing questions</h2>
-  {faq}
+<section class="pz__sec pzqa" aria-labelledby="pfH">
+  <div><div class="kicker">Questions</div><h2 id="pfH">Before <em>you pick</em></h2></div>
+  <div>{faq}</div>
 </section>
 
 </main>
 
 {chrome.footer('../')}
-<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Plan video"><div class="vm__box"><button type="button" class="vm__x" aria-label="Close video">×</button><div id="vmPlayer"></div></div></div>
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Intro video"><div class="vm__box"><button type="button" class="vm__x" aria-label="Close video">×</button><div id="vmPlayer" style="height:100%"></div></div></div>
 {VSCRIPT}
 </body>
 </html>
-'''
+"""
 os.makedirs(f'{ROOT}/pricing', exist_ok=True)
 open(f'{ROOT}/pricing/index.html', 'w').write(page)
+# homepage cards
+home = open(f'{ROOT}/index.html').read()
+home, k = re.subn(r'<!-- plans -->.*?<!-- /plans -->', lambda m: '<!-- plans -->' + plans.cards('https://cal.com/aftab-ahmed-4rjr3m/30min', ' target="_blank" rel="noopener"') + '<!-- /plans -->', home, flags=re.S)
+assert k == 1, 'homepage plan markers missing'
+open(f'{ROOT}/index.html', 'w').write(home)
 print('built pricing', len(TITLE), len(DESC))

@@ -1,5 +1,7 @@
 # SEO brief for the agent: rank iamaftabahmed.com in US home services
 
+> **HOLD (Dec 30, 2026):** the new homepage and pricing page are on the working branch and wait for the owner's OK. Until this note is removed, do scheduled work in a separate worktree made from `origin/main` and push only that commit to `main`. Never push this branch's HEAD to `main`.
+
 Written 2026-12-22 from two sources: Google Search Console (Sep 30 to Dec 20, 2026) and the code in `itsaftabahmed/website` at commit `7ba7fb4`.
 
 **Goal (owner, 2026-12-22):** rank on Google in the USA for home service businesses, across all home service trades. The reader is the business owner (HVAC, plumbing, roofing and so on), not the homeowner.
@@ -123,7 +125,7 @@ File: `_tools/gen_industries.py` (the `home-services` dict and `IND_PROJ`). Neve
 1. Change `'home-services': ['hvac', 'roofing']` to `['hvac', 'roofing', 'flooring']`.
 2. Add a "By trade" section. Give each trade 2 or 3 sentences about how calls and jobs work in that trade, plus a link to its post once the post is live. Start with HVAC, plumbing, roofing and flooring. Add a trade only when its post is published.
 3. Add these three FAQs. Write each answer so that it makes sense when copied out alone:
-   - **How much does this cost for a home service business?** Facts, from `/pricing/`: plans are $297, $497 and $997 a month, with no setup fee, a 3-month minimum and then month to month. Ad spend is separate and paid straight to Google or Meta. Link to `/pricing/`.
+   - **How much does this cost for a home service business?** Facts, from `/pricing/`: (updated Dec 30, 2026, source `_tools/plans.py`) Standard $297, Premium $997, Custom from $2,497 a month. Standard has no setup fee and can be canceled anytime. Premium and Custom start with 90 days. The ad budget is separate and paid straight to Google or Meta. Link to `/pricing/`.
    - **Is an AI receptionist or an answering service better for after-hours calls to an HVAC or plumbing company?** Give a direct pick for each case. Link to `/blog/ai-receptionist-vs-answering-service/`.
    - **How should a contractor follow up on an estimate that goes quiet?** Link to `/blog/home-service-follow-up-text-scripts/`.
 4. Run `python3 _tools/gen_industries.py`, then update the sitemap `lastmod`.
