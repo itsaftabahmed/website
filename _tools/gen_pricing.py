@@ -135,11 +135,11 @@ VSCRIPT = """<script>
   document.querySelectorAll('[data-plan-cta]').forEach(function(a){a.addEventListener('click',function(){(window.gtag&&gtag('event','plan_cta',{plan:a.dataset.planCta}))})});
 })();
 </script>"""
-page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../').replace('</head>', '<link rel="stylesheet" href="../assets/plans.css?v=2">\n</head>', 1) + f"""
+page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../').replace('</head>', '<link rel="stylesheet" href="../assets/plans.css?v=3">\n</head>', 1) + f"""
 <section class="hero"><div class="wrap pzh">
   <nav class="crumbs" aria-label="Breadcrumb" style="justify-content:center"><a href="../">Home</a><span>/</span>Pricing</nav>
   <h1>Simple plans that <em>bring you business</em></h1>
-  <p class="lead">Start at $297 a month with no setup fee. Move up when you want more leads.</p>
+  <p class="lead">Start at $297 a month with a 24/7 AI receptionist and no setup fee. Move up when you want more leads.</p>
   <button type="button" class="pc__vid" data-vid="CI87I9J2kJg" data-title="Aftab intro"><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M0 0L14 8L0 16Z"/></svg>Watch my intro</button>
 </div></section>
 
