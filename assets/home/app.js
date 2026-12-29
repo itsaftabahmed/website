@@ -7,9 +7,9 @@ const hero=$('.hero');
 let movingIntro=true, cycle=0;
 if(!minimal) {
   new IntersectionObserver(([e])=>{movingIntro=e.isIntersecting}).observe(hero);
-  // Headline (owner's pick, Dec 2026): "Every [missed call] becomes a [booked job]." The two words roll in turn.
-  const P=[['Missed call','booked job.'],['Cold lead','new patient.'],['Late reply','signed case.'],['No-show','kept visit.'],['Ad click','customer.']];
-  const A=$('#hlA'),B=$('#hlB'),bars=nodes('.hl2__bars i'),ease='cubic-bezier(.22,1,.36,1)';
+  // Headline (owner's offer, Dec 29, 2026). Only the word after "Get" rolls.
+  const P=['customers','new jobs','patients','new cases'];
+  const A=$('#hlA'),bars=nodes('.hl2__bars i'),ease='cubic-bezier(.22,1,.36,1)';
   const swap=(el,text)=>{
     const win=el.parentElement,nw=document.createElement('span');nw.textContent=text;nw.className='hl2__in';win.appendChild(nw);
     el.animate([{transform:'translateY(0)',opacity:1,filter:'blur(0)'},{transform:'translateY(-70%)',opacity:0,filter:'blur(6px)'}],{duration:650,easing:ease,fill:'forwards'});
@@ -18,7 +18,7 @@ if(!minimal) {
   setInterval(()=>{
     if(!movingIntro||document.hidden||$('dialog[open]'))return;
     cycle=(cycle+1)%P.length;
-    swap(A,P[cycle][0]);setTimeout(()=>swap(B,P[cycle][1]),140);
+    swap(A,P[cycle]);
     bars.forEach((x,i)=>{x.classList.remove('on');void x.offsetWidth;if(i===cycle)x.classList.add('on')});
   },3600);
   const fields=$('.floats');
@@ -57,10 +57,59 @@ nodes('[data-plan]').forEach(b=>b.addEventListener('click',()=>{
 }));
 const quotes=$('.ttrack');
 Array.from(quotes.children).forEach((item,i)=>{
- const b=document.createElement('button'); b.type='button';b.className='story-open v-link';b.dataset.client=i;
- b.textContent='Read full story';b.setAttribute('aria-label','Read the story from '+item.querySelector('figcaption b').textContent);
+ const b=document.createElement('button'); b.type='button';b.className='story-open';b.dataset.client=i;
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+ b.setAttribute('aria-label','Read the story from '+item.querySelector('figcaption b').textContent);
  item.append(b);
 });
+// Moving reviews: the row glides, follows a drag, speeds up with the page and lights the card in the middle.
+(()=>{
+ const box=$('#tm2'),pause=$('#quoteMotion');
+ if(minimal){box.classList.add('still');pause.hidden=true;return}
+ const real=Array.from(quotes.children),n=real.length;
+ for(let k=0;k<2;k++)real.forEach(item=>{const c=item.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelector('button').tabIndex=-1;quotes.append(c)});
+ const cards=Array.from(quotes.children);
+ let step=0,x=0,v=0,seen=false,stopped=false,hold=false,over=false,last=0,lastY=scrollY,aim=null,moved=0,sx=0,px=0,pt=0;
+ const size=()=>{const g=parseFloat(getComputedStyle(quotes).columnGap)||20;step=real[0].offsetWidth+g};
+ const paint=()=>{
+  const loop=step*n,w=box.clientWidth;x=((x%loop)+loop)%loop;
+  quotes.style.transform='translate3d('+(-x)+'px,0,0)';
+  const mid=x+w/2;
+  cards.forEach((c,i)=>{const d=Math.abs(i*step+(step/2)-mid)/step,f=Math.max(0,1-d);c.style.setProperty('--f',f.toFixed(3))});
+ };
+ const tick=t=>{
+  if(!seen)return;
+  const dt=Math.min(48,t-last)/1000;last=t;
+  if(!hold){
+   if(aim!==null){const go=(aim-x)*Math.min(1,dt*7);x+=go;if(Math.abs(aim-x)<.5)aim=null;v=0}
+   else{const base=stopped||over||document.body.querySelector('#reader[open]')?0:52;v+=(base-v)*Math.min(1,dt*(Math.abs(v)>120?2.2:5));if(Math.abs(base-v)<2)v=base;x+=v*dt}
+  }
+  paint();requestAnimationFrame(tick);
+ };
+ new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was){last=performance.now();requestAnimationFrame(tick)}},{rootMargin:'80px 0px'}).observe(box);
+ addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;if(seen&&!hold&&!stopped&&!over)v=Math.max(-760,Math.min(760,v+dy*1.9))},{passive:true});
+ addEventListener('resize',()=>{size();paint()});
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true});
+ box.addEventListener('pointerleave',()=>over=false);
+ box.addEventListener('pointerdown',e=>{if(e.button)return;hold=true;moved=0;sx=px=e.clientX;pt=e.timeStamp;v=0;aim=null});
+ addEventListener('pointermove',e=>{if(!hold)return;const d=e.clientX-px,ms=Math.max(1,e.timeStamp-pt);x-=d;v=-d/ms*1000;px=e.clientX;pt=e.timeStamp;moved=Math.max(moved,Math.abs(px-sx));if(moved>6)box.classList.add('drag')});
+ const drop=()=>{if(!hold)return;hold=false;v=Math.max(-1500,Math.min(1500,v));setTimeout(()=>{box.classList.remove('drag');moved=0},60)};
+ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+ box.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+ box.addEventListener('focusin',e=>{const i=cards.indexOf(e.target.closest('.tcard'));if(i<0||!e.target.matches(':focus-visible'))return;box.scrollLeft=0;over=true;const want=(i+n)*step+step/2-box.clientWidth/2,loop=step*n;let a=((want%loop)+loop)%loop;if(a-x>loop/2)a-=loop;if(x-a>loop/2)a+=loop;aim=a});
+ box.addEventListener('focusout',()=>over=false);
+ pause.addEventListener('click',()=>{stopped=!stopped;pause.textContent=stopped?'Play':'Pause';pause.setAttribute('aria-pressed',String(stopped))});
+ size();x=step*n-(box.clientWidth/2-step*1.5);paint();
+ if(document.fonts)document.fonts.ready.then(()=>{size();paint()});
+})();
+// Meet Aftab: the three rules light up in turn.
+(()=>{
+ const list=$('#rules'),items=nodes('#rules .rule');let at=0,timer;
+ const pick=i=>{at=i;items.forEach((r,k)=>r.classList.toggle('on',k===i))};
+ items.forEach((r,i)=>r.addEventListener('pointerenter',()=>pick(i)));
+ if(minimal)return;
+ new IntersectionObserver(([e])=>{clearInterval(timer);list.classList.toggle('run',e.isIntersecting);if(e.isIntersecting)timer=setInterval(()=>{if(!list.matches(':hover'))pick((at+1)%items.length)},3200)},{threshold:.3}).observe(list);
+})();
 // Free tips: videos and guides share one section.
 const tipTabs=nodes('.tips__t [role=tab]');
 function tipTab(t,focus){tipTabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('#'+b.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}

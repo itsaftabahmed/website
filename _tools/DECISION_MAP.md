@@ -121,3 +121,6 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Do ads and messages follow attorney advertising rules? | `industries/law/` FAQ (ABA Model Rule 7.1, state rules vary) |
 | Does it work with Clio, MyCase, PracticePanther or Lawmatics? | `industries/law/` FAQ |
 | How much should we spend on Google Ads? | `blog/google-ads-budget-small-business/`, `tools/google-ads-budget-calculator/` |
+
+## Offer (owner's words, Dec 29, 2026)
+"I help small & medium business owners get customers using AI & marketing systems within 90 days." It is the homepage headline and meta description. The kicker above it still says home services, doctors and lawyers, and SEO work stays on those three. "How it works" ends at day 90. Do not add dated milestones (day 7, week 2) or call it a guarantee unless the owner gives them. No comparison slider: the owner dislikes it.

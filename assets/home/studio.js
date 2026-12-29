@@ -450,32 +450,50 @@ all('[data-chat]').forEach(btn=>btn.addEventListener('click',()=>{
 }));
 
 
-// Let the roadmap follow the reader. The replay button can also run it at a steady pace.
-const road=one('#jr'),route=one('.jr__go'),marker=one('.jr__car'),journey=all('#jr [data-at]'),routeLength=route.getTotalLength();
-let played=0,replaying=false,raf=0;
+// The road plays when it comes into view, counts to day 90, then a light keeps running along it.
+// Phones show the steps in a column, so there it follows the scroll.
+const road=one('#jr'),route=one('.jr__go'),marker=one('.jr__car'),journey=all('#jr [data-at]'),pins=all('#jr .jr__pin'),routeLength=route.getTotalLength();
+const days=one('#d90'),dayText=one('#d90 b'),column=matchMedia('(max-width:900px)');
+let played=0,raf=0,running=false,roadSeen=false;
+function place(p){const pos=route.getPointAtLength(routeLength*p);marker.setAttribute('transform','translate('+pos.x+' '+pos.y+')')}
 function advance(n){
  const progress=Math.max(0,Math.min(1,n));
  played=progress;
  road.classList.add('play');
  route.style.strokeDashoffset=1-progress;
- const pos=route.getPointAtLength(routeLength*progress);
- marker.setAttribute('transform','translate('+pos.x+' '+pos.y+')');
+ place(progress);
+ days.style.setProperty('--p',progress);dayText.textContent=dayText.dataset.n=String(Math.round(90*progress));
  journey.forEach(el=>el.classList.toggle('on',progress>=Number(el.dataset.at)));
 }
+function patrol(){
+ const start=performance.now();
+ (function lap(t){
+  if(running||!roadSeen||column.matches)return;
+  const p=((t-start)%5200)/3900;
+  if(p<=1){road.classList.remove('rest');place(p);pins.forEach(el=>el.classList.toggle('ping',Math.abs(p-Number(el.dataset.at))<.035))}
+  else road.classList.add('rest');
+  raf=requestAnimationFrame(lap);
+ })(start);
+}
+function playRoad(){
+ if(reduce){advance(1);return}
+ cancelAnimationFrame(raf);running=true;road.classList.remove('rest');const start=performance.now();
+ (function tick(t){advance((t-start)/5200);if(played<1)raf=requestAnimationFrame(tick);else{running=false;setTimeout(()=>{if(!running)patrol()},900)}})(start);
+}
 function stepRoad(){
- if(replaying||played>=1)return;
- const r=road.getBoundingClientRect();
- const fraction=(innerHeight*.98-r.y)/Math.max(185,Math.min(innerHeight*.55,r.height*.85));
+ if(running||played>=1||!column.matches)return;
+ const r=road.getBoundingClientRect(),fraction=(innerHeight*.72-r.y)/r.height;
  if(fraction>played)advance(fraction);
 }
-function replayRoad(){
- if(reduce){advance(1);return}
- cancelAnimationFrame(raf);replaying=true;const start=performance.now();
- if(road.getBoundingClientRect().top<55)scrollToBlock(road);
- function tick(time){advance((time-start)/4100);if(played<1)raf=requestAnimationFrame(tick);else replaying=false}raf=requestAnimationFrame(tick);
+one('#showJourney').onclick=()=>{if(road.getBoundingClientRect().top<55)scrollToBlock(road);playRoad()};
+if(reduce)advance(1);else{
+ advance(0);stepRoad();addEventListener('scroll',stepRoad,{passive:true});
+ new IntersectionObserver(([e])=>{
+  if(column.matches)return;
+  if(e.intersectionRatio>=.5&&!roadSeen){roadSeen=true;playRoad()}
+  else if(!e.isIntersecting&&roadSeen){roadSeen=running=false;cancelAnimationFrame(raf);advance(0)}
+ },{threshold:[0,.5]}).observe(road);
 }
-one('#showJourney').onclick=replayRoad;
-if(reduce)advance(1);else{stepRoad();addEventListener('scroll',stepRoad,{passive:true})}
 
 // Context and motion are kept separate from the forms and scheduling.
 const eye=one('.abot__eyes'),bot=one('#abot'),prompt=one('#botPrompt');

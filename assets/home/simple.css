@@ -15,11 +15,6 @@
 .fx i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s}
 .fx i svg{width:13px;height:13px}
 .fx:hover i,.fx:focus-visible i{background:var(--red);border-color:var(--red)}
-.ttrack--still{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:auto;animation:none}
-.ttrack--still .tcard{width:auto;min-width:0}
-.ttrack--still .tcard[hidden]{display:none}
-.ttrack--still .tcard figcaption{margin-top:auto}
-.ttrack--still + .proof-actions{justify-content:center;margin:26px 0 0}
 .head.tips__h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
 .tips__t{display:inline-flex;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface,#141414)}
 .tips__t button{border:0;background:none;color:#cfcfcf;font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 24px;border-radius:999px;cursor:pointer}
@@ -40,9 +35,6 @@
 #industries.section{padding-top:0!important}
 @media (max-width:1000px){
  #services .bento{grid-template-columns:1fr}
- .ttrack--still{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -4%;padding:4px 4% 12px;scrollbar-width:none}
- .ttrack--still::-webkit-scrollbar{display:none}
- .ttrack--still .tcard{flex:0 0 min(84vw,400px);scroll-snap-align:center}
 }
 @media (max-width:700px){
  .head.tips__h{flex-direction:column;align-items:flex-start}
@@ -53,4 +45,78 @@
  #services .chartbox{height:auto}
  #services .t-auto .pipe{margin-top:22px}
  #services .t-auto .flow__status{margin-top:18px}
+}
+
+/* Offer headline (owner's words, Dec 29, 2026) */
+.hero h1.hl3{margin:1.05rem 0 1.5rem}
+.hl3__s,.hl3__b{display:block}
+.hl3__s{font-size:clamp(1.3rem,2vw,1.85rem);line-height:1.25;letter-spacing:-.022em;font-weight:650;font-stretch:104%;text-transform:none;color:#f2f2f3}
+.hl3__b{font-size:clamp(3rem,5.35vw,4.95rem);line-height:.97;white-space:nowrap}
+.hl3__s+.hl3__b{margin-top:.17em}
+.hl3__r{color:var(--red);margin-bottom:.2em}
+.hero h1.hl3 .hl2__w{height:1.06em;margin-bottom:-.09em;padding-right:.08em}
+
+/* Demo steps: short links between the icons instead of one line behind them */
+#demo .m1__panel .msteps::before{display:none}
+#demo .mst{overflow:visible}
+#demo .mst+.mst .mst__ic::before{content:"";position:absolute;left:50%;bottom:calc(100% + 7px);width:2px;height:10px;margin-left:-1px;border-radius:2px;background:#47474b;transition:background .4s}
+#demo .mst.done .mst__ic{border-color:#7d1a22}
+#demo .mst+.mst.on .mst__ic::before,#demo .mst+.mst.done .mst__ic::before{background:var(--red)}
+
+/* Meet Aftab: how I work, under the button */
+.rules{list-style:none;margin:30px 0 0;padding:0}
+.rule{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:9.5px 0;border-top:1px solid var(--border)}
+.rule:last-child{border-bottom:1px solid var(--border)}
+.rule__ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#151516;border:1px solid #2e2e30;transition:background .45s,border-color .45s,box-shadow .45s}
+.rule__ic svg{width:30px;height:30px;filter:grayscale(1) brightness(.75);transition:filter .45s,transform .45s var(--ease)}
+.rule b{display:block;font-size:1.05rem;line-height:1.3}
+.rule div span{display:block;color:#adadb2;font-size:.95rem;line-height:1.4;margin-top:2px}
+.rule.on .rule__ic{background:#1f0d0f;border-color:var(--red);box-shadow:0 0 0 5px rgba(237,24,37,.12)}
+.rule.on svg{filter:none;transform:scale(1.08)}
+.rule::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.rules.run .rule.on::after{animation:hl2fill 3.2s linear forwards}
+.rules.run:hover .rule.on::after{animation:none;transform:none}
+
+/* How it works: day counter, and a light that keeps moving */
+#how .head{align-items:flex-end}
+.d90{--p:1;flex:none;display:flex;align-items:baseline;gap:14px;line-height:.8}
+.d90 b{position:relative;font:850 clamp(6.4rem,12.4vw,11.6rem)/.78 var(--letter);font-stretch:112%;letter-spacing:-.065em;font-variant-numeric:tabular-nums;min-width:1.42em;text-align:right;color:#19191b;-webkit-text-stroke:1.5px #454549}
+.d90 b::after{content:attr(data-n);position:absolute;right:0;top:0;color:var(--red);-webkit-text-stroke:0;clip-path:inset(calc((1 - var(--p))*100%) -10% -10% -10%)}
+.d90 span{font:750 1.5rem/1 var(--letter);letter-spacing:-.02em;color:#e9e9eb}
+.jr__car{transition:opacity .3s}.jr.play.rest .jr__car{opacity:0}
+.jr__pin.ping{transform:translate(-50%,-50%) scale(1.17)}
+.jr__finish em{font-size:14px}
+
+/* Reviews that move */
+.tm2{display:block;overflow:hidden;padding:26px 0 34px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tm2.drag{cursor:grabbing}.tm2.drag .tcard{pointer-events:none}
+.tm2 .ttrack{animation:none;gap:22px;will-change:transform}
+.tm2 .ttrack .tcard{--f:0;position:relative;width:500px;min-height:330px;padding:36px 38px 32px;gap:0;overflow:hidden;opacity:calc(.58 + .42*var(--f));scale:calc(.93 + .07*var(--f));border-color:rgba(237,24,37,calc(.1 + .6*var(--f)));transition:none}
+.tm2 .ttrack .tcard:hover{transform:none}
+.tm2 .tcard::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(90% 80% at 100% 0,#5a0e15,transparent 70%);opacity:var(--f)}
+.tm2 .tcard{isolation:isolate}
+.tm2 .tcard blockquote{display:block;overflow:visible;-webkit-line-clamp:none;margin:0 58px 28px 0;color:#fff;font-size:1.32rem;line-height:1.42;font-weight:500;letter-spacing:-.014em}
+.tm2 .tcard__m{padding:0;border:0;background:none;color:var(--red-text);font-size:.98rem;font-weight:700;line-height:1.35;margin:0 58px 14px 0;border-radius:0}
+.tm2 .story-open{position:absolute!important;margin:0;right:28px;top:28px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff3d;background:#0000;color:#fff;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.tm2 .story-open svg{width:17px;height:17px}
+.tm2 .story-open:hover,.tm2 .story-open:focus-visible{background:var(--red);border-color:var(--red)}
+.tm2.still{overflow-x:auto;cursor:auto}.tm2.still .tcard{--f:1}
+.proof-actions--mid{justify-content:center;margin-top:6px;margin-bottom:0}
+
+@media (max-width:900px){
+ #how .head{gap:22px}
+ .d90 b{font-size:5.4rem;min-width:0;text-align:left}
+ .jr__pin.ping{transform:none}
+}
+@media (max-width:860px){
+ .hl3__s{font-size:clamp(1.12rem,4.75vw,1.9rem)}
+ .hl3__b{font-size:clamp(1.9rem,10.1vw,4.6rem)}
+ .hero h1.hl3{margin:.9rem 0 1.15rem}
+ .rules{margin-top:32px}
+ .tm2{-webkit-mask-image:none;mask-image:none;padding:14px 0 22px}
+ .tm2 .ttrack{gap:14px}
+ .tm2 .ttrack .tcard{width:min(84vw,400px);min-height:318px;padding:26px 24px 24px}
+ .tm2 .tcard blockquote{font-size:1.14rem;margin-right:44px}
+ .tm2 .tcard__m{margin-right:50px}
+ .tm2 .story-open{right:18px;top:18px;width:44px;height:44px}
 }
