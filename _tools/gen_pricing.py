@@ -7,7 +7,7 @@ import gen_tool_aicost as A
 U, ROOT = A.U, A.ROOT
 url = f'{U}pricing/'
 TITLE = 'Pricing: Website, Leads & Ads from $297/month | Aftab Ahmed'
-DESC = 'Three monthly plans: Standard $297 with a website and missed call text back, Premium $997 with managed ads, and Custom from $2,497. Ad budget is separate.'
+DESC = 'Three monthly plans: Standard $297 with a website and a 24/7 AI receptionist, Premium $997 with managed ads, and Custom from $2,497. Ad budget is separate.'
 e = lambda t: html.escape(t, quote=False)
 COMPARE = [
  ('Your website', None),
@@ -18,12 +18,12 @@ COMPARE = [
  ('New pages or posts', '1 a month', '1 a month', '4 a month'),
  ('A page for each service area', False, False, True),
  ('Catch every lead', None),
+ ('AI receptionist that answers calls 24/7', True, True, True),
  ('Missed call text back', True, True, True),
  ('One inbox for calls, forms and messages', True, True, True),
  ('Review requests after each job', True, True, True),
  ('Old quote follow-up in month one', True, True, True),
  ('Landing page, quote form and web chat', False, True, True),
- ('AI that answers calls 24/7', False, False, True),
  ('Follow up until they decide', None),
  ('New leads', 'One text back', '14 days', '14 days'),
  ('Open quotes', False, True, True),
@@ -51,6 +51,7 @@ FAQ = [
  ('Is the ad budget included in the price?', 'No. You pay Google or Meta directly, so the ad account is yours. Premium needs at least $1,500 a month for ads, and Custom at least $3,000. Standard has no ads.'),
  ('How does the 60-second promise work?', 'Standard sends a text within 60 seconds of a missed call. The promise covers calls from mobile numbers, because landlines can’t get texts. If fewer than 95 out of 100 of those calls get a text in time, that month is free.'),
  ('How does the Premium lead promise work?', 'Before we start, we agree on a number of qualified leads for your trade and ad budget. If you don’t have that number after 90 days, you pay no monthly fee until you do. Your ad budget has to keep running during that time.'),
+ ('Are there limits on calls and texts?', 'Yes. Each plan includes a set number of AI call minutes and texts, which we agree on before you start. Anything above that is billed at cost, with nothing added on top.'),
  ('What counts as a qualified lead?', 'A qualified lead is someone who asked for a quote, needs a service you offer, is in your area and gave a real phone number.'),
  ('Can I cancel?', 'Yes. Standard is month to month, so you can cancel anytime. Premium and Custom start with 90 days, then run month to month.'),
  ('Who owns the website?', 'Your domain, your content and your leads are always yours. The website is yours after 6 paid months. If you leave earlier, you can buy it for $497.'),
@@ -72,7 +73,7 @@ offer = lambda p: {"@type": "Offer", "name": p['name'], "description": p['line']
 ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "WebPage", "name": "Pricing", "url": url, "description": DESC},
   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": U}, {"@type": "ListItem", "position": 2, "name": "Pricing", "item": url}]},
-  {"@type": "Service", "name": "Website, missed call text back and lead generation for service businesses", "provider": A.person, "areaServed": "US", "offers": [offer(p) for p in plans.PLANS]},
+  {"@type": "Service", "name": "Website, AI receptionist and lead generation for service businesses", "provider": A.person, "areaServed": "US", "offers": [offer(p) for p in plans.PLANS]},
   {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
 CSS = """.wrap.pz{max-width:none;width:min(90%,1296px);padding:54px 0 90px;--red:#ed1825;--red-text:#ff5a63}
 .pz h2,.pzh h1{font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
@@ -128,13 +129,13 @@ VSCRIPT = """<script>
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vm.classList.contains('on'))close()});
   var cmp=document.querySelector('.cmp');   // phones: the comparison shows one plan at a time
   document.querySelectorAll('.cmp-tabs button').forEach(function(b,i,all){b.addEventListener('click',function(){cmp.dataset.p=b.dataset.p;all.forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})})});
-  var T=[['Standard','Every missed call gets a text back, and every lead lands in one inbox.'],['Premium','Ads bring new leads, and automatic follow-up runs for 14 days.'],['Custom','Both ad platforms, full SEO and AI that answers every call.']];
+  var T=[['Standard','An AI receptionist answers your calls 24/7, and every lead lands in one inbox.'],['Premium','Ads bring new leads, and automatic follow-up runs for 14 days.'],['Custom','Both ad platforms, full SEO and AI that texts and chats back.']];
   var mb=document.querySelectorAll('.pzm__o button');
   mb.forEach(function(b,i){b.addEventListener('click',function(){mb.forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('pzmN').textContent=T[i][0];document.getElementById('pzmT').textContent=T[i][1]})});
   document.querySelectorAll('[data-plan-cta]').forEach(function(a){a.addEventListener('click',function(){(window.gtag&&gtag('event','plan_cta',{plan:a.dataset.planCta}))})});
 })();
 </script>"""
-page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../').replace('</head>', '<link rel="stylesheet" href="../assets/plans.css">\n</head>', 1) + f"""
+page = A.head(TITLE, DESC, url, 'Pricing: simple plans that bring you business', f'{U}images/og/pricing.png', ld, CSS, '../').replace('</head>', '<link rel="stylesheet" href="../assets/plans.css?v=2">\n</head>', 1) + f"""
 <section class="hero"><div class="wrap pzh">
   <nav class="crumbs" aria-label="Breadcrumb" style="justify-content:center"><a href="../">Home</a><span>/</span>Pricing</nav>
   <h1>Simple plans that <em>bring you business</em></h1>

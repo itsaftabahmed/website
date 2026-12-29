@@ -111,7 +111,7 @@ const quiz=one('#quiz'),question=one('#question'),options=one('#options');
 const questions=[
  ['What do you need most?',['Stop losing the leads I already get','Bring in new leads','Someone to run the whole system']],
  ['Do you want to run ads?',['Not yet','Yes, on Google or Meta','Yes, on both']],
- ['How should new leads be followed up?',['A quick text, then my team takes over','Automatic messages until they decide','AI that answers calls and books']]
+ ['How should new leads be followed up?',['The AI answers, then my team takes over','Automatic messages until they decide','AI that keeps texting and chatting back']]
 ];
 let responses=[];
 function pickPlan(n){
@@ -133,7 +133,7 @@ function quizStep(){
  }else{
   const tier=Math.max(...responses);
   question.textContent=plans[tier];
-  const reason=['Every missed call gets a text back, and every lead lands in one inbox.','Ads bring in new leads, and automatic messages follow up until they decide.','Two ad platforms, full SEO and AI that answers your calls.'][tier];
+  const reason=['An AI receptionist answers your calls 24/7, and every lead lands in one inbox.','Ads bring in new leads, and automatic messages follow up until they decide.','Two ad platforms, full SEO and AI that texts and chats back.'][tier];
   options.innerHTML='<strong>'+(tier===2?'From ':'')+money(fees[tier])+' per month</strong><p>'+reason+'</p><p>'+(tier?'90 days to start. Your ad budget is separate.':'No setup fee. Cancel anytime.')+'</p><button class="btn btn--red">See this plan</button>';
   one('button',options).onclick=()=>{quiz.close();pickPlan(tier);scrollToBlock(one('.fplan[data-tier="'+tier+'"]'))};
  }

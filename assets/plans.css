@@ -1,7 +1,7 @@
 /* The three plans, used on the homepage and the pricing page. Content: _tools/plans.py */
 .btn--w,.btn--w:hover{background:#fff;color:#111}
-.fplans{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:18px;align-items:center}
-.fplan{position:relative;border:1px solid #303033;border-radius:34px;background:#131314;padding:36px 32px 34px;scroll-margin:120px;transition:box-shadow .4s}
+.fplans{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:18px}
+.fplan{position:relative;display:flex;flex-direction:column;margin:26px 0;border:1px solid #303033;border-radius:34px;background:#131314;padding:36px 32px 34px;scroll-margin:120px;transition:box-shadow .4s}
 .fplan h2,.fplan h3{color:#fff;margin:0;font:800 1.9rem/1 var(--letter,'Archivo','Plus Jakarta Sans',sans-serif);font-stretch:108%;letter-spacing:-.035em}
 .fplan__s{margin:9px 0 0;color:#cbcbd0;font-size:1.05rem;line-height:1.35}
 .fplan__p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:24px 0 0}
@@ -9,14 +9,15 @@
 .fplan__p b{color:#fff;font:850 3.9rem/1 var(--letter,'Archivo','Plus Jakarta Sans',sans-serif);letter-spacing:-.06em}
 .fplan__p span{color:#c4c4c9;font-weight:600}
 .fplan__n{margin:8px 0 20px;color:#b0b0b5;font-size:.94rem;line-height:1.45}
-.fplan .btn{width:100%}
+.fplan .btn{width:100%;flex:none}
 .fplan ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
 .fplan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;line-height:1.4;color:#d5d5d9}
 .fplan li b{color:#fff}
 .fplan li svg{width:20px;height:20px;margin-top:2px;color:var(--red-text)}
-.fplan__g{margin:24px 0 0;padding:16px 18px;border-radius:18px;background:#ffffff0d;color:#dcdce0;font-size:.95rem;line-height:1.45}
+.fplan ul{margin-bottom:24px}
+.fplan__g{margin:auto 0 0;padding:16px 18px;border-radius:18px;background:#ffffff0d;color:#dcdce0;font-size:.95rem;line-height:1.45}
 .fplan__g b{display:block;color:#fff;margin-bottom:2px}
-.fplan--mid{padding:58px 40px 60px;background:radial-gradient(110% 80% at 85% 0,#ee1f2c,#bd0f1b 55%,#8c0a13);border-color:#ff5a63;box-shadow:0 50px 120px -50px #ed1825}
+.fplan--mid{margin:0;padding:58px 40px 48px;background:radial-gradient(110% 80% at 85% 0,#ee1f2c,#bd0f1b 55%,#8c0a13);border-color:#ff5a63;box-shadow:0 50px 120px -50px #ed1825}
 .fplan--mid h2,.fplan--mid h3{font-size:2.4rem}
 .fplan--mid .fplan__s{font-size:1.16rem;font-weight:650;color:#fff}
 .fplan--mid .fplan__p b{font-size:5.2rem}
@@ -35,9 +36,10 @@
 .fterms p{margin:0;color:#b8b8bd;font-size:.98rem;line-height:1.5}
 .fterms div{flex:none;display:flex;gap:26px}
 
-@media (max-width:1180px){.fplans{gap:14px}.fplan{padding:30px 22px 28px}.fplan--mid{padding:40px 26px 36px}.fplan__tag{position:static;display:inline-block;margin-bottom:14px}.fplan__p b{font-size:3.2rem}.fplan--mid .fplan__p b{font-size:4rem}}
+@media (max-width:1180px){.fplans{gap:14px}.fplan{padding:30px 22px 28px}.fplan--mid{padding:40px 26px 36px}.fplan__tag{position:static;align-self:flex-start;margin-bottom:14px}.fplan__p b{font-size:3.2rem}.fplan--mid .fplan__p b{font-size:4rem}}
 @media (max-width:980px){
  .fplans{grid-template-columns:minmax(0,560px);justify-content:center}
+ .fplan{margin:0}
  .fplan--mid{padding:38px 28px 34px}
  .fup{grid-template-columns:1fr;gap:18px;padding:22px 20px}
  .fterms{flex-direction:column;align-items:flex-start}
