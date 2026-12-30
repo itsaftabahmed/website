@@ -120,6 +120,10 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | Is intake automation confidential? | `industries/law/` FAQ |
 | Do ads and messages follow attorney advertising rules? | `industries/law/` FAQ (ABA Model Rule 7.1, state rules vary) |
 | Does it work with Clio, MyCase, PracticePanther or Lawmatics? | `industries/law/` FAQ |
+| How should intake differ for injury, criminal, family, estate or immigration cases? | `industries/law/` ("How does client intake change by practice area?") |
+| When do we ask for conflict-check names? | `industries/law/` FAQ (ABA Model Rule 1.18, Formal Opinion 510), `blog/law-firm-client-intake/` |
+| What do ABA rules say about AI for intake? | `industries/law/` FAQ (Formal Opinion 512) |
+| What does it cost for a law firm? | `industries/law/` FAQ, `pricing/` |
 | How much should we spend on Google Ads? | `blog/google-ads-budget-small-business/`, `tools/google-ads-budget-calculator/` |
 
 ## Offer (owner's words, Dec 29, 2026)
