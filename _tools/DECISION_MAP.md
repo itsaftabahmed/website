@@ -77,7 +77,7 @@ Update this file whenever a page is added. Paths are relative to the site root.
 | What do I text an emergency caller compared with a quote caller? | `blog/missed-call-text-back-for-contractors/`, `tools/missed-call-text-back-generator/` |
 | Will it work with ServiceTitan, Jobber or Housecall Pro? | `industries/home-services/` FAQ |
 | How fast should I reply to a lead? | `industries/home-services/` FAQ, `blog/speed-to-lead/`, `blog/lead-response-time/` |
-| Google Ads or Facebook ads for my trade? | `industries/home-services/` FAQ, `blog/facebook-ads-for-home-services/`. **GAP:** full comparison post (in topics queue) |
+| Google Ads or Facebook ads for my trade? | `industries/home-services/` FAQ, `blog/facebook-ads-for-home-services/` (table for 8 trades, contractor FAQ). **GAP:** full comparison post (in topics queue) |
 | Is it legal to text people who call me? | `industries/home-services/` FAQ (short). **GAP:** plain-English texting consent guide |
 | What should my follow-up texts say? | `blog/home-service-follow-up-text-scripts/`, `tools/missed-call-text-back-generator/` |
 | What does it cost for a home service business? | `industries/home-services/` FAQ, `pricing/` |
