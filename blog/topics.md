@@ -50,6 +50,7 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] How to get septic customers: pumping reminders, home sales and emergency calls | how to get septic customers
 - [ ] Trash bin cleaning: how to get monthly customers with Facebook ads | trash bin cleaning facebook ads
 - [ ] How to ask customers for Google reviews without breaking the rules (link the review request generator) | how to ask customers for google reviews
+- [ ] Lead follow-up sequence for home service businesses: what to send on each day (link the lead follow-up sequence builder) | lead follow up sequence
 - [ ] AI receptionist for HVAC and home service businesses | ai receptionist for hvac
 - [ ] How flooring companies can book more in-home estimates | flooring estimate leads
 - [ ] AI receptionist for dental offices: what it handles and what it shouldn't | ai receptionist for dental office
@@ -118,7 +119,6 @@ When a new industry page is added, its 4 starter topics are spread through the q
 - [ ] Landing page examples that convert for local businesses | high converting landing page examples
 - [ ] Building a lead magnet that attracts buyers, not freebie seekers | lead magnet ideas for service business
 - [ ] Buying leads vs generating your own leads | buying leads vs generating leads
-- [ ] The perfect lead follow-up sequence for service businesses | lead follow up sequence
 - [ ] How to reduce no-shows for appointments | reduce appointment no shows
 - [ ] Reviving old leads: database reactivation campaigns | database reactivation campaign
 - [ ] SMS marketing for small businesses: rules and best practices | sms marketing small business

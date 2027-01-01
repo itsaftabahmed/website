@@ -52,15 +52,17 @@ TITLE = 'AI Receptionist Cost Calculator (Free) | Aftab Ahmed'
 DESC = 'Free AI receptionist cost calculator: enter your monthly calls and call length to compare flat, per-minute, per-call and bundle pricing for a small business.'
 FAQ = [
  ('How much does an AI receptionist cost per month?',
-  'Self-serve plans commonly run from about $30 to $300 a month, and done-for-you setups usually cost a few hundred dollars a month. The real figure depends on how many minutes or calls you use, so enter your own volume in the calculator above.'),
+  'An AI receptionist commonly costs about $30 to $300 a month on a self-serve plan, and a few hundred dollars a month when someone sets it up and runs it for you. The real figure depends on how many minutes or calls you use, so enter your own volume in the calculator above.'),
  ('How do I calculate my AI receptionist cost?',
-  'Multiply your monthly calls by your average call length to get minutes. Then price those minutes on each billing model: a flat fee, minutes times the per-minute rate, calls times the per-call rate, or a bundle price plus overage for minutes beyond the bundle. Add any monthly extras.'),
+  'To calculate AI receptionist cost, multiply your monthly calls by your average call length to get minutes. Then price those minutes on each billing model: a flat fee, minutes times the per-minute rate, calls times the per-call rate, or a bundle price plus overage for minutes beyond the bundle. Add any monthly extras.'),
  ('Is per-minute or flat-rate pricing cheaper for an AI receptionist?',
-  'It depends on volume. Per-minute billing is usually cheaper at low volume or with short calls, and a flat plan is usually cheaper once you pass a few hundred minutes a month. The calculator shows the point where they cross for your numbers.'),
+  'Per-minute pricing for an AI receptionist is usually cheaper at low volume or with short calls, and a flat plan is usually cheaper once you pass a few hundred minutes a month. The calculator shows the point where they cross for your numbers.'),
+ ('How many minutes does an AI receptionist use in a month?',
+  'An AI receptionist uses your answered calls times the average call length. For example, 100 calls of 2 minutes use 200 minutes, and 300 calls of 2 minutes use 600. Your phone bill or call log shows both numbers. If the AI only covers nights and busy times, count only those calls.'),
  ('What hidden fees should I add to the estimate?',
-  'Common extras are setup or onboarding, additional phone numbers, text messages, calendar or CRM connections, call transfers and overage rates. Ask each provider for these in writing and add the monthly ones to the extras field.'),
+  'Common AI receptionist extras are setup or onboarding, additional phone numbers, text messages, calendar or CRM connections, call transfers and overage rates. Ask each provider for these in writing and add the monthly ones to the extras field.'),
  ('Are the rates in the calculator real vendor prices?',
-  'No. The starting rates are example values so the math is easy to follow. Replace them with the rates from the plans you are comparing.')]
+  'No, the rates in this AI receptionist calculator are example values, so the math is easy to follow. Replace them with the rates from the plans you are comparing.')]
 ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "WebApplication", "name": "AI Receptionist Cost Calculator", "url": url, "applicationCategory": "BusinessApplication", "operatingSystem": "Any",
    "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": DESC, "author": person},
@@ -114,6 +116,7 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
         <select id="acInd">
           <option value="home">HVAC, plumbing &amp; home services</option>
           <option value="dental">Dental practice</option>
+          <option value="medical">Medical practice</option>
           <option value="law">Law firm</option>
           <option value="medspa">Med spa</option>
           <option value="realestate">Real estate</option>
@@ -162,7 +165,7 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
   </div>
 
   <h2 id="how">How do you calculate AI receptionist cost?</h2>
-  <p>Start with minutes: <strong>calls per month × average call length × the share of calls the AI answers</strong>. Then price those minutes on each of the four billing models:</p>
+  <p>AI receptionist cost starts with minutes: <strong>calls per month × average call length × the share of calls the AI answers</strong>. Then price those minutes on each of the four billing models:</p>
   <ul>
     <li><strong>Flat monthly:</strong> the plan price, whatever the volume (many flat plans have a fair-use limit, so check it).</li>
     <li><strong>Per minute:</strong> minutes × the per-minute rate.</li>
@@ -172,7 +175,7 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
   <p>Add monthly extras to each. A worked example with hypothetical rates: 300 calls at 2 minutes is 600 minutes. A $150 flat plan costs $150. At $0.40 a minute it costs $240. At $1.50 a call it costs $450. A $99 bundle with 200 minutes and $0.50 overage costs $99 + (400 × $0.50) = $299. The plan with the lowest advertised price is not the cheapest one here.</p>
 
   <h2 id="scenarios">What does an AI receptionist cost at different call volumes?</h2>
-  <p>The same example rates, at three volumes with 2-minute calls. These are illustrations of the math, not quotes:</p>
+  <p>AI receptionist plans billed by the minute are cheapest when calls are few, and flat plans are cheapest when the phone is busy. This table uses the same example rates with 2-minute calls. They show the math and are not quotes:</p>
   <div class="tw"><table>
     <tr><th>Calls a month</th><th>Flat $150</th><th>$0.40 a minute</th><th>$1.50 a call</th><th>$99 bundle</th><th>Lowest</th></tr>
     <tr><td>60 (quiet)</td><td>$150</td><td>$48</td><td>$90</td><td>$99</td><td>Per minute</td></tr>
@@ -182,16 +185,19 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
   <p>Low volume favors paying per minute. Once the phone is busy, a flat plan usually wins, which is why you should always price your busiest month before you choose. For typical market ranges and the extras to ask about, read <a href="../../blog/ai-receptionist-cost/">how much an AI receptionist costs</a>.</p>
 
   <h2 id="industry">How does the cost change by industry?</h2>
-  <p>Call length and call timing matter more than the industry name, but they follow patterns:</p>
+  <p>AI receptionist cost changes by industry because call length and call timing change. These are the usual patterns:</p>
   <ul>
     <li><strong>Home services:</strong> short, urgent calls, many after hours. Per-minute bills stay low per call but spike in peak season. See <a href="../../industries/home-services/">automation for home service businesses</a>.</li>
-    <li><strong>Dental and medical:</strong> steady daytime volume with scheduling questions. If the assistant handles patient information, the vendor needs to sign a business associate agreement; <a href="https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html" rel="noopener">HHS explains what that covers</a>. See <a href="../../industries/dental/">automation for dental practices</a>.</li>
+    <li><strong>Dental and medical:</strong> steady daytime calls, mostly about scheduling. If the assistant handles patient information, the vendor needs to sign a business associate agreement; <a href="https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html" rel="noopener">HHS explains what that covers</a>. See <a href="../../industries/dental/">automation for dental practices</a>.</li>
     <li><strong>Law firms:</strong> fewer but longer intake calls, so per-minute and per-call plans behave very differently. See <a href="../../industries/law/">automation for law firms</a>.</li>
     <li><strong>Med spas:</strong> booking and pricing questions, often in the evening. See <a href="../../industries/med-spa/">automation for med spas</a>.</li>
   </ul>
 
   <h2 id="worth">Is an AI receptionist worth the cost?</h2>
-  <p>Compare the monthly figure above with what unanswered calls cost you now. The <a href="../missed-call-calculator/">missed call cost calculator</a> estimates that side. For scale, the U.S. Bureau of Labor Statistics lists the <a href="https://www.bls.gov/ooh/office-and-administrative-support/receptionists.htm" rel="noopener">median pay for receptionists</a> at $18.27 an hour as of May 2025, before taxes and benefits. An AI receptionist does a narrower job than a person, so most businesses use it for overflow and after-hours calls. My guide to <a href="../../blog/ai-receptionist-vs-answering-service/">AI receptionist vs answering service</a> covers the trade-offs, and <a href="../../solutions/missed-calls/">the missed calls solution</a> shows how I set it up, including the calendar connection and follow-up, through my <a href="../../services/ai-automation/">AI automation service</a>.</p>
+  <p>An AI receptionist is worth the cost when the calls it saves bring in more than the monthly bill. Compare your result above with what unanswered calls cost you now. The <a href="../missed-call-calculator/">missed call cost calculator</a> estimates that side. For scale, the U.S. Bureau of Labor Statistics lists the <a href="https://www.bls.gov/ooh/office-and-administrative-support/receptionists.htm" rel="noopener">median pay for receptionists</a> at $18.27 an hour as of May 2025, before taxes and benefits. An AI receptionist does a narrower job than a person, so most businesses use it for overflow and after-hours calls. My guide to <a href="../../blog/ai-receptionist-vs-answering-service/">AI receptionist vs answering service</a> covers the trade-offs, and <a href="../../solutions/missed-calls/">the missed calls solution</a> shows how I set it up, including the calendar connection and follow-up, through my <a href="../../services/ai-automation/">AI automation service</a>.</p>
+
+  <h2 id="done">What does a done-for-you AI receptionist include?</h2>
+  <p>A done-for-you AI receptionist is set up and looked after by someone else, so you don’t write the call script or connect the calendar yourself. All my <a href="../../pricing/">plans</a> include one that answers day and night, from $297 a month with no setup fee on the first two plans. We agree on your monthly call minutes before you start, and extra minutes are billed at cost. Use the minutes from your result above as the starting number for that talk.</p>
 
   <h2 id="faq">FAQ</h2>
 {faq_html}
@@ -206,6 +212,7 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
     <li><a href="../../blog/ai-receptionist-cost/">How much does an AI receptionist cost? Pricing explained</a></li>
     <li><a href="../../blog/ai-receptionist-pricing-models/">AI receptionist pricing models compared: break-even math</a></li>
     <li><a href="../../blog/ai-receptionist-small-business/">AI receptionists: answering calls and booking appointments 24/7</a></li>
+    <li><a href="../../pricing/">Plans and pricing</a></li>
     <li><a href="../">All free tools</a></li>
   </ul></div>
 
@@ -220,7 +227,7 @@ page = head(TITLE, DESC, url, 'AI receptionist cost calculator: compare 4 pricin
 <script>
 (function(){{
   // Example call numbers per industry (not statistics): calls a month, average minutes
-  var P={{home:[300,2],dental:[450,2.5],law:[160,4],medspa:[220,2.5],realestate:[140,3],insurance:[200,3],other:[250,2]}};
+  var P={{home:[300,2],dental:[450,2.5],medical:[600,2.5],law:[160,4],medspa:[220,2.5],realestate:[140,3],insurance:[200,3],other:[250,2]}};
   var $=function(i){{return document.getElementById(i)}},R=['acCalls','acMins','acShare','acBusy'],N=['acFlat','acPm','acPc','acBp','acBm','acBo','acExtra','acSetup'];
   var KEY={{acCalls:'calls',acMins:'mins',acShare:'share',acBusy:'busy',acFlat:'flat',acPm:'pm',acPc:'pc',acBp:'bp',acBm:'bm',acBo:'bo',acExtra:'extra',acSetup:'setup'}};
   var money=function(n){{return '$'+Math.round(n).toLocaleString('en-US')}},v=function(i){{var x=parseFloat($(i).value);return isFinite(x)&&x>=0?x:0}},used=false;
@@ -262,7 +269,8 @@ open(f'{ROOT}/tools/{SLUG}/index.html', 'w').write(page)
 # ---------------------------------------------------------------- tools hub
 # Newest first. Add a tuple here when a new tool launches, then rerun this script.
 TOOLS = [
- ('review-request-generator/', 'Generator · New', 'Review request generator', 'Pick your industry, choose text or email, and copy 5 polite messages that ask for a Google review the right way.', 'Write my messages →'),
+ ('lead-follow-up-sequence-builder/', 'Builder · New', 'Lead follow-up sequence builder', 'Pick your industry and lead source to get a day-by-day plan of texts, emails and calls to copy or print.', 'Build my plan →'),
+ ('review-request-generator/', 'Generator', 'Review request generator', 'Pick your industry, choose text or email, and copy 5 polite messages that ask for a Google review the right way.', 'Write my messages →'),
  ('missed-call-text-back-generator/', 'Generator', 'Missed call text back generator', 'Pick your industry and tone, add your business name and copy 5 ready-to-send texts for missed calls.', 'Write my messages →'),
  ('automation-quiz/', 'Quiz', 'What should you automate first?', 'Answer 7 quick questions about calls, leads, appointments, ads and admin to find the first thing to automate.', 'Take the quiz →'),
  ('google-ads-budget-calculator/', 'Calculator', 'Google Ads budget calculator', 'Enter the customers you want, your close rate, conversion rate and cost per click to work out a monthly budget.', 'Open the calculator →'),
@@ -273,7 +281,7 @@ TOOLS = [
  ('../demo/', 'Live demo', 'AI receptionist demo', 'Chat with an example AI receptionist for a dental office, HVAC company, law firm and more.', 'Try the demo →')]
 hub_url = f'{U}tools/'
 HT = 'Free Tools for Service Businesses | Aftab Ahmed'
-HD = 'Free tools for service businesses: text back and review request generators, an automation quiz, and calculators for missed calls, no-shows and Google Ads.'
+HD = 'Free tools for service businesses: a lead follow-up builder, text and review request generators, and calculators for missed calls, no-shows and Google Ads.'
 hub_ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "CollectionPage", "name": "Free tools for service businesses", "url": hub_url, "description": HD, "author": person},
   {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": U}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": hub_url}]},

@@ -22,8 +22,8 @@ Update this file whenever a page is added. Paths are relative to the site root.
 |---|---|
 | Does reply speed really matter? | `blog/speed-to-lead/`, `tools/speed-to-lead-calculator/` |
 | How do I measure my lead response time? | `blog/lead-response-time/` |
-| What should the follow-up sequence look like? | `blog/automated-lead-follow-up/` |
-| What do I actually say? (scripts) | `blog/real-estate-follow-up-scripts/` (real estate only). **GAP:** scripts for home services and practices |
+| What should the follow-up sequence look like? | `blog/automated-lead-follow-up/`, `tools/lead-follow-up-sequence-builder/` (dated plan by industry and lead source) |
+| What do I actually say? (scripts) | `tools/lead-follow-up-sequence-builder/` (texts, emails and call scripts for 11 industries), `blog/home-service-follow-up-text-scripts/`, `blog/real-estate-follow-up-scripts/` |
 | Do I need a new CRM? | `solutions/lead-follow-up/` FAQ |
 | Is it legal to text leads automatically? | `solutions/lead-follow-up/` FAQ (short). **GAP:** plain-English consent and opt-out guide |
 
